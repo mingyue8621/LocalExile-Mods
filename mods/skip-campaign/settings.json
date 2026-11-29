@@ -4,57 +4,57 @@
     "enabled": {
       "type": "bool",
       "default": true,
-      "label": "Enable Skip Campaign",
-      "description": "Allows players who check Skip Campaign during character creation (or run /skipcampaign apply) to start directly in endgame. A character created with Skip Campaign starts with no items: no weapon, gem, flasks or scrolls."
+      "label": "启用跳过剧情",
+      "description": "允许创建角色时勾选「跳过剧情」（或执行 /skipcampaign apply）的玩家直接从终局开始。这样建出的角色没有任何初始物品：没有武器、技能宝石、药水或卷轴。"
     },
     "requireLeagueCompletion": {
       "type": "bool",
       "default": false,
-      "label": "Require Prior League Completion",
-      "description": "When enabled, requires at least one living character in the exact same league (respecting SSF and Hardcore death isolation) at or above the completion level or in Karui Shores."
+      "label": "需要先通关过同一联赛",
+      "description": "开启后，要求同一联赛中（SSF 与专家死亡隔离照常生效）至少有一个存活角色达到通关等级或已在卡鲁海岸。"
     },
     "startingAreaId": {
       "type": "text",
       "default": "2_11_endgame_town",
       "minLength": 1,
-      "label": "Starting Town Area Id",
-      "description": "WorldAreas town Id assigned as LastTown before first area login (default: Karui Shores 2_11_endgame_town). An Id that is not a town is ignored and the default used."
+      "label": "起始城镇区域 ID",
+      "description": "首次进入区域前写入「最后城镇」的 WorldAreas 城镇 ID（默认：卡鲁海岸 2_11_endgame_town）。若不是城镇 ID 则忽略并使用默认值。"
     },
     "startingLevel": {
       "type": "integer",
       "default": 68,
       "min": 1,
       "max": 100,
-      "label": "Starting Character Level",
-      "description": "Initial character level applied before S->C 0x15 / 0x13 character creation completes."
+      "label": "起始角色等级",
+      "description": "角色创建流程（S->C 0x15 / 0x13）完成前应用的初始等级。"
     },
     "grantCampaignPassiveBooks": {
       "type": "bool",
       "default": true,
-      "label": "Grant Campaign Passive Books",
-      "description": "Applies all Acts 1-10 campaign Book of Skill quest flags (+23 passive points; Bandits are left open so you can still choose)."
+      "label": "发放剧情天赋点书",
+      "description": "应用第 1-10 章全部「技能之书」任务标记（+23 天赋点；盗贼任务保持未选，仍可自行选择）。"
     },
     "grantAscendancyTrials": {
       "type": "bool",
       "default": true,
-      "label": "Grant Campaign Ascendancy Trials",
-      "description": "Completes the Normal, Cruel and Merciless Trials of Ascendancy and awards those Labyrinths' ascendancy points (6 points) on first login. The ascendancy class is still chosen in a Labyrinth."
+      "label": "完成剧情升华试炼",
+      "description": "首次登录时完成普通、残酷、无情三种升华试炼，并发放对应迷宫的升华点（共 6 点）。升华职业仍需在迷宫中自行选择。"
     },
     "startingGold": {
       "type": "integer",
       "default": 50000,
       "min": 0,
       "max": 10000000,
-      "label": "Starting Gold",
-      "description": "Gold credited to the player's shared league stash on first login, for every skipped character: players can repeat it with new characters. Set 0 on a shared server."
+      "label": "起始金币",
+      "description": "首次登录时为每个跳过剧情的角色向其联赛共享仓库发放的金币，玩家可建新角色重复获得。公共服请设为 0。"
     },
     "refundPoints": {
       "type": "integer",
       "default": 20,
       "min": 0,
       "max": 255,
-      "label": "Starting Refund Points",
-      "description": "Minimum passive refund points granted to skipped characters on first login."
+      "label": "起始洗点数",
+      "description": "首次登录时给予跳过剧情角色的最低天赋重置点数。"
     }
   }
 }

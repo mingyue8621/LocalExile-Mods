@@ -1,7 +1,7 @@
 {
   "id": "mercenaries326",
-  "name": "3.26 Mercenaries",
-  "description": "Brings 3.26 Mercenaries of Trarthus to every class: permanent mercenaries, all unique slots including body armour, optional all-zone spawning from Mud Flats, and Luminary bonuses that are on by default and can each be turned off.",
+  "name": "3.26 佣兵",
+  "description": "把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。",
   "author": "mrnamwen",
   "version": "1.0.0",
   "compatibleClientVersions": [

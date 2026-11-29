@@ -1,7 +1,7 @@
 {
   "id": "skip-campaign",
-  "name": "Skip Campaign",
-  "description": "Adds an opt-in Skip Campaign toggle to character creation (with LECE, formerly NativeMods) and /skipcampaign fallback so eligible characters start directly in Karui Shores with campaign quest flags, passive books, Kitava penalties, waypoints, refund points, and ascendancy trials applied.",
+  "name": "跳过剧情",
+  "description": "在创建角色界面加入可选的「跳过剧情」开关（需 LECE，原 NativeMods），并提供 /skipcampaign 备用指令，让符合条件的角色直接进入卡鲁海岸开局，同时补齐剧情任务标记、天赋点书、奇塔弗惩罚、传送点、洗点与升华试炼。",
   "author": "mrnamwen",
   "version": "1.0.0",
   "compatibleClientVersions": [
