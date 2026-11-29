@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "settings": {
+    "magnetRadius": {
+      "type": "integer",
+      "default": 60,
+      "min": 5,
+      "max": 80,
+      "label": "掉落磁吸半径（格）",
+      "unit": "格",
+      "description": "把掉落物吸到身边的扫描半径，单位是格（服务端上限 80 格）。"
+    },
+    "pickupRadius": {
+      "type": "integer",
+      "default": 50,
+      "min": 5,
+      "max": 80,
+      "label": "范围拾取半径（格）",
+      "unit": "格",
+      "description": "一次范围内拾取覆盖的半径，单位是格（服务端上限 80 格）。"
+    },
+    "mergeRadius": {
+      "type": "integer",
+      "default": 60,
+      "min": 5,
+      "max": 80,
+      "label": "掉落合并半径（格）",
+      "unit": "格",
+      "description": "地面同种堆叠合并的扫描半径，单位是格（服务端上限 80 格）。"
+    },
+    "maxBatchSize": {
+      "type": "integer",
+      "default": 64,
+      "min": 1,
+      "max": 64,
+      "label": "单次触发处理上限",
+      "description": "每次触发最多处理的地面物品数量，服务端强制上限。"
+    },
+    "autoMergeEnabled": {
+      "type": "bool",
+      "default": false,
+      "label": "自动合并附近堆叠",
+      "description": "按节流后的区域心跳，自动把附近可合并的地面堆叠合到一起。"
+    },
+    "autoMergeIntervalSeconds": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 10.0,
+      "label": "自动合并间隔（秒）",
+      "unit": "秒",
+      "description": "两次自动合并之间至少间隔的秒数。"
+    },
+    "scopeMergeToFilter": {
+      "type": "bool",
+      "default": false,
+      "label": "手动合并只处理过滤器可见物品",
+      "description": "开启后，LECE 里的手动掉落合并只处理当前物品过滤器显示出来的可堆叠物品。"
+    }
+  }
+}

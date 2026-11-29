@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "settings": {
+    "defaultGrantCount": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 20,
+      "label": "/siphon give 默认数量",
+      "description": "执行 /siphon give 且没写数量时，给出多少个空的虹吸宝珠。"
+    },
+    "allowCrossSlotReplacement": {
+      "type": "bool",
+      "default": true,
+      "label": "允许跨前后缀替换（容量够时）",
+      "description": "开启后，只要目标物品的前缀/后缀上限仍然满足，偷来的前缀可以替换后缀，反之亦然。"
+    },
+    "preserveExactRolledValues": {
+      "type": "bool",
+      "default": true,
+      "label": "保留原始 roll 数值",
+      "description": "赋到目标物品时，保留从来源物品偷来的精确数值。"
+    },
+    "enableNaturalDrops": {
+      "type": "bool",
+      "default": true,
+      "label": "开启世界自然掉落",
+      "description": "开启后，空的虹吸宝珠会通过掉落表覆盖进入本服的自然通货掉落池。"
+    },
+    "dropWeight": {
+      "type": "number",
+      "default": 25,
+      "min": 0.01,
+      "max": 100000,
+      "label": "自然掉落权重",
+      "description": "空虹吸宝珠在通货掉落池里的相对权重，越大掉得越多。",
+      "when": {
+        "enableNaturalDrops": true
+      }
+    },
+    "minAreaLevel": {
+      "type": "integer",
+      "default": 45,
+      "min": 1,
+      "max": 100,
+      "label": "最低区域等级",
+      "description": "空虹吸宝珠能自然掉落的最低区域或怪物等级。",
+      "when": {
+        "enableNaturalDrops": true
+      }
+    },
+    "maxAreaLevel": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "label": "最高区域等级（0 = 不限）",
+      "description": "自然掉落的区域或怪物等级上限（含），填 0 表示不限。",
+      "when": {
+        "enableNaturalDrops": true
+      }
+    },
+    "sources": {
+      "type": "choices",
+      "options": [
+        "MonsterKill",
+        "Container",
+        "Strongbox",
+        "BossBonus",
+        "MapCurrency"
+      ],
+      "default": [
+        "MonsterKill",
+        "Container",
+        "Strongbox",
+        "BossBonus",
+        "MapCurrency"
+      ],
+      "minItems": 1,
+      "label": "自然掉落来源",
+      "description": "允许掉落空虹吸宝珠的世界掉落来源。",
+      "when": {
+        "enableNaturalDrops": true
+      }
+    },
+    "monsterRarity": {
+      "type": "choices",
+      "options": [
+        "Normal",
+        "Magic",
+        "Rare",
+        "Unique",
+        "Boss"
+      ],
+      "default": [
+        "Normal",
+        "Magic",
+        "Rare",
+        "Unique",
+        "Boss"
+      ],
+      "minItems": 1,
+      "label": "可掉落怪物稀有度",
+      "description": "允许掉落空虹吸宝珠的怪物稀有度与首领类型。",
+      "when": {
+        "enableNaturalDrops": true
+      }
+    }
+  }
+}

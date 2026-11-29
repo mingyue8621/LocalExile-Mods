@@ -1,9 +1,9 @@
 {
   "id": "idols",
   "name": "神像",
-  "description": "先祖菲西亚的神像：躺在神像仓里的物品带着地图词缀，会作用于你打开的每一张地图。",
+  "description": "先祖菲西亚的神像：躺在神像仓里的物品带着地图词缀，会作用于你打开的每一张地图。另带可选 LECE 32 格神像棋盘。",
   "author": "mrnamwen",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "compatibleClientVersions": [
     "0.7.0-beta",
     "0.7.1-beta"
@@ -12,5 +12,26 @@
   "leagues": "listed",
   "depends": [
     "Game"
-  ]
+  ],
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.2.3 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "idols.Client.dll",
+    "payloadDir": "client-assets",
+    "overlays": [
+      "Metadata/UI/Mods/Idols/IdolsBoardPanel.ui"
+    ],
+    "replaces": [],
+    "rawAccess": false,
+    "serverHalf": {
+      "id": "idols",
+      "minVersion": "1.1.0",
+      "supportsGracefulFallback": true,
+      "channelName": "idols"
+    }
+  }
 }

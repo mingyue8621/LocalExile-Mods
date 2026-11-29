@@ -1,0 +1,41 @@
+{
+  "id": "loottools",
+  "name": "拾取工具",
+  "description": "结合物品过滤器的整套拾取工具：掉落磁吸、范围拾取、地面掉落原子合并、物品过滤器快速重载，可选 LECE 悬浮窗与快捷键，另有 /loottools 聊天指令备用。",
+  "author": "mrnamwen",
+  "version": "1.0.0",
+  "compatibleClientVersions": [
+    "0.7.1-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all",
+  "enabled": true,
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.2.3 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "loottools.Client.dll",
+    "payloadDir": "client-assets",
+    "overlays": [
+      "Metadata/UI/Mods/LootTools/LootToolsPanel.ui"
+    ],
+    "replaces": [],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [],
+    "serverHalf": {
+      "id": "loottools",
+      "minVersion": "1.0.0",
+      "supportsGracefulFallback": true,
+      "channelName": "loottools"
+    }
+  }
+}

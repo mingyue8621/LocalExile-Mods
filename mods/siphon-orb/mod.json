@@ -1,0 +1,77 @@
+{
+  "id": "siphon-orb",
+  "name": "虹吸宝珠",
+  "description": "新增「虹吸宝珠」与「充能虹吸宝珠」两种自制通货：带原生重组台风格的词缀选择界面（也可用 /siphon 指令），从一件魔法或稀有物品上偷走一条固定词缀，再赋到另一件物品上。",
+  "author": "mrnamwen",
+  "version": "1.0.0",
+  "compatibleClientVersions": [
+    "0.7.1-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all",
+  "enabled": true,
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.2.3 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "siphon-orb.Client.dll",
+    "payloadDir": "client-assets",
+    "overlays": [
+      "Metadata/UI/Mods/siphon-orb/SiphonPicker.ui",
+      "Metadata/Items/Currency/Mods/siphon-orb/SiphonOrbEmpty.it",
+      "Metadata/Items/Currency/Mods/siphon-orb/SiphonOrbCharged.it"
+    ],
+    "replaces": [],
+    "datPatches": [
+      "patches/siphon-orb.datpatch.json"
+    ],
+    "rawAccess": false,
+    "customOpcodes": [],
+    "gealBuiltins": [],
+    "customControls": [],
+    "contentRegistries": [
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/Mods/siphon-orb/SiphonOrbEmpty",
+        "mode": "append"
+      },
+      {
+        "table": "BaseItemTypes",
+        "entryId": "Metadata/Items/Currency/Mods/siphon-orb/SiphonOrbCharged",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "SiphonOrbEmpty",
+        "mode": "append"
+      },
+      {
+        "table": "ItemVisualIdentity",
+        "entryId": "SiphonOrbCharged",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "Metadata/Items/Currency/Mods/siphon-orb/SiphonOrbEmpty",
+        "mode": "append"
+      },
+      {
+        "table": "CurrencyItems",
+        "entryId": "Metadata/Items/Currency/Mods/siphon-orb/SiphonOrbCharged",
+        "mode": "append"
+      }
+    ],
+    "serverHalf": {
+      "id": "siphon-orb",
+      "minVersion": "1.0.0",
+      "supportsGracefulFallback": true,
+      "channelName": "siphon-orb"
+    }
+  }
+}
