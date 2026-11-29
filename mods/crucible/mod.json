@@ -1,10 +1,9 @@
 {
   "id": "crucible",
   "name": "熔炉（3.21）",
-  "description": "把 3.21 熔炉联赛搬回来：区域内引导熔炉装置点亮武器与盾牌的天赋树，售卖加成奖励、晶簇与遗迹，以及泰坦之熔炉的合成台。",
+  "description": "把 3.21 熔炉联赛搬回来：区域内引导熔炉装置点亮武器与盾牌的天赋树，售卖加成奖励、晶簇与遗迹，以及泰坦之熔炉的合成台。另带可选 LECE 客户端插件，恢复原生熔炉弹窗、分支选择、经验预览条、长按引导、完成高亮与奥术洗点。",
   "author": "evrydayjunglist",
-  "version": "1.0.0",
-  "enabled": false,
+  "version": "1.1.0",
   "compatibleClientVersions": [
     "0.7.1-beta"
   ],
@@ -12,5 +11,23 @@
   "leagues": "listed",
   "depends": [
     "Game"
-  ]
+  ],
+  "nativeClient": {
+    "required": false,
+    "depends": [],
+    "sdkVersionRange": ">=1.2.3 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "assembly": "crucible.Client.dll",
+    "rawAccess": true,
+    "rawAccessJustification": "Hooks CrucibleRules::HandlePacket (0x1682b90), CrucibleRules::~CrucibleRules (0x16829c0), CrucibleWeaponSelect::OnWeaponClick (0x3e6630), CrucibleTreePage::OnBackClick (0x3e8540), and CrucibleTree::OnNodeMouseDown (0x3f7bf0) to restore the 3.21 Crucible Forge popup (weapon/inventory slot selector, passive-tree branch picker, Back button, live XP preview bar, popup click-and-hold channelling, completion item highlight, and KB/M Orb of Scouring unallocation) when the crucible server mod is active.",
+    "serverHalf": {
+      "id": "crucible",
+      "minVersion": "1.1.0",
+      "supportsGracefulFallback": true,
+      "channelName": "crucible"
+    }
+  }
 }

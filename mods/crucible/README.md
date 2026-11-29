@@ -10,7 +10,14 @@
   - 重铸石会取消最深的已点亮节点（`C→S 0x0116`），把点数退回到上一列的进度阈值。
   - 售卖加成节点（`SellBonus`，`Type = 2`）在卖给商人时额外给通货、晶簇、熔岩矿或指定传奇（`GameEvents.VendorRecipe`）。
   - 古代石等重铸（`GameEvents.CurrencyCrafted`）之后，只要结果还能带树，树就会保留。
-- **区域内的熔炉装置**：区域会随机出现「熔炉」房间（`map_crucible_league`），带熔炉装置、裂缝臂、熔岩池、静止冻结的怪物（`crucible_frozen`）、层数合并、突围战斗，完成后结算经验。
+- **区域内的熔炉装置**：区域会随机出现「熔炉」房间（`map_crucible_league`），带熔炉装置、裂缝臂、熔岩池、静止冻结的怪物（`crucible_frozen`）、层数合并、突围战斗、完成特效（`CrucibleCompletePlayer` / `CrucibleCompletePlayerLevelUp`），完成后结算熔炉经验。
+- **原生熔炉弹窗恢复（LECE 1.2.3+ 可选客户端插件）**：装了 LocalExile Client Extender（LECE）时，`crucible.Client.dll` 会在 3.29.3c/d 上恢复完整的 3.21 熔炉弹窗，不装的原版客户端不受影响：
+  - 武器选择页（已装备的两套武器、熔炉专属传奇头，以及第 0 页 `MainInventory` 的格子）与返回按钮。
+  - 可交互的天赋树分支选择，以及弹窗内原生长按引导（不必再占动作栏的 `crucible_channel`）。
+  - 引导过程中的潜在经验预览条与节点填充高光。
+  - 揭示或点亮节点时高亮背包里的对应物品（`CrucibleRulesListener::OnCompleted`）。
+  - 在熔炉弹窗里直接用鼠标键盘点重铸石取消节点（`C→S 0x0116` 确认框）。
+  - 没装 LECE 的原版客户端照旧可用：自动选择目标，走动作栏的 `crucible_channel`。
 - **熔岩矿**：把存下的熔炉经验直接注入可用装备（`GameEvents.CurrencyUse`），包括希内科拉之锁的预见预览。
 - **晶簇与泰坦之熔炉**：右键「火成晶簇」/「晶化晶簇」掷出「原初遗迹」/「元初遗迹」，在地图装置里开启普通或终局泰坦之熔炉，打熔炉怪群，并在合成台把两把武器/盾牌的树合成（`C→S 0x0299` → `S→C 0x029a`）。
 
@@ -24,5 +31,7 @@
 ## 兼容性
 
 需要 LocalExile `0.7.1-beta` 或更高版本（含 `#1718` 带来的通用模组物品钩子：`ItemModsWire`、`ItemExtraMods`、`GrantedPassives`、`CurrencyUse`、`CurrencyCrafted`）。
+
+原生熔炉弹窗需要 LECE `1.2.3` 及以上；没装或版本不够时会自动退回原版客户端的交互方式。
 
 由于这个模组会新增「熔炉」联赛，安装、启用或禁用它都需要重启 LocalExile 服务端。
