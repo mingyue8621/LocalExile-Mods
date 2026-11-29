@@ -3,10 +3,11 @@
   "name": "圣林之心",
   "description": "3.13 的圣林之心：地图的圣林里偶尔不是作物，而是奥沙比的遭遇战。",
   "author": "mrnamwen",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "compatibleClientVersions": [
     "0.6.1-beta",
-    "0.7.0-beta"
+    "0.7.0-beta",
+    "0.7.1-beta"
   ],
   "kind": "feature",
   "leagues": "listed",

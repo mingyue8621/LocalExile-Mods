@@ -3,11 +3,12 @@
   "name": "一键存入",
   "description": "站在仓库旁用 /deposit，一次把背包里的通货、碎片、命运卡、精华、宝石和药剂送进对应的特殊仓库页。可以选填哪些页、留哪些物品；装备永远留在背包里。",
   "author": "EveryDayEngineering",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "compatibleClientVersions": [
     "0.6.0-beta",
     "0.6.1-beta",
-    "0.7.0-beta"
+    "0.7.0-beta",
+    "0.7.1-beta"
   ],
   "kind": "feature",
   "depends": ["Game"],

@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "settings": {
+    "experienceMultiplier": {
+      "type": "number",
+      "default": 1,
+      "min": 0.1,
+      "max": 100,
+      "format": "multiplier",
+      "label": "熔炉经验倍率",
+      "description": "熔炉装置与熔岩矿发放武器天赋树经验时的倍率。"
+    },
+    "geodeDropRate": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 100,
+      "format": "multiplier",
+      "label": "晶簇掉落倍率",
+      "description": "地图内熔炉遭遇掉落火成晶簇与晶化晶簇的倍率，设为 0 则不掉晶簇。"
+    }
+  }
+}
