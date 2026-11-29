@@ -1,12 +1,13 @@
 {
   "id": "gm-web",
   "name": "GM 网页工具",
-  "description": "在本机 http://127.0.0.1:6111/ 提供 GM 命令页面（只允许本机访问）：在浏览器里点一条命令，游戏内直接执行。",
+  "description": "在本机 http://127.0.0.1:6111/ 提供 GM 命令页面（只允许本机访问）：在浏览器里点一条命令，游戏内直接执行。每轮第一条指令前会先给存档拍一张快照；搜索除了区域、怪物、物品，也支持宝石与珠宝。",
   "author": "cjjlovedsn",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibleClientVersions": [
     "0.6.0-beta",
-    "0.6.1-beta"
+    "0.6.1-beta",
+    "0.7.0-beta"
   ],
   "kind": "feature",
   "depends": [

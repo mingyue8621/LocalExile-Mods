@@ -3,9 +3,8 @@ using GameServer.Core.Protocol.Instance;
 
 namespace GameServer.Modules.PlayerBots;
 
-/// <summary>What a bot wears: real base items of the game data (BaseItemTypes) a character of its class and level would
-/// use, drawn on its model as the server draws a player's equipment (Equipment.Looks: the inventory row's model slot,
-/// the base's ItemVisualIdentity, stance and class; a bow as BowSetup records it).</summary>
+/// <summary>Base-item selection for a bot (fallback picks when GameLogic is absent), the model entries its gear is drawn
+/// with (the game module answers a cosmetic skin per base item), and gear descriptions for the logs.</summary>
 static class BotGear
 {
     // Model slots (PlayerInventories.VisibleSlots): main hand 0, off hand 1, body 2, helmet 4, gloves 5, boots 6, belt 10.

@@ -3,8 +3,11 @@
   "name": "掉落权重",
   "description": "调整掉落数量、稀有度、金币、地图、物品种类、地图里的命运卡与圣甲虫，以及单种通货、命运卡和圣甲虫的权重。",
   "author": "nestyy1337",
-  "version": "1.0.0",
-  "compatibleClientVersions": ["0.6.1-beta"],
+  "version": "1.0.1",
+  "compatibleClientVersions": [
+    "0.6.1-beta",
+    "0.7.0-beta"
+  ],
   "kind": "feature",
   "depends": [],
   "enabled": false

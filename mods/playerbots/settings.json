@@ -17,7 +17,31 @@
     "maxBots": {
       "type": "integer", "default": 100, "min": 0, "max": 1000,
       "label": "机器人数上限",
-      "description": "所有城镇加起来的机器人最多这么多个。"
+      "description": "整个服务器加起来的机器人最多这么多个。"
+    },
+    "townBotsMode": {
+      "type": "choice", "default": "auto",
+      "options": [
+        { "value": "auto", "label": "自动（按机器人上限推算）" },
+        { "value": "custom", "label": "按城镇自定义数量" },
+        { "value": "organic", "label": "自然（只看生命周期）" }
+      ],
+      "label": "城镇访客",
+      "description": "自动：按机器人上限给每个城镇推算数量；按城镇自定义：使用「每城镇机器人数」（可调低也可调高）；自然：从不补人，只显示自己任务走到该城镇的机器人。"
+    },
+    "townBots": {
+      "type": "range", "of": "integer", "default": [2, 5], "min": 0, "max": 25,
+      "label": "每城镇机器人数（自定义）",
+      "description": "「城镇访客」设为按城镇自定义时，你所在城镇保留的访客数量，最多 25 个。"
+    },
+    "persistenceMode": {
+      "type": "choice", "default": "cycling",
+      "options": [
+        { "value": "cycling", "label": "循环（终章后退场）" },
+        { "value": "persistent", "label": "持久（1-100 级世界）" }
+      ],
+      "label": "角色生命周期",
+      "description": "循环：全部剧情任务完成后删除该机器人，城镇重新分配任务机器人。持久：账号与角色保留到终局并升到 100 级，bots.json 丢失时从存档恢复，且从不跨章节传送。"
     },
     "firstSpawnSeconds": {
       "type": "integer", "default": 60, "min": 0, "max": 86400, "format": "duration", "unit": "s",
