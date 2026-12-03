@@ -10,6 +10,20 @@ Optional Path of Building import front end for LocalExile. It is a normal global
 游戏里 `/pob file <Class>.txt` 直接导入。每份写了等级、升华、榜单排名、来源玩家、天赋点分布、关键天赋、
 技能组和装备概览。HTML 版是深色金边卡片，浏览器直接打开即可。
 
+## 导入助手（中文）
+
+`POB导入助手.py` 与 `POB导入功能部署与使用说明.md` 随模组一起装在 `Mods/Binaries/pob/` 里，是运营者用的图形界面助手：
+
+- `POB导入助手.py`：Windows 桌面程序（Python 3.10+，只用标准库 tkinter / sqlite3，无需 pip 装包）。按账号浏览或跨账号搜索角色，
+  粘贴 poe.ninja 角色页链接、poe.ninja JSON 或 `eNrt…` 开头的 PoB 代码，调用服务器上的
+  `Tools/PobImport/PobImport.exe` 转换后写入 `data/pob-import/inbox/`，进游戏 `/pob file <文件名>` 预览确认即可。
+  它只读 `characters.db` / `auth.db` 来选角色，另外提供「重置该账号密码」（按服务器同款 PBKDF2 写回 `auth.db`，
+  重置前备份到 `data/auth-backup/`）。
+- `POB导入功能部署与使用说明.md`：服务端要准备什么（转换器路径、`settings.json`、收件箱约束）、玩家的完整操作流程与排障。
+
+助手不是导入流程的必需件：`/pob file` 只读服务器收件箱，运营者手工放文件同样能用；助手只是把「转换 + 写入收件箱」做成一步。
+它是运营者本机运行的工具，不进服务端进程，也不改存档。
+
 ## Installation and commands
 
 Install with Waypoint, or build `Pob.csproj` with `-p:LocalExileRoot=<checkout>` and put its output in `Mods/Binaries/pob/`.
