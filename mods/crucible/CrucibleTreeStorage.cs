@@ -226,15 +226,20 @@ public static class CrucibleTreeStorage
         if (Cache.TryGetValue(item, out var cached) && cached.ModRevision == rev)
             return cached;
 
-        var entry = BuildEntry(raw, mods, rev);
+        var entry = BuildEntry(item, raw, mods, rev);
         Cache.AddOrUpdate(item, entry);
         return entry;
     }
 
-    static CachedEntry BuildEntry(string raw, ModCatalog mods, long rev)
+    static CachedEntry BuildEntry(Item item, string raw, ModCatalog mods, long rev)
     {
         var tree = Decode(raw, mods);
         if (tree is null) return new(rev, null, null, null, null);
+
+        // A bare row-0 chain — what the item editor and Path of Building imports write, neither being able to express
+        // a branch — is grown into the full 1 / 2 / 3 / (3 or 4) / 1 tree here, on the read the cache replaces.
+        if (Program.Items is { } items && CrucibleTreePlanner.IsBareChain(tree))
+            tree = CrucibleTreePlanner.Complete(item, tree, CrucibleTables.Current, items, mods, Random.Shared);
 
         byte[] revealedWire = tree.ToWireBytes(revealed: true);
         byte[] unrevealedWire = tree.HasTree ? tree.ToWireBytes(revealed: false) : revealedWire;

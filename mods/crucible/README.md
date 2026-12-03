@@ -10,6 +10,7 @@
   - 重铸石会取消最深的已点亮节点（`C→S 0x0116`），把点数退回到上一列的进度阈值。
   - 售卖加成节点（`SellBonus`，`Type = 2`）在卖给商人时额外给通货、晶簇、熔岩矿或指定传奇（`GameEvents.VendorRecipe`）。
   - 古代石等重铸（`GameEvents.CurrencyCrafted`）之后，只要结果还能带树，树就会保留。
+  - 物品编辑器与 Path of Building 导入只写得出沿第 0 行的一条链（它们表达不了分支），服务端读出这类「裸链」时补成全树：1/2/3/（3 或 4）/1 个节点，链上的词条各落在它自己的 `WeaponPassiveSkills.NodeSpawnLocation` 允许的列，其余槽位按同规则随机取词条，经验直接给到解锁第 5 列的档位；同一件物品每次重新读取都会重新随机（同一次登录内保持稳定）。
 - **区域内的熔炉装置**：区域会随机出现「熔炉」房间（`map_crucible_league`），带熔炉装置、裂缝臂、熔岩池、静止冻结的怪物（`crucible_frozen`）、层数合并、突围战斗、完成特效（`CrucibleCompletePlayer` / `CrucibleCompletePlayerLevelUp`），完成后结算熔炉经验。
 - **原生熔炉弹窗恢复（LECE 1.2.3+ 可选客户端插件）**：装了 LocalExile Client Extender（LECE）时，`crucible.Client.dll` 会在 3.29.3c/d 上恢复完整的 3.21 熔炉弹窗，不装的原版客户端不受影响：
   - 武器选择页（已装备的两套武器、熔炉专属传奇头，以及第 0 页 `MainInventory` 的格子）与返回按钮。
