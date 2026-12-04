@@ -1,0 +1,14 @@
+{
+  "id": "trainingdummy",
+  "name": "训练木桩",
+  "description": "回藏身处时脚边会立一扇「训练场」的门，点进去四档木桩（普通/魔法/稀有/传奇）已经分四组摆好，打完点旁边的门回藏身处；聊天窗口每两秒报 DPS、累计伤害与命中次数，也支持 /dummy 命令。",
+  "author": "mingyue8621",
+  "version": "1.1.2",
+  "compatibleClientVersions": [
+    "0.8.179"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ]
+}

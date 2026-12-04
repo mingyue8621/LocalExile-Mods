@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "settings": {
+    "arena": {
+      "type": "text",
+      "default": "pvp1Open",
+      "label": "训练场区域",
+      "description": "训练场用哪个区域的 id（WorldAreas 的 Id）。默认 pvp1Open 是客户端的 PvP 竞技场：空旷、本来没有怪物。回到藏身处时脚边会立一扇「训练场」的门，点它即可进入；留空表示不放门，只在原地生成木桩。"
+    },
+    "count": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 10,
+      "label": "一次放几个",
+      "description": "普通、魔法、稀有木桩一次生成的数量。传奇（BOSS）档固定只放一个。"
+    },
+    "life": {
+      "type": "integer",
+      "default": 500000000,
+      "min": 1000000,
+      "max": 2000000000,
+      "label": "木桩生命",
+      "description": "木桩的最大生命。打到只剩 5% 时会自动回满，所以这只是避免被打死、并让血条能跟着掉的多余血量。"
+    },
+    "meterSeconds": {
+      "type": "number",
+      "default": 2,
+      "min": 0,
+      "max": 30,
+      "step": 0.5,
+      "label": "播报间隔（秒）",
+      "description": "战斗中每隔几秒在聊天窗口报一次战绩。0 表示不自动播报，只看 /dummy report。"
+    },
+    "level": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "label": "木桩等级",
+      "description": "木桩的等级，决定它的防御与抗性。0 表示跟随当前角色的等级。"
+    }
+  }
+}
