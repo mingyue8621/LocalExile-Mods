@@ -10,26 +10,42 @@ public sealed class PrestigeClientMod : IClientMod
     IClientContext? context;
     PrestigePanel? panel;
     long currentRequest;
+    bool installed;
 
     public void Load(IClientContext context)
     {
         this.context = context;
         panel = new PrestigePanel(context);
-        panel.Install();
+        // The rank row only exists on the in-game character sheet, so the sheet rewrite waits for an area:
+        // replacing Metadata/UI/InGameState/CharacterPanel/CharacterPanel.ui while the client is still entering
+        // its first area (login / character select) leaves the client stuck on the loading screen with no error.
+        var lifecycle = context.Game.Lifecycle;
+        if (!string.IsNullOrEmpty(lifecycle.CurrentAreaId)) InstallOnce();
         context.TrackDisposable(context.Net.On<RankReply>(reply =>
             context.Scheduler.RunOnGameThread(() =>
             {
                 if (reply.RequestId > 0 && reply.RequestId == currentRequest && reply.Rank >= 0)
                     panel?.SetRank(reply.Rank, reply.Shimmer);
             }), "RankReply"));
-        var lifecycle = context.Game.Lifecycle;
         lifecycle.AreaEntered += Entered;
         lifecycle.AreaLeft += Leave;
         lifecycle.Disconnected += Leave;
         if (!string.IsNullOrEmpty(lifecycle.CurrentAreaId)) RequestRank();
     }
 
-    void Entered(AreaEventArgs _) => RequestRank();
+    void Entered(AreaEventArgs _)
+    {
+        InstallOnce();
+        RequestRank();
+    }
+
+    /// <summary>Registers the rank row and the rewritten character sheet once, on the first area.</summary>
+    void InstallOnce()
+    {
+        if (installed || panel is null) return;
+        installed = true;
+        panel.Install();
+    }
 
     void RequestRank()
     {

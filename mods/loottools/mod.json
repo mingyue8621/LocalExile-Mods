@@ -22,9 +22,7 @@
     ],
     "assembly": "loottools.Client.dll",
     "payloadDir": "client-assets",
-    "overlays": [
-      "Metadata/UI/Mods/LootTools/LootToolsPanel.ui"
-    ],
+    "overlays": [],
     "replaces": [],
     "rawAccess": false,
     "customOpcodes": [],

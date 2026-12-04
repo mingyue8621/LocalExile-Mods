@@ -16,6 +16,9 @@ public sealed class LootToolsClientMod : IClientMod
     private IClientContext? _context;
     private IUiWindow? _panelWindow;
     private bool _unloading;
+    private readonly List<IDisposable> _hudHandles = [];
+    private bool _hudAttached;
+    private bool _uiFallbackInstalled;
 
     private int _magnetRadiusCells = LootToolsProtocol.DefaultMagnetRadiusCells;
     private int _pickupRadiusCells = LootToolsProtocol.DefaultPickupRadiusCells;
@@ -51,48 +54,22 @@ public sealed class LootToolsClientMod : IClientMod
         ArgumentNullException.ThrowIfNull(context);
         _context = context;
         _unloading = false;
+        _uiFallbackInstalled = false;
         _autoMergeElapsed = 0f;
         _panelRefreshElapsed = 0f;
         IGameServices game = context.Game;
 
         LoadInitialSettings(context.ModDirectory);
-        EnsureVirtualUiFallback(context, game);
 
-        // 1. Register compact HUD toolbar controls in conflict-free ScreenSlot.HudTopRight.
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.HudTopRight,
-            LootToolsProtocol.SlotMagnetId,
-            "Magnet",
-            TriggerLootMagnet,
-            new SlotAttachmentOptions(Order: 10, Width: 76f, Height: 26f, Tooltip: "Pull filter-visible ground items nearby (Alt+M).")));
+        // 1. The virtual panel .ui is registered on the first AreaEntered too, never from Load().
+        //    RegisterVirtualTextFile on the login screen (before any UI root exists) makes the very next
+        //    area load never complete: frames keep ticking, the loading overlay never clears, nothing is
+        //    logged. Same failure mode as the HUD buttons below, and same fix as prestige. See EnsureUiFallback.
 
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.HudTopRight,
-            LootToolsProtocol.SlotAoePickupId,
-            "Pickup",
-            TriggerAoePickup,
-            new SlotAttachmentOptions(Order: 20, Width: 74f, Height: 26f, Tooltip: "Pick up filter-visible ground items in range (Alt+G).")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.HudTopRight,
-            LootToolsProtocol.SlotMergeId,
-            "Merge",
-            TriggerLootMerge,
-            new SlotAttachmentOptions(Order: 30, Width: 70f, Height: 26f, Tooltip: "Merge nearby partial ground stacks (Alt+R).")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.HudTopRight,
-            LootToolsProtocol.SlotFilterReloadId,
-            "Filter",
-            TriggerFilterReload,
-            new SlotAttachmentOptions(Order: 40, Width: 68f, Height: 26f, Tooltip: "Reload active local .filter file (Alt+F).")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.HudTopRight,
-            LootToolsProtocol.SlotPanelId,
-            "Loot Tools",
-            TogglePanel,
-            new SlotAttachmentOptions(Order: 50, Width: 92f, Height: 26f, Tooltip: "Open or close the Loot Tools settings & status panel (Alt+L).")));
+        // 2. HUD toolbar controls in conflict-free ScreenSlot.HudTopRight are attached on the first
+        //    AreaEntered instead of here: registering them while the client is still on the login screen
+        //    (no HUD panel exists yet) makes the client never finish the following area load — frames keep
+        //    running, the loading overlay never clears, no mod exception is logged. See EnsureHudButtons.
 
         // 2. Register centralized keybinds respecting !IsTextInputFocused.
         context.TrackDisposable(game.Input.Keybinds.Register(
@@ -145,7 +122,9 @@ public sealed class LootToolsClientMod : IClientMod
         context.TrackDisposable(context.Net.On<LootToolsToastNotification>(
             notification => DispatchOnGameThread(() => HandleServerToast(notification))));
 
-        RefreshFilterAndAreaSnapshot(game);
+        // 4. Snapshot the filter name only. The world item scan is skipped here on purpose: on the login
+        //    screen the client world entity list is not initialised yet, and World.GetWorldItems walks it.
+        RefreshFilterAndAreaSnapshot(game, includeWorld: false);
 
         context.Logger.Info("Loot Tools client plugin initialized.");
     }
@@ -163,6 +142,7 @@ public sealed class LootToolsClientMod : IClientMod
         }
 
         ClosePanel();
+        DetachHudButtons();
         _autoMergeElapsed = 0f;
         _panelRefreshElapsed = 0f;
         _context = null;
@@ -531,6 +511,63 @@ public sealed class LootToolsClientMod : IClientMod
         });
     }
 
+    /// <summary>
+    /// Attaches the HUD toolbar buttons. Runs on the first frame after the client finishes entering an
+    /// area, so the HUD panel actually exists. Attaching them earlier (from <see cref="Load"/>, while the
+    /// client still sits on the login screen) leaves the following area load unable to complete: the
+    /// overlay stays up forever with no exception logged, which is exactly what happened with SDK 1.3.0.
+    /// </summary>
+    private void EnsureHudButtons(IGameServices game)
+    {
+        if (_hudAttached || _unloading)
+        {
+            return;
+        }
+
+        _hudAttached = true;
+
+        void Attach(string id, string text, Action onClick, SlotAttachmentOptions options)
+        {
+            try
+            {
+                _hudHandles.Add(game.Screens.RegisterSlotButton(ScreenSlot.HudTopRight, id, text, onClick, options));
+            }
+            catch (Exception ex)
+            {
+                _context?.Logger.Warn($"loottools: failed to attach HUD button '{id}': {ex.Message}");
+            }
+        }
+
+        Attach(LootToolsProtocol.SlotMagnetId, "Magnet", TriggerLootMagnet,
+            new SlotAttachmentOptions(Order: 10, Width: 76f, Height: 26f, Tooltip: "Pull filter-visible ground items nearby (Alt+M)."));
+        Attach(LootToolsProtocol.SlotAoePickupId, "Pickup", TriggerAoePickup,
+            new SlotAttachmentOptions(Order: 20, Width: 74f, Height: 26f, Tooltip: "Pick up filter-visible ground items in range (Alt+G)."));
+        Attach(LootToolsProtocol.SlotMergeId, "Merge", TriggerLootMerge,
+            new SlotAttachmentOptions(Order: 30, Width: 70f, Height: 26f, Tooltip: "Merge nearby partial ground stacks (Alt+R)."));
+        Attach(LootToolsProtocol.SlotFilterReloadId, "Filter", TriggerFilterReload,
+            new SlotAttachmentOptions(Order: 40, Width: 68f, Height: 26f, Tooltip: "Reload active local .filter file (Alt+F)."));
+        Attach(LootToolsProtocol.SlotPanelId, "Loot Tools", TogglePanel,
+            new SlotAttachmentOptions(Order: 50, Width: 92f, Height: 26f, Tooltip: "Open or close the Loot Tools settings & status panel (Alt+L)."));
+    }
+
+    private void DetachHudButtons()
+    {
+        foreach (IDisposable handle in _hudHandles)
+        {
+            try
+            {
+                handle.Dispose();
+            }
+            catch
+            {
+                // Ignore teardown errors: the HUD is already gone on disconnect.
+            }
+        }
+
+        _hudHandles.Clear();
+        _hudAttached = false;
+    }
+
     private void OnAreaEntered(AreaEventArgs args)
     {
         DispatchOnGameThread(() =>
@@ -544,7 +581,9 @@ public sealed class LootToolsClientMod : IClientMod
             _autoMergeElapsed = 0f;
             _panelRefreshElapsed = 0f;
             _activeAreaId = args.Area?.AreaName is { Length: > 0 } name ? $"{name} ({args.AreaId})" : args.AreaId;
-            RefreshFilterAndAreaSnapshot(ctx.Game);
+            EnsureUiFallback(ctx, ctx.Game);
+            EnsureHudButtons(ctx.Game);
+            RefreshFilterAndAreaSnapshot(ctx.Game, includeWorld: true);
 
             SyncPanelStatusLabels();
             SetPanelStatus($"Entered {_activeAreaId}. Ready.");
@@ -585,6 +624,7 @@ public sealed class LootToolsClientMod : IClientMod
             _activeAreaId = string.Empty;
             _lastVisibleItemCount = 0;
             ClosePanel();
+            DetachHudButtons();
         });
     }
 
@@ -601,7 +641,7 @@ public sealed class LootToolsClientMod : IClientMod
             if (_panelRefreshElapsed >= 0.25f)
             {
                 _panelRefreshElapsed = 0f;
-                RefreshFilterAndAreaSnapshot(ctx.Game);
+                RefreshFilterAndAreaSnapshot(ctx.Game, includeWorld: true);
                 SyncPanelStatusLabels();
             }
         }
@@ -609,7 +649,7 @@ public sealed class LootToolsClientMod : IClientMod
         if (_autoMergeEnabled)
         {
             AreaInfo? area = ctx.Game.Lifecycle.CurrentArea;
-            if (area is { IsTown: true } or { IsHideout: true } or { IsGuildHideout: true })
+            if (area is null || area is { IsTown: true } or { IsHideout: true } or { IsGuildHideout: true })
             {
                 return;
             }
@@ -670,7 +710,7 @@ public sealed class LootToolsClientMod : IClientMod
             .Take(LootToolsProtocol.MaxBatchEntityCount)];
     }
 
-    private void RefreshFilterAndAreaSnapshot(IGameServices game)
+    private void RefreshFilterAndAreaSnapshot(IGameServices game, bool includeWorld)
     {
         ItemFilterState filterState = game.ItemFilter.GetState();
         _activeFilterName = FormatFilterName(filterState);
@@ -683,6 +723,12 @@ public sealed class LootToolsClientMod : IClientMod
         else if (!string.IsNullOrWhiteSpace(game.Lifecycle.CurrentAreaId))
         {
             _activeAreaId = game.Lifecycle.CurrentAreaId!;
+        }
+
+        if (!includeWorld)
+        {
+            _lastVisibleItemCount = 0;
+            return;
         }
 
         float maxWorldDist = _magnetRadiusCells * LootToolsProtocol.WorldUnitsPerGridCell;
@@ -698,7 +744,7 @@ public sealed class LootToolsClientMod : IClientMod
 
         if (_context is { } ctx)
         {
-            RefreshFilterAndAreaSnapshot(ctx.Game);
+            RefreshFilterAndAreaSnapshot(ctx.Game, includeWorld: true);
         }
 
         if (window.Find<ITextBox>("magnet_radius_textbox") is { } magnetBox)
@@ -934,14 +980,58 @@ public sealed class LootToolsClientMod : IClientMod
         _ => ToastSeverity.Info,
     };
 
-    private static void EnsureVirtualUiFallback(IClientContext context, IGameServices game)
+    /// <summary>
+    /// Registers the panel <c>.ui</c> once the client is actually inside an area. Doing this from
+    /// <see cref="Load"/> (login screen, no UI root yet) is what made the next area load hang forever, so
+    /// <c>mod.json</c> no longer declares it under <c>overlays</c> either — the loader would inject it at the
+    /// same bad moment. The full bundled file is used when present, the inline fallback otherwise.
+    /// </summary>
+    private void EnsureUiFallback(IClientContext context, IGameServices game)
     {
-        if (!game.Files.Exists(LootToolsProtocol.PanelUiPath))
+        if (_uiFallbackInstalled || _unloading)
         {
+            return;
+        }
+
+        _uiFallbackInstalled = true;
+
+        try
+        {
+            if (game.Files.Exists(LootToolsProtocol.PanelUiPath))
+            {
+                return;
+            }
+
+            string ui = TryReadBundledPanelUi(context.ModDirectory) ?? FallbackPanelUi;
             context.TrackDisposable(game.Files.RegisterVirtualTextFile(
                 LootToolsProtocol.PanelUiPath,
-                FallbackPanelUi,
-                priority: 50));
+                ui,
+                priority: 60));
+        }
+        catch (Exception ex)
+        {
+            context.Logger.Warn($"loottools: failed to register panel ui: {ex.Message}");
+        }
+    }
+
+    private static string? TryReadBundledPanelUi(string modDirectory)
+    {
+        try
+        {
+            string path = Path.Combine(
+                modDirectory,
+                "client-assets",
+                "Metadata",
+                "UI",
+                "Mods",
+                "LootTools",
+                "LootToolsPanel.ui");
+
+            return File.Exists(path) ? File.ReadAllText(path) : null;
+        }
+        catch
+        {
+            return null;
         }
     }
 

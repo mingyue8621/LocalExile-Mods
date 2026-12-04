@@ -22,10 +22,7 @@
     ],
     "assembly": "stashqol.Client.dll",
     "payloadDir": "client-assets",
-    "overlays": [
-      "Metadata/UI/Mods/StashQol/RegexRoller.ui",
-      "Metadata/UI/Mods/StashQol/PobImport.ui"
-    ],
+    "overlays": [],
     "replaces": [],
     "rawAccess": false,
     "customOpcodes": [],
