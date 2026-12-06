@@ -1,88 +1,75 @@
 {
   "version": 1,
   "settings": {
-    "mcpEnabled": {
-      "type": "bool", "default": false, "label": "外部 AI 控制（MCP）",
-      "description": "给玩家队伍里的机器人开一个需鉴权的本地回环 MCP 接口。", "applies": "restart"
-    },
-    "mcpPort": {
-      "type": "integer", "default": 6194, "min": 1024, "max": 65535,
-      "label": "MCP 端口", "description": "外部 AI 客户端连接的本地回环 HTTP 端口。", "applies": "restart"
-    },
-    "mcpLeaseSeconds": {
-      "type": "integer", "default": 30, "min": 15, "max": 120,
-      "label": "外部控制时长", "description": "外部接管多久没人续期就交还给普通 AI。",
-      "format": "duration", "unit": "s", "applies": "restart"
-    },
     "maxBots": {
       "type": "integer", "default": 100, "min": 0, "max": 1000,
-      "label": "机器人数上限",
-      "description": "整个服务器加起来的机器人最多这么多个。"
+      "label": "Most bots",
+      "description": "Bots at most across the whole server."
     },
     "townBotsMode": {
       "type": "choice", "default": "auto",
       "options": [
-        { "value": "auto", "label": "自动（按机器人上限推算）" },
-        { "value": "custom", "label": "按城镇自定义数量" },
-        { "value": "organic", "label": "自然（只看生命周期）" }
+        { "value": "auto", "label": "Automatic (from Most bots)" },
+        { "value": "custom", "label": "Custom count per town" },
+        { "value": "organic", "label": "Organic (life cycle only)" }
       ],
-      "label": "城镇访客",
-      "description": "自动：按机器人上限给每个城镇推算数量；按城镇自定义：使用「每城镇机器人数」（可调低也可调高）；自然：从不补人，只显示自己任务走到该城镇的机器人。"
+      "label": "Town visitors",
+      "description": "Automatic scales each town from Most bots; Custom uses Bots per town (lower or boosted); Organic never backfills towns and only shows bots whose own quests bring them there."
     },
     "townBots": {
       "type": "range", "of": "integer", "default": [2, 5], "min": 0, "max": 25,
-      "label": "每城镇机器人数（自定义）",
-      "description": "「城镇访客」设为按城镇自定义时，你所在城镇保留的访客数量，最多 25 个。"
+      "label": "Bots per town (Custom)",
+      "description": "Visiting bots kept in a town you are in when Town visitors is set to Custom, at most 25."
     },
     "persistenceMode": {
       "type": "choice", "default": "cycling",
       "options": [
-        { "value": "cycling", "label": "循环（终章后退场）" },
-        { "value": "persistent", "label": "持久（1-100 级世界）" }
+        { "value": "cycling", "label": "Cycling (retire after Epilogue)" },
+        { "value": "persistent", "label": "Persistent (level 1-100 world)" }
       ],
-      "label": "角色生命周期",
-      "description": "循环：全部剧情任务完成后删除该机器人，城镇重新分配任务机器人。持久：账号与角色保留到终局并升到 100 级，bots.json 丢失时从存档恢复，且从不跨章节传送。"
+      "label": "Character lifecycle",
+      "description": "Cycling deletes a bot after all campaign quests and lets towns reassign questing bots. Persistent keeps accounts and characters through endgame up to level 100, recovers them from saves if bots.json is missing, and never warps them across acts."
     },
     "firstSpawnSeconds": {
       "type": "integer", "default": 60, "min": 0, "max": 86400, "format": "duration", "unit": "s",
-      "label": "首个机器人延迟",
-      "description": "网关启动多久后创建第一个机器人。"
+      "label": "First bot after",
+      "description": "How long after the Gateway starts the first bot is created."
     },
     "spawnIntervalSeconds": {
       "type": "integer", "default": 60, "min": 1, "max": 86400, "format": "duration", "unit": "s",
-      "label": "新增间隔",
-      "description": "没到上限时，每隔这么久新增一个机器人。"
+      "label": "A new bot every",
+      "description": "How often a new bot is created, while there are fewer than the most."
     },
     "league": {
       "type": "text", "default": "Standard", "minLength": 1,
-      "label": "联赛",
-      "description": "机器人角色所在的联赛。",
+      "label": "League",
+      "description": "The league of the bots' characters.",
       "applies": "restart"
     },
     "questMinutes": {
       "type": "range", "of": "integer", "default": [2, 6], "min": 1, "max": 120, "unit": "min",
-      "label": "任务时长",
-      "description": "看不见的任务要跑多久：在这个区间里随机。"
+      "label": "Quest time",
+      "description": "How long a quest takes, out of sight: a random time in this range."
     },
     "townActivities": {
       "type": "range", "of": "integer", "default": [2, 4], "min": 1, "max": 20,
-      "label": "城镇活动数",
-      "description": "一次进城逛几个地方。"
+      "label": "Things to do in town",
+      "description": "How many places a staying visit goes to in town."
     },
     "idleSeconds": {
       "type": "range", "of": "integer", "default": [8, 75], "min": 1, "max": 3600, "format": "duration", "unit": "s",
-      "label": "每处停留",
-      "description": "机器人在城镇每个地方站多久。"
+      "label": "Time at each place",
+      "description": "How long a bot stands at each place in town."
     },
     "deathChancePerQuest": {
       "type": "number", "default": 0.15, "min": 0, "max": 1, "format": "percent",
-      "label": "任务死亡概率",
-      "description": "死一次就会重新做这个任务。"
+      "label": "Death chance per quest",
+      "description": "A death makes the bot retry the quest."
     },
     "statusSeconds": {
       "type": "integer", "default": 10, "min": 1, "max": 3600, "format": "duration", "unit": "s",
-      "label": "状态文件间隔",
-      "description": "多久重写一次 data/mods/playerbots/logs/status.txt 与 data/mods/playerbots/bots.json。",
+      "label": "Status file every",
+      "description": "How often data/mods/playerbots/logs/status.txt and data/mods/playerbots/bots.json are rewritten.",
       "advanced": true
     }
   }
