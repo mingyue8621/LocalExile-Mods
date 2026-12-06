@@ -1,12 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
-    <Compile Remove="Converter/**/*.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
     <!-- The operator's import assistant travels with the mod, so one folder carries the front end and the tool that
-         prepares a build for it. It is a Python script with its deployment notes, not part of the assembly. Top level:
-         tools/build-release.ps1 stages a project mod's top-level output files only. -->
-    <None Update="POB导入助手.py;POB导入功能部署与使用说明.md" CopyToOutputDirectory="PreserveNewest" />
+         prepares a build for it. It is a Python script with its deployment notes, not part of the assembly. They stay
+         in the mod root (shared files) while this project lives in Server/ per the Server/Client layout. -->
+    <None Include="..\POB导入助手.py" Link="POB导入助手.py" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\POB导入功能部署与使用说明.md" Link="POB导入功能部署与使用说明.md" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
