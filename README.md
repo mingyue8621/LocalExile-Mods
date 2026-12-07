@@ -72,6 +72,7 @@ works with. The maintainers publish the releases of the mods in this repository.
 | [mercenaries326](mods/mercenaries326/) | 把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。 |
 | [namesmith](mods/namesmith/) | Gives rare drops and rare monsters rich thematic generated names (customizable in names.json) and lets you custom-name any item on your cursor with /rename. |
 | [nessadevelopmenttabs](mods/nessadevelopmenttabs/) | 在列出这个模组的联赛里，奈莎会卖觉醒宝石、卓越宝石、地图、起源地图与传奇地图。 (a league's mod) |
+| [overlay](mods/overlay/) | Dear ImGui and ImPlot in-game overlay and shared Mod-Tab Hub powered by LECE 1.5.0+ (DX12 and Vulkan). Includes live Status, Player, Entities, Mod Tabs, Console, Help command forms, World/Travel, Character tools, interactive server walkable Minimap with right-click teleport, Sync drift and Timing charts, Packet counters, Capture Checklist with click-through HUD strip, Log, and Settings. Insert toggles; /overlay prints a chat summary without LECE. |
 | [petloot](mods/petloot/) | Worn pets collect selected currency with per-character filters and an immediate pause switch. |
 | [phreciaascendancies](mods/phreciaascendancies/) | 先祖菲西亚的替换升华职业与菲西亚联赛（同时还需要神像模组）。 (a league's mod) |
 | [playerbots](mods/playerbots/) | Server-driven characters that play the campaign, visit the towns and can join a party, so a server feels lived in (a league's mod) |
