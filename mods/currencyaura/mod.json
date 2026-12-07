@@ -1,14 +1,11 @@
 {
   "id": "currencyaura",
   "name": "通货拾取",
-  "description": "在游戏过程中自动拾取身边的通货，跟金币一样：宝珠、卷轴、精华、化石、油、裂片，命运卡与圣甲虫也可以选。半径可调，还能设永不拾取名单；装备、药剂和宝石永远留在地上。",
+  "description": "像金币一样自动拾取你身边的通货，命运卡、圣甲虫与裂片可选，还能设一个延迟，让你先看到掉落落地。半径可调，也能设永不拾取名单；装备、药剂和宝石永远留在地上。",
   "author": "EveryDayEngineering",
-  "version": "1.0.2",
+  "version": "1.2.0",
   "compatibleClientVersions": [
-    "0.6.0-beta",
-    "0.6.1-beta",
-    "0.7.0-beta",
-    "0.7.1-beta"
+    "0.7.3-beta"
   ],
   "kind": "feature",
   "depends": ["Game"],

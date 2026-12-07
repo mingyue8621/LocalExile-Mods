@@ -5,7 +5,7 @@
       "type": "bool",
       "default": true,
       "label": "自动拾取",
-      "description": "自动把身边的通货捡起来。游戏内可用 /currencyaura on|off 开关。"
+      "description": "自动拾取你身边的通货。/currencyaura on|off 可以在游戏里开关。"
     },
     "radius": {
       "type": "integer",
@@ -14,26 +14,53 @@
       "max": 100,
       "label": "拾取半径",
       "unit": "格",
-      "description": "物品要多近才会被捡起。金币自身的自动拾取范围是 15 格。"
+      "description": "物品要多近才会被拾取。金币自带的自动拾取范围是 15 格。"
+    },
+    "delay": {
+      "type": "bool",
+      "default": true,
+      "label": "先让我看到掉落",
+      "description": "先等一会儿再捡，让你能看到它掉下来（名字、光柱、声音）。关掉就是立刻拾取。"
+    },
+    "delaySeconds": {
+      "type": "number",
+      "default": 2,
+      "min": 0.5,
+      "max": 15,
+      "step": 0.5,
+      "unit": "秒",
+      "label": "拾取延迟",
+      "description": "物品掉落（或第一次进入大约一屏范围）之后多久捡起，0.5 秒一档。",
+      "when": {
+        "delay": true
+      }
     },
     "cards": {
       "type": "bool",
       "default": true,
       "label": "命运卡",
-      "description": "同时拾取命运卡。"
+      "description": "也拾取命运卡。"
     },
     "scarabs": {
       "type": "bool",
       "default": true,
       "label": "圣甲虫",
-      "description": "同时拾取圣甲虫。"
+      "description": "也拾取圣甲虫。"
+    },
+    "fragments": {
+      "type": "bool",
+      "default": true,
+      "label": "裂片与钥匙",
+      "description": "也拾取其它裂片：献祭与凡世裂片、塑界者、裂界者与终极裂界者裂片、伊瑞尔之钥、纹章、徽记、裂隙石、玛文等邀请函、圣物库之钥、古灵余烬与回响。"
     },
     "skip": {
       "type": "list",
       "default": [],
       "label": "永不拾取",
-      "description": "写在这里的精确物品名（或 metadata id）会一直留在地上，例如 Scroll Fragment。",
-      "item": { "type": "text" }
+      "description": "留在地上的物品全名（或 metadata id），例如 Scroll Fragment。",
+      "item": {
+        "type": "text"
+      }
     }
   }
 }
