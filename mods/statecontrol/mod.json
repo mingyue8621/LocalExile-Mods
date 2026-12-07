@@ -3,11 +3,12 @@
   "name": "状态控制",
   "description": "一组 /scon 开头的聊天命令，用于测试和练习：具名存档与载入角色、整组角色和仓库（/scon save_character、load_character、saveall_characters、loadall_characters、save_stash、load_stash、undo_stash、list、delete），设置等级（/scon level），解锁万神殿（/scon pantheon），角色改名（/scon rename_character），管理仓库页（/scon clear_stash、fill_stash、add_tab、remove_tab、organise_stash），以及一键生成每个升华的 100 级角色（/scon make_characters）。",
   "author": "marshmellion",
-  "version": "2.2.3",
+  "version": "2.3.0",
   "compatibleClientVersions": [
     "0.7.0-beta",
     "0.7.1-beta",
-    "0.7.2-beta"
+    "0.7.2-beta",
+    "0.7.3-beta"
   ],
   "kind": "feature",
   "depends": [

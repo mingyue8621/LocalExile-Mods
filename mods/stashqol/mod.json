@@ -3,9 +3,11 @@
   "name": "仓库体验优化",
   "description": "仓库与背包的便捷操作：一键存入、一键卖店、12×5 背包整理、地图三合一升阶、枯萎油液级联、正则洗点、Ctrl+Shift+右键批量堆叠、PoB 天赋自动分配，以及自定义仓库亲和。可选 LECE 原生界面，也可用 /stashqol 指令。",
   "author": "mrnamwen",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibleClientVersions": [
-    "0.7.1-beta"
+    "0.7.1-beta",
+    "0.7.2-beta",
+    "0.7.3-beta"
   ],
   "kind": "feature",
   "depends": [

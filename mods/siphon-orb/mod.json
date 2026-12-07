@@ -3,9 +3,11 @@
   "name": "虹吸宝珠",
   "description": "新增「虹吸宝珠」与「充能虹吸宝珠」两种自制通货：带原生重组台风格的词缀选择界面（也可用 /siphon 指令），从一件魔法或稀有物品上偷走一条固定词缀，再赋到另一件物品上。",
   "author": "mrnamwen",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "compatibleClientVersions": [
-    "0.7.1-beta"
+    "0.7.1-beta",
+    "0.7.2-beta",
+    "0.7.3-beta"
   ],
   "kind": "feature",
   "depends": [

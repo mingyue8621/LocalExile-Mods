@@ -3,8 +3,8 @@
   "name": "转世轮回",
   "description": "找娜瓦莉让角色退隐安享，换一项永久加成或一笔金币，再带着已开通的传送点和《生平之书》重开新的一生。",
   "author": "evrydayjunglist",
-  "version": "0.1.2",
-  "compatibleClientVersions": ["0.7.1-beta"],
+  "version": "0.2.0",
+  "compatibleClientVersions": ["0.7.1-beta", "0.7.2-beta", "0.7.3-beta"],
   "depends": ["Game"],
   "leagues": "listed",
   "nativeClient": {
