@@ -74,8 +74,10 @@ if ($projects.Count -eq 1) {
     # The server's own assemblies and LocalExile's modules are referenced, not shipped: every mod uses the Gateway's. A
     # copy of one in the mod's folder would load as a type of its own. The mod's own assembly is shipped also while
     # LocalExile still has a module of that name (a module that became this mod).
+    # -Encoding UTF8: this checkout's Modules carry Chinese text (汉化), and Windows PowerShell 5.1 reads a BOM-less UTF-8
+    # file as ANSI, which turns a module.json with Chinese into invalid JSON and stops the build.
     $server = @(Get-ChildItem -LiteralPath (Join-Path $LocalExileRoot 'Modules') -Filter 'module.json' -File -Recurse |
-        ForEach-Object { [IO.Path]::GetFileName((Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).assembly) } |
+        ForEach-Object { [IO.Path]::GetFileName((Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).assembly) } |
         Where-Object { $_ -ne "$Id.dll" })
     Get-ChildItem -LiteralPath $output -File |
         Where-Object { $_.Extension -ne '.pdb' -and $_.Name -notlike 'GameServer.*' -and $_.Name -notin $server } |
