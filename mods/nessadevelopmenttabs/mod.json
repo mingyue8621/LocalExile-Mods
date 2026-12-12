@@ -1,7 +1,7 @@
 {
   "id": "nessadevelopmenttabs",
-  "name": "Nessa's development tabs",
-  "description": "Nessa sells Awakened Gems, Exceptional Gems, Maps, Originator Maps and Unique Maps in the leagues that list this mod.",
+  "name": "奈莎开发页",
+  "description": "在列出这个模组的联赛里，奈莎会卖觉醒宝石、卓越宝石、地图、起源地图与传奇地图。",
   "author": "evrydayjunglist",
   "version": "1.1.0",
   "compatibleClientVersions": [

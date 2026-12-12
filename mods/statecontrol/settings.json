@@ -3,13 +3,13 @@
   "settings": {
     "fillAmount": {
       "type": "integer", "default": 1000, "min": 1, "max": 50000,
-      "label": "Fill amount",
-      "description": "How many of each item /scon fill_stash puts in a slot of a special tab (currency, fragments, essences and the like), up to the slot's own limit."
+      "label": "填充数量",
+      "description": "/scon fill_stash 往特殊页（通货、裂片、精华之类）的每个格子放多少个，上限是该格自己的堆叠上限。"
     },
     "questPassivePoints": {
       "type": "integer", "default": 24, "min": 0, "max": 200,
-      "label": "Quest passive points",
-      "description": "The passive skill points /scon make_characters gives a new character for the campaign's quests: 22 from quests and 2 for killing all three bandits."
+      "label": "任务天赋点",
+      "description": "/scon make_characters 给新角色的剧情任务天赋点：任务给 22 点，击杀三个盗贼再加 2 点。"
     }
   }
 }

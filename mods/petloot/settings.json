@@ -1,36 +1,69 @@
 {
   "version": 1,
+  "renamed": {
+    "radius": "range",
+    "currency": "commonCurrency",
+    "divinationCard": "divinationCards",
+    "mapFragment": "mapFragments"
+  },
   "settings": {
     "enabled": {
       "type": "bool",
       "default": true,
-      "label": "Pickup enabled",
-      "description": "Default for characters without a saved profile."
+      "label": "启用自动拾取",
+      "description": "关闭后宠物什么也不捡。"
     },
     "gold": {
       "type": "bool",
       "default": true,
-      "label": "Pet gold pickup"
+      "label": "金币"
+    },
+    "commonCurrency": {
+      "type": "bool",
+      "default": true,
+      "label": "常见通货",
+      "description": "混沌石、神圣石、点金石、链接石等 20 种常用通货；单项覆盖优先。"
+    },
+    "allCurrency": {
+      "type": "bool",
+      "default": true,
+      "label": "全部通货",
+      "description": "所有通货类物品（通货、可堆叠通货、矿坑可镶嵌通货等）。关掉只捡上面的常见通货预设。"
+    },
+    "divinationCards": {
+      "type": "bool",
+      "default": false,
+      "label": "命运卡"
+    },
+    "mapFragments": {
+      "type": "bool",
+      "default": false,
+      "label": "地图 / 碎片"
     },
     "range": {
       "type": "integer",
       "default": 60,
       "min": 5,
       "max": 100,
-      "label": "Pickup radius",
-      "unit": "cells"
+      "label": "拾取半径",
+      "unit": "格",
+      "description": "宠物只捡这个范围内的掉落，可设 5 - 100 格。"
     },
-    "commonCurrency": {
-      "type": "bool",
-      "default": true,
-      "label": "Common currency preset",
-      "description": "Only the 20 currencies listed in the README; explicit rules override it."
+    "movementSpeed": {
+      "type": "number",
+      "default": 2,
+      "min": 0.25,
+      "max": 10,
+      "format": "multiplier",
+      "label": "宠物移动速度",
+      "description": "跟随、拾取与返回的速度倍率；1 是原速，2 是两倍速。"
     },
     "rules": {
       "type": "map",
       "default": {},
-      "label": "Item overrides",
-      "description": "Exact item name or metadata id: 0 blocks, 1-65535 is the minimum ground stack.",
+      "label": "单项覆盖",
+      "advanced": true,
+      "description": "精确物品名或 metadata：0 屏蔽，1-65535 是最少地面堆叠数。优先于上面的分类勾选。",
       "value": {
         "type": "integer",
         "min": 0,
@@ -40,7 +73,7 @@
     "profiles": {
       "type": "map",
       "default": {},
-      "label": "Character profiles",
+      "label": "角色配置",
       "advanced": true,
       "value": {
         "type": "group",
@@ -48,38 +81,41 @@
           "enabled": {
             "type": "bool",
             "default": true,
-            "label": "Pickup enabled",
-            "description": "Default for characters without a saved profile."
+            "label": "启用拾取",
+            "description": "没有保存过配置的角色用这个默认值。"
           },
           "gold": {
             "type": "bool",
             "default": true,
-            "label": "Pet gold pickup"
+            "label": "宠物拾取金币"
+          },
+          "commonCurrency": {
+            "type": "bool",
+            "default": true,
+            "label": "常见通货"
+          },
+          "allCurrency": {
+            "type": "bool",
+            "default": true,
+            "label": "全部通货"
+          },
+          "divinationCards": {
+            "type": "bool",
+            "default": false,
+            "label": "命运卡"
+          },
+          "mapFragments": {
+            "type": "bool",
+            "default": false,
+            "label": "地图 / 碎片"
           },
           "range": {
             "type": "integer",
             "default": 60,
             "min": 5,
             "max": 100,
-            "label": "Pickup radius",
-            "unit": "cells"
-          },
-          "commonCurrency": {
-            "type": "bool",
-            "default": true,
-            "label": "Common currency preset",
-            "description": "Only the 20 currencies listed in the README; explicit rules override it."
-          },
-          "rules": {
-            "type": "map",
-            "default": {},
-            "label": "Item overrides",
-            "description": "Exact item name or metadata id: 0 blocks, 1-65535 is the minimum ground stack.",
-            "value": {
-              "type": "integer",
-              "min": 0,
-              "max": 65535
-            }
+            "label": "拾取半径",
+            "unit": "格"
           },
           "movementSpeed": {
             "type": "number",
@@ -87,50 +123,22 @@
             "min": 0.25,
             "max": 10,
             "format": "multiplier",
-            "label": "Pet movement speed",
-            "description": "Multiplier for following, collecting and returning; 1 is normal speed, 2 is double speed."
+            "label": "宠物移动速度",
+            "description": "跟随、拾取与返回的速度倍率；1 是原速，2 是两倍速。"
           },
-          "allCurrency": {
-            "type": "bool",
-            "default": false,
-            "label": "All stackable currency"
-          },
-          "divinationCards": {
-            "type": "bool",
-            "default": false,
-            "label": "Stackable divination cards"
-          },
-          "mapFragments": {
-            "type": "bool",
-            "default": false,
-            "label": "Stackable map fragments"
+          "rules": {
+            "type": "map",
+            "default": {},
+            "label": "单项覆盖",
+            "description": "精确物品名或 metadata：0 屏蔽，1-65535 是最少地面堆叠数。",
+            "value": {
+              "type": "integer",
+              "min": 0,
+              "max": 65535
+            }
           }
         }
       }
-    },
-    "movementSpeed": {
-      "type": "number",
-      "default": 2,
-      "min": 0.25,
-      "max": 10,
-      "format": "multiplier",
-      "label": "Pet movement speed",
-      "description": "Multiplier for following, collecting and returning; 1 is normal speed, 2 is double speed."
-    },
-    "allCurrency": {
-      "type": "bool",
-      "default": false,
-      "label": "All stackable currency"
-    },
-    "divinationCards": {
-      "type": "bool",
-      "default": false,
-      "label": "Stackable divination cards"
-    },
-    "mapFragments": {
-      "type": "bool",
-      "default": false,
-      "label": "Stackable map fragments"
     }
   }
 }

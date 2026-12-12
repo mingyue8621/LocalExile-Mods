@@ -38,15 +38,15 @@ public sealed class PrestigeMod : IMod
             return Choose(player, reward);
         if (action == "confirm" && args.Length == 1)
             return settings.AllowChatConfirmation ? Confirm(player, npc: false)
-                : Reply(player, "Speak to Navali in Karui Shores to confirm your chosen reward.");
+                : Reply(player, "去卡鲁海岸找娜瓦莉确认你选的奖励。");
         if (action == "cancel")
         {
             if (selections.TryGetValue(player, out var selected) && selected.Confirmed)
-                return Reply(player, "Your confirmed retirement is being saved.");
+                return Reply(player, "你已确认的退隐正在保存中。");
             selections.Remove(player);
-            return Reply(player, "Prestige choice cancelled.");
+            return Reply(player, "已取消转世选择。");
         }
-        return Reply(player, "Use /prestige, /prestige history, /prestige choose life|mana|speed|gold, /prestige confirm, or /prestige cancel.");
+        return Reply(player, "用法：/prestige、/prestige history、/prestige choose life|mana|speed|gold、/prestige confirm、/prestige cancel。");
     }
 
     Task Interact(Player player) => selections.TryGetValue(player, out _)
@@ -61,18 +61,18 @@ public sealed class PrestigeMod : IMod
         var save = CharacterSaves.Load(name);
         bool kitava = save is not null && PrestigeRetirement.HasEarnedKitava(save);
         int level = player.Pools.Level;
-        await Reply(player, $"Navali, the Chronicler — prestige rank {history.Rank}. Next: rank {rank} at level {PrestigeRules.RequiredLevel(settings, rank)}. You are level {level}."
-            + (settings.RequireKitava ? $" Act 10 Kitava this life: {(kitava ? "complete" : "required")}." : ""));
+        await Reply(player, $"记述者娜瓦莉 —— 转世阶位 {history.Rank}。下一阶：第 {rank} 阶，需要 {PrestigeRules.RequiredLevel(settings, rank)} 级。你现在 {level} 级。"
+            + (settings.RequireKitava ? $" 本世第十章奇塔弗：{(kitava ? "已完成" : "未完成")}。" : ""));
         var offers = Enum.GetValues<PrestigeReward>().Where(reward => PrestigeRules.RewardError(settings, history, reward) is null);
-        await Reply(player, "Choose one: " + string.Join(", ", offers.Select(reward => Describe(reward, PrestigeRules.RewardValue(settings, rank, reward)))) + ".");
-        await Reply(player, "Restart at level 1 on the Twilight Strand with new campaign quests, rewards, penalties, passives and ascendancy. Keep your identity, cosmetics, stash, gold, Atlas, prestige history and discovered waypoints.");
+        await Reply(player, "任选一项：" + string.Join("、", offers.Select(reward => Describe(reward, PrestigeRules.RewardValue(settings, rank, reward)))) + "。");
+        await Reply(player, "将在暮光海滩从 1 级重开：剧情任务、奖励、惩罚、天赋和升华都重新来过。保留你的名字与外观、仓库、金币、异界图鉴、转世记录和已发现的传送点。");
         if (PrestigeRetirement.InventoryRefusal(player) is { } why) await Reply(player, why);
-        await Reply(player, "Use /prestige choose life|mana|speed|gold in town. View past lives with /prestige history.");
+        await Reply(player, "在城镇里用 /prestige choose life|mana|speed|gold 选择。用 /prestige history 查看过去的每一世。");
     }
 
     async Task Choose(Player player, PrestigeReward reward)
     {
-        if (!Game.InTown(player)) { await Reply(player, "Choose your prestige reward in town."); return; }
+        if (!Game.InTown(player)) { await Reply(player, "请在城镇里选择转世奖励。"); return; }
         if (player.Character.Name is not { } name) return;
         int rank = PrestigeRetirement.History(name).Rank;
         if (PrestigeRetirement.Check(player, settings, rank, reward) is { } why) { await Reply(player, why); return; }
@@ -80,18 +80,18 @@ public sealed class PrestigeMod : IMod
         if (selection.Confirmed) return;
         selection.Rank = rank;
         selection.Reward = reward;
-        await Reply(player, $"Rank {rank + 1}: {Describe(reward, PrestigeRules.RewardValue(settings, rank + 1, reward))}. Confirming ends this session and resets your level, XP, campaign and build. Select the same character to begin again. Your stash, waypoints and Book of Lives carry forward.");
+        await Reply(player, $"第 {rank + 1} 阶：{Describe(reward, PrestigeRules.RewardValue(settings, rank + 1, reward))}。确认后会结束本次会话，等级、经验、剧情和天赋全部重置；重新选同一个角色即可开始新的一世。仓库、传送点和《生平之书》都会保留。");
         await Reply(player, settings.AllowChatConfirmation
-            ? "Speak to Navali in Karui Shores or type /prestige confirm to retire. /prestige cancel keeps this life."
-            : "Speak to Navali in Karui Shores to retire. /prestige cancel keeps this life.");
+            ? "去卡鲁海岸找娜瓦莉说话，或输入 /prestige confirm 完成退隐。/prestige cancel 保留这一世。"
+            : "去卡鲁海岸找娜瓦莉说话即可退隐。/prestige cancel 保留这一世。");
     }
 
     async Task Confirm(Player player, bool npc)
     {
         if (!Game.InTown(player) || (npc && !PrestigeChronicler.IsNearby(player)))
-        { await Reply(player, "Return to town and stand beside Navali to confirm with her."); return; }
+        { await Reply(player, "回城镇站到娜瓦莉身边再确认。"); return; }
         if (!selections.TryGetValue(player, out var selection))
-        { await Reply(player, "Choose a reward with /prestige choose before confirming."); return; }
+        { await Reply(player, "先用 /prestige choose 选中一项奖励再确认。"); return; }
         if (selection.Confirmed) return;
         string? why = PrestigeRetirement.Check(player, settings, selection.Rank, selection.Reward);
         if (why is not null) { selections.Remove(player); await Reply(player, why); return; }
@@ -102,7 +102,7 @@ public sealed class PrestigeMod : IMod
 
     async Task End(Player player)
     {
-        try { await Program.EndAsync(player, "prestige retirement", "Navali is recording this life. Select your character again."); }
+        try { await Program.EndAsync(player, "prestige retirement", "娜瓦莉正在记录这一世，请重新选择你的角色。"); }
         catch (Exception error) { selections.Remove(player); log($"Could not finish retiring {player.Character.Name}: {error.Message}"); }
     }
 
@@ -121,16 +121,16 @@ public sealed class PrestigeMod : IMod
         if (player.Character.Name is not { } name) return;
         int page = 1;
         if (args.Length > 2 || (args.Length == 2 && !int.TryParse(args[1], NumberStyles.None, CultureInfo.InvariantCulture, out page)))
-        { await Reply(player, "Use /prestige history [page]."); return; }
+        { await Reply(player, "用法：/prestige history [页码]。"); return; }
         var history = PrestigeRetirement.History(name);
-        if (history.Rank == 0) { await Reply(player, "Book of Lives: your first life is still in progress."); return; }
+        if (history.Rank == 0) { await Reply(player, "《生平之书》：你的第一世还在进行中。"); return; }
         int pages = 1 + (history.Rank - 1) / 5;
-        if (page < 1 || page > pages) { await Reply(player, $"Choose a page from 1 to {pages}."); return; }
-        await Reply(player, $"Book of Lives — {name}, rank {history.Rank}. Page {page}/{pages}.");
+        if (page < 1 || page > pages) { await Reply(player, $"请选择第 1 到 {pages} 页。"); return; }
+        await Reply(player, $"《生平之书》—— {name}，阶位 {history.Rank}。第 {page}/{pages} 页。");
         foreach (var life in history.Lives.Reverse().Skip((page - 1) * 5).Take(5))
-            await Reply(player, $"Rank {life.Rank}: level {life.ActualLevel} {life.Ascendancy} (required {life.RequiredLevel}), {Describe(life.Reward, life.Value)}."
-                + (life.HeirloomMilestone ? " Heirloom milestone recorded." : "")
-                + (life.LevelHundredMilestone ? " First level-100 prestige recorded." : ""));
+            await Reply(player, $"第 {life.Rank} 阶：{life.ActualLevel} 级 {life.Ascendancy}（要求 {life.RequiredLevel} 级），{Describe(life.Reward, life.Value)}。"
+                + (life.HeirloomMilestone ? " 已记录传家宝里程碑。" : "")
+                + (life.LevelHundredMilestone ? " 已记录首次 100 级转世。" : ""));
     }
 
     static Task Reply(Player player, string line) => player.Commands!.Reply(line);
@@ -141,7 +141,7 @@ public sealed class PrestigeMod : IMod
     };
     static string Describe(PrestigeReward reward, int value) => reward switch
     {
-        PrestigeReward.Life => $"+{value} maximum life", PrestigeReward.Mana => $"+{value} maximum mana",
-        PrestigeReward.MovementSpeed => $"+{value}% movement speed", _ => $"{value:N0} league gold"
+        PrestigeReward.Life => $"+{value} 最大生命", PrestigeReward.Mana => $"+{value} 最大魔力",
+        PrestigeReward.MovementSpeed => $"+{value}% 移动速度", _ => $"{value:N0} 联赛金币"
     };
 }

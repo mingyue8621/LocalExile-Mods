@@ -1,0 +1,15 @@
+{
+  "id": "we",
+  "name": "守望之眼与崇高愿景",
+  "description": "用你指定的光环词缀做出一颗守望之眼或崇高愿景：独特外观与名字、满滚动，命令 /we 与 /sv。",
+  "author": "jienile297-lang",
+  "version": "1.0.0",
+  "compatibleClientVersions": [
+    "0.6.1-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all"
+}

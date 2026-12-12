@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- GM Web Tool: serves gm.html on loopback and runs its picked commands in game. Everything else is in
+       Directory.Build.props. The page and the name table stay in the mod root (shared files); this project lives in
+       Server/ per the Server/Client layout. -->
+
+  <ItemGroup>
+    <None Include="..\gm.html" Link="gm.html" CopyToOutputDirectory="PreserveNewest" />
+    <!-- 中文名表：/names 用它把区域、怪物、物品显示成中文（缺文件时页面仍可用，只是英文）。 -->
+    <None Include="..\zh.json.gz" Link="zh.json.gz" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -82,9 +82,12 @@ if ($projects.Count -eq 1) {
     Get-ChildItem -LiteralPath $output -File |
         Where-Object { $_.Extension -ne '.pdb' -and $_.Name -notlike 'GameServer.*' -and $_.Name -notin $server } |
         Copy-Item -Destination $stage
-    # The leagues and world data it brings (mods/Directory.Build.props copies them to the build).
-    Get-ChildItem -LiteralPath $output -Directory | Where-Object { $_.Name -in 'Leagues', 'sql' } |
+    # The folders it brings: the leagues and world data (mods/Directory.Build.props copies them to the build), and a
+    # program it runs beside itself (playertitle's overlay), built into overlay/ by its own target.
+    Get-ChildItem -LiteralPath $output -Directory | Where-Object { $_.Name -in 'Leagues', 'sql', 'overlay' } |
         Copy-Item -Destination $stage -Recurse
+    # Debug symbols stay out of the release, in those folders too.
+    Get-ChildItem -LiteralPath $stage -Recurse -File -Filter '*.pdb' | ForEach-Object { [IO.File]::Delete($_.FullName) }
     $built = 'project'
 } else {
     $rootScripts = @(Get-ChildItem -LiteralPath $folder -Filter '*.cs' -File)

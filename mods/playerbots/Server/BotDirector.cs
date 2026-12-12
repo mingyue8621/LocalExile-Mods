@@ -161,8 +161,14 @@ sealed partial class BotDirector
     void Resume()
     {
         var saved = File.Exists(_statePath) ? JsonSerializer.Deserialize<List<SavedBot>>(File.ReadAllText(_statePath)) ?? [] : [];
+        // The most bots the server asked for holds a restart back too: a server set to 0 that came back with the hundred
+        // its state remembered was still full of bots, which is not what turning them off means (live 2026-11-12).
+        int room = Math.Max(0, _settings.MaxBots);
+        int held = 0;
         foreach (var s in saved)
         {
+            if (room <= 0) { _held.Add(s); held++; continue; }
+            room--;
             if (_accounts.GetCharacter(s.CharacterId) is null) continue;
             if (_bots.Count >= _settings.MaxBots)
             {
@@ -251,6 +257,7 @@ sealed partial class BotDirector
             }
         }
         if (_bots.Count > 0) _console($"bots: resumed {_bots.Count}");
+        else if (held > 0) _console($"bots: none resumed, the most is {_settings.MaxBots} ({held} kept in its state)");
     }
 
     // The mark a bot account carries in place of a password hash. A real hash is base64 (AccountService), which never
@@ -345,6 +352,24 @@ sealed partial class BotDirector
     string Act(Bot b) => b.QuestIndex < _route.Count ? _route[b.QuestIndex].Act : (IsPersistent ? "Эндгейм (Karui Shores)" : "сюжет пройден");
 
     // ---- accounts and characters ----
+
+    /// <summary>What the bot of that character name wears (BotHooks.Gear): the game module puts these base items on
+    /// its controlled player when it joins a party.</summary>
+    internal IReadOnlyList<string> GearOf(string name)
+    {
+        lock (_bots) return _bots.FirstOrDefault(b => b.Name == name)?.Gear is { } gear ? gear : [];
+    }
+
+    // The level of the area the leader stands in, read from the monsters that live there. 0 where there are none (a town or
+    // a hideout), where a bot keeps its own level: only a fight is worth matching.
+    static int AreaMonsterLevel(Player leader)
+    {
+        lock (leader.Area.Monsters)
+        {
+            var levels = leader.Area.Monsters.Values.Where(m => !m.Dead).Select(m => (int)m.Level).OrderBy(l => l).ToList();
+            return levels.Count == 0 ? 0 : levels[levels.Count / 2];
+        }
+    }
 
     void Spawn(string? town = null)
     {

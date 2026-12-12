@@ -31,6 +31,9 @@ public sealed class PlayerBotsModule : IModule
             module.Log($"bots: their state copied from {old} to {state}");
         }
         var director = new BotDirector(settings, route, new BotLog(Path.Combine(data, "logs")), module.Log, state);
+        // What a bot wears when it becomes a party follower: the game module equips these base items on its character (it is
+        // the only place that can), so the follower is armed and dressed for its level instead of fighting bare-handed.
+        BotHooks.Gear = director.GearOf;
         AppContext.SetData(Running, (Action)director.Stop);
         module.Lifetime.Own(new StopOnDispose(director.Stop));
         director.Start();

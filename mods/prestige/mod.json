@@ -1,7 +1,7 @@
 {
   "id": "prestige",
-  "name": "Prestige",
-  "description": "Retire your exile with Navali, earn a permanent bonus or gold, and begin another life with your waypoints and Book of Lives.",
+  "name": "转世轮回",
+  "description": "找娜瓦莉让角色退隐安享，换一项永久加成或一笔金币，再带着已开通的传送点和《生平之书》重开新的一生。",
   "author": "evrydayjunglist",
   "version": "0.2.0",
   "compatibleClientVersions": ["0.7.1-beta", "0.7.2-beta", "0.7.3-beta"],

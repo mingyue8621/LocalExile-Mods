@@ -1,7 +1,7 @@
 {
   "id": "currencyaura",
-  "name": "Currency Aura",
-  "description": "Auto-loots currency, and optionally divination cards, scarabs and fragments, near you like gold, with an optional delay so you still see the drops land.",
+  "name": "通货拾取",
+  "description": "像金币一样自动拾取你身边的通货，命运卡、圣甲虫与裂片可选，还能设一个延迟，让你先看到掉落落地。半径可调，也能设永不拾取名单；装备、药剂和宝石永远留在地上。",
   "author": "EveryDayEngineering",
   "version": "1.2.0",
   "compatibleClientVersions": [

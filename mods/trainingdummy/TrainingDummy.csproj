@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A project mod: references, output path and mod.json/settings.json copying come from mods/Directory.Build.props. -->
+
+  <!-- The server's own assemblies are referenced, not shipped: a copy in the mod's folder would load as a type of its own
+       (LocalExile's modding guide, "Writing one"). The Game module brings Data and Storage along by reference. -->
+  <Target Name="StripServerAssemblies" AfterTargets="Build">
+    <ItemGroup>
+      <ShippedServerAssembly Include="$(OutputPath)GameServer.*.dll;$(OutputPath)GameServer.*.pdb" />
+    </ItemGroup>
+    <Delete Files="@(ShippedServerAssembly)" />
+  </Target>
+
+</Project>

@@ -1,0 +1,15 @@
+{
+  "id": "gm-web-plus",
+  "name": "GM 网页工具 Plus",
+  "description": "在本机 http://127.0.0.1:6111/ 打开的 GM 命令面板（只允许本机访问）：第一条命令执行前先给存档拍一张快照，面板有 144 张双卡片，也能随时用 /fuse 手动快照。",
+  "author": "jienile297-lang",
+  "version": "1.0.0",
+  "compatibleClientVersions": [
+    "0.6.1-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game"
+  ],
+  "leagues": "all"
+}

@@ -1,56 +1,56 @@
-# Stash QoL
+# 仓库体验优化
 
-Adds a complete suite of stash and inventory quality-of-life actions — **Deposit All**, **Vendor All**, **12×5 Inventory Sort**, **Map Tier 3→1 Upgrade**, **Blight Oil Cascade Upgrade**, **Roll Until Regex Match**, **`Ctrl+Shift+RMB` Bulk Stack Use**, **PoB Passive Tree Auto-Apply on Level Up**, and **Custom Stash Affinities** — with native in-client buttons/dialogs via LECE and a `/stashqol` chat fallback for vanilla clients.
+一整套仓库与背包的便捷操作：**一键存入**、**一键卖店**、**12×5 背包整理**、**地图三合一升阶**、**枯萎油液级联升阶**、**洗到匹配正则**、**`Ctrl+Shift+右键` 批量堆叠使用**、**升级时自动分配 PoB 天赋**，以及**自定义仓库亲和**。装了 LECE 有客户端内的按钮与对话框，没装则用 `/stashqol` 聊天指令。
 
-## Features
+## 功能
 
-1. **Deposit All** (`ScreenSlot.InventoryToolbar` / `/stashqol deposit [tab]`) — Routes eligible main-inventory items to matching custom or stock stash affinity tabs with active-tab (or first non-public tab) fallback, skipping quest items and active trade imprints.
-2. **Vendor All** (`ScreenSlot.StashHeader` / `/stashqol vendor <tab> [confirm]`) — Two-step confirmation guard; refuses public/trade-listed, folder, hidden, and parent Map/Unique tabs as well as items with socketed gems or skin transfers; quotes via `GameEvents.QuoteVendor` and commits atomically.
-3. **Inventory Sort** (`ScreenSlot.InventoryToolbar` / `/stashqol sort`) — Deterministic 12×5 2D bin-pack sort (area → height → width → item class → base name → rarity → stack size) committed in one atomic batch; refuses to run while a trade or vendor sale is open.
-4. **Map Tier 3→1 Upgrade** (`ScreenSlot.MapTabBar` / `/stashqol maps [tab] [tier]`) — Upgrades group-0 normal maps 3-to-1 inside the Map Stash using `MapUpgrade_BaseItemTypesKey`, skipping unique, mirrored, blighted, and (by default) corrupted maps.
-5. **Blight Oil Cascade Upgrade** (`ScreenSlot.BlightTabBar` / `/stashqol oils [tab] [stopTier]`) — Cascades 3-to-1 upgrades across the 13-tier linear oil chain (`Clear Oil` → `Golden Oil`), skipping special oils and anoint input slots while respecting the 5,000 stack cap.
-6. **Roll Until Regex Match** (`RegexRoller.ui`) — Captures a hovered item and currency via `IHoverService`, runs bounded server-side currency rolls (configurable hard cap + 50 ms regex timeout), and guards worn, mirrored, corrupted, Hinekora's Lock, and public-tab items.
-7. **`Ctrl+Shift+RMB` Bulk Stack Use** (`IInputService` + `IHoverService`) — Suppresses PoE's native right-click (when not typing in a text box) to bulk-open Stacked Decks (direct to inventory, stopping when full), bulk-use Orbs of Regret / Unmaking from inventory or non-public stash tabs, or bulk-apply targeted currency until completion or cap.
-8. **PoB Passive Tree Auto-Apply** (`PobImport.ui`) — Pastes PoB export codes (Base64/zlib), XML trees, or node lists via `IClipboardService`, allocates connected frontier passives immediately (isolating mastery choices per call), and auto-allocates newly earned points on `GameEvents.LevelUp` with HUD toast notifications.
-9. **Custom Stash Affinities** (`IStashAffinityService` + `settings.json` / `/stashqol affinity`) — Optional gear/item-class affinity routes (for example `Helmets=4`, `Rings=5`) honored by both server-side Deposit All and LECE `Ctrl+Click` stash routing.
+1. **一键存入**（`ScreenSlot.InventoryToolbar` / `/stashqol deposit [页]`）——把主背包里合格物品按自定义或原版仓库亲和送到对应页，没有匹配页就退到当前页（或第一个非公开页），并跳过任务物品与正在挂售的物品。
+2. **一键卖店**（`ScreenSlot.StashHeader` / `/stashqol vendor <页> [confirm]`）——两步确认；拒绝公开/挂售中、文件夹、隐藏、上级地图/传奇页，以及镶了宝石或做了皮肤转移的物品；先用 `GameEvents.QuoteVendor` 报价，再原子成交。
+3. **背包整理**（`ScreenSlot.InventoryToolbar` / `/stashqol sort`）——确定性的 12×5 二维装箱排序（面积 → 高度 → 宽度 → 物品类别 → 底材名 → 稀有度 → 堆叠数），一次性原子提交；交易或卖店窗口开着时拒绝执行。
+4. **地图三合一升阶**（`ScreenSlot.MapTabBar` / `/stashqol maps [页] [阶]`）——在仓库地图页里按 `MapUpgrade_BaseItemTypesKey` 把 0 组普通地图三合一，跳过传奇、已复制、枯萎以及（默认）已腐化的地图。
+5. **枯萎油液级联升阶**（`ScreenSlot.BlightTabBar` / `/stashqol oils [页] [止阶]`）——沿 13 级线性油液链（`Clear Oil` → `Golden Oil`）级联三合一，跳过特殊油液与涂膏输入栏，并遵守 5000 的堆叠上限。
+6. **洗到匹配正则**（`RegexRoller.ui`）——通过 `IHoverService` 抓取悬停的物品与通货，在服务端做有上限的洗点（可配置硬上限 + 50 毫秒正则超时），并保护已装备、已复制、已腐化、Hinekora's Lock 与公开页里的物品。
+7. **`Ctrl+Shift+右键` 批量堆叠使用**（`IInputService` + `IHoverService`）——在非文本输入时拦截游戏原生的右键：批量开叠放卡组（直接进背包，满了就停）、从背包或非公开仓库页批量用后悔石/重置石，或者批量套用指向性通货直到完成或到上限。
+8. **PoB 天赋自动分配**（`PobImport.ui`）——通过 `IClipboardService` 粘贴 PoB 导出码（Base64/zlib）、XML 天赋树或节点列表，立刻点出相连的前沿天赋（每次调用单独处理专精选择），并在 `GameEvents.LevelUp` 时自动分配新得的点，配悬浮窗提示。
+9. **自定义仓库亲和**（`IStashAffinityService` + `settings.json` / `/stashqol affinity`）——可选的装备/物品类别亲和路由（例如 `Helmets=4`、`Rings=5`），服务端的一键存入与 LECE 的 `Ctrl+点击` 都会遵守。
 
-## Optional LECE Client Plugin
+## 可选的 LECE 客户端插件
 
-This is a **dual mod** for LECE (LocalExile Client Extender) with `nativeClient.required = false` and `rawAccess = false`:
+本模组为 LECE（LocalExile Client Extender）**双半身**模组，`nativeClient.required = false`、`rawAccess = false`：
 
-- **With LECE 1.2.3 or later (`Client/` → `stashqol.Client.dll` + `client-assets/`):**
-  - Adds **Deposit All**, **Sort**, **Regex Roll**, and **PoB Import** buttons to `ScreenSlot.InventoryToolbar`.
-  - Adds **Vendor All** to `ScreenSlot.StashHeader`, **Upgrade 3->1** to `ScreenSlot.MapTabBar`, and **Upgrade Oils** to `ScreenSlot.BlightTabBar`.
-  - Loads native `RegexRoller.ui` and `PobImport.ui` dialogs, enables `Ctrl+Shift+RMB` bulk stack use, registers custom `Ctrl+Click` stash affinities via `IStashAffinityService`, and displays HUD toast notifications.
-- **Without LECE (vanilla client):**
-  - The server half runs cleanly out of the box with `/stashqol` chat commands for Deposit All, Sort, Vendor All, Map Upgrades, Blight Oil Upgrades, and Custom Affinities.
+- **装了 LECE 1.2.3 或更高（`Client/` → `stashqol.Client.dll` + `client-assets/`）：**
+  - 在 `ScreenSlot.InventoryToolbar` 加上**一键存入**、**整理**、**洗点**、**PoB 导入**按钮。
+  - 在 `ScreenSlot.StashHeader` 加上**一键卖店**，`ScreenSlot.MapTabBar` 加上**三合一升阶**，`ScreenSlot.BlightTabBar` 加上**油液升阶**。
+  - 加载原生 `RegexRoller.ui` 与 `PobImport.ui` 对话框，启用 `Ctrl+Shift+右键` 批量堆叠使用，通过 `IStashAffinityService` 注册 `Ctrl+点击` 仓库亲和，并显示悬浮窗提示。
+- **没装 LECE（原版客户端）：**
+  - 服务端半身照常可用，用 `/stashqol` 聊天指令做一键存入、整理、一键卖店、地图升阶、油液升阶与自定义亲和。
 
-## Chat commands
+## 聊天指令
 
-| Command | What it does |
+| 指令 | 作用 |
 |---|---|
-| `/stashqol` or `/stashqol help` | Shows command usage |
-| `/stashqol status` | Shows active settings, PoB plan state, custom affinity count, and whether the LECE client plugin is connected |
-| `/stashqol deposit [tab]` | Deposits eligible main-inventory items to affinity tabs or the optional fallback tab index |
-| `/stashqol sort` | Deterministically sorts and bin-packs the 12×5 main inventory |
-| `/stashqol vendor <tab> [confirm]` | Vendors eligible items in personal stash tab `<tab>` (requires two-step confirmation when enabled) |
-| `/stashqol maps [tab] [tier]` | Upgrades normal group-0 maps 3-to-1 in the Map Stash (auto-detects the first Map Stash tab if omitted) |
-| `/stashqol oils [tab] [stopTier]` | Cascades 3-to-1 Blight oil upgrades in the Blight Stash (auto-detects the first Blight tab if omitted) |
-| `/stashqol affinity [list \| add <pattern> <tab> \| remove <pattern> \| clear]` | Lists or updates custom stash affinity routes for Deposit All and LECE `Ctrl+Click` routing |
+| `/stashqol` 或 `/stashqol help` | 显示指令用法 |
+| `/stashqol status` | 显示当前设置、PoB 计划状态、自定义亲和条数，以及 LECE 客户端插件是否连上 |
+| `/stashqol deposit [页]` | 把主背包里合格物品存到亲和页，或存到指定的备用页序号 |
+| `/stashqol sort` | 对 12×5 主背包做确定性的排序装箱 |
+| `/stashqol vendor <页> [confirm]` | 卖掉个人仓库第 `<页>` 里合格的物品（开启确认时需要二次确认） |
+| `/stashqol maps [页] [阶]` | 在仓库地图页把 0 组普通地图三合一（不写页号则自动找第一个地图页） |
+| `/stashqol oils [页] [止阶]` | 在枯萎仓库页里级联三合一油液（不写页号则自动找第一个枯萎页） |
+| `/stashqol affinity [list \| add <匹配> <页> \| remove <匹配> \| clear]` | 查看或修改一键存入与 LECE `Ctrl+点击` 用的自定义仓库亲和 |
 
-## Settings
+## 设置
 
-Editable in Waypoint or `data/mods/stashqol.json`:
+可在 Waypoint 里改，或编辑 `data/mods/stashqol.json`：
 
-| Setting | Default | Description |
+| 设置 | 默认 | 说明 |
 |---|---|---|
-| `maxRegexRolls` | `500` | Hard upper limit (`1`–`2000`) on rolls executed in a single Roll Until Regex Match request |
-| `vendorAllRequiresConfirmation` | `true` | Requires a confirmation click or repeat command before vendoring a stash tab |
-| `bulkUseMaxActions` | `200` | Maximum actions (`1`–`500`) executed per `Ctrl+Shift+RMB` bulk stack trigger |
-| `pobAutoApplyOnLevelUp` | `true` | Automatically allocates connected planned PoB passive nodes when the character levels up |
-| `upgradeCorruptedMaps` | `false` | When `false`, corrupted maps are skipped during Map Stash 3-to-1 tier upgrades |
-| `customAffinityRoutes` | `[]` | List of `Pattern=TabIndex` entries (e.g. `Helmets=4`, `Rings=5`, `Metadata/Items/Armours/Boots/=6`) |
+| `maxRegexRolls` | `500` | 单次「洗到匹配正则」最多洗多少下（`1`–`2000`） |
+| `vendorAllRequiresConfirmation` | `true` | 卖整页之前需要确认点击或重复一次指令 |
+| `bulkUseMaxActions` | `200` | 每次 `Ctrl+Shift+右键` 批量堆叠最多执行多少下（`1`–`500`） |
+| `pobAutoApplyOnLevelUp` | `true` | 角色升级时自动点出计划里相连的天赋点 |
+| `upgradeCorruptedMaps` | `false` | 关闭时，地图仓三合一升阶会跳过已腐化的地图 |
+| `customAffinityRoutes` | `[]` | `匹配=页序号` 列表（如 `Helmets=4`、`Rings=5`、`Metadata/Items/Armours/Boots/=6`） |
 
-## Compatibility
+## 兼容性
 
-Works with LocalExile **0.7.1-beta** (and optional LECE SDK `>=1.2.3 <2.0.0` on PoE client builds `3.29.3d` and `3.29.3c`).
+适用于 LocalExile **0.7.1-beta**（客户端为 PoE `3.29.3d` 与 `3.29.3c` 时可选用 LECE SDK `>=1.2.3 <2.0.0`）。

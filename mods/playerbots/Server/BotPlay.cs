@@ -13,6 +13,10 @@ public static partial class BotPlay
     {
         RegisterVitalsAdmission(player);
         PrepareCharacterForArea(player, player.Pools.Level);
+        // The gear the PlayerBots module picked for this character, put on before the peer template is built from it, and
+        // the skins that gear takes, so a bot is dressed like a player of its class rather than bare.
+        EquipControlledGear(player, player.Pools.Level);
+        WearBotCosmetics(player);
         InitializeCharacterVitals(player);
         BodyOf(player).Prepared = true;
         var at = spawnAt ?? ControlledFollowerPoint(player, leader, arrival: true);
@@ -97,36 +101,73 @@ public static partial class BotPlay
             await SendCharacterStats(player, PlayerStatChange.Build);
         }
         if (await ExecuteControlledIntent(player, leader, now, following)) return;
-        // Reactive reservation hits do not make their toggles usable as automatic attacks.
-        var gem = GemSkillEffects(player).FirstOrDefault(g => SkillHitPlan.ForSkill(SkillsFor(player), g.Effect, g.Level, g.Quality).CanHit
-            && ToggledReservation(player, g.Id) is null
-            && GemSkillInstanceDisabled(player, g.Effect, g.Id) is null);
-        bool onTheMove = following || leader.Walk.Moving(now);
-        double seconds = gem.Name is null ? .35 : SkillsFor(player).IsAttack(gem.Effect)
-            ? SupportedAttackSeconds(player, gem.Id) : (CastMs(player, gem.Effect, gem.Id) ?? 750) / 1000.0;
-        double gap = Dist(player.Walk.Position(now), leader.Walk.Position(now));
-        double ahead = ControlledAhead(player.Walk.Position(now), leader.Walk.Position(now), leader.Walk.Destination);
-        bool mayAttack = !onTheMove || ControlledFollowAttackFits(gap, leader.Walk.Moving(now) ? leader.Walk.Speed : 0, seconds, ahead);
-        (uint Id, SpawnedMonster Monster)? target;
         var here = player.Walk.Position(now);
+        bool inTown = InTown(player);
         var plan = FollowerPlans.GetOrCreateValue(player);
-        double reach = gem.Name is null ? 0 : ControlledInPlaceReach(player, gem.Id, gem.Effect);
-        target = player.Area.MonstersNear(leader.Walk.Position(now), 60).Where(p => p.Value is { Hostile: true, Dead: false, Life: > 0, Invulnerable: false, Asleep: false }
-                && mayAttack
-                && !MonsterAsleep(player, p.Key)
-                && Dist(p.Value.Walk.Position(now), leader.Walk.Position(now)) < 60
-                && Dist(p.Value.Walk.Position(now), here) < 65
-                && (!onTheMove || player.Walk.InReachOf(here, p.Value.Walk.Position(now), (int)reach, p.Value.StopRange - 2)))
-            .OrderBy(p => p.Key == plan.Target ? 0 : 1).ThenBy(p => Dist(p.Value.Walk.Position(now), here))
-            .Select(p => ((uint Id, SpawnedMonster Monster)?)(p.Key, p.Value)).FirstOrDefault();
-        if (!InTown(player) && target is { } enemy && gem.Name is not null)
+        // First the thing a player reaches for: a follower that stands in the fire until it dies is what reads as an idiot.
+        if (!inTown && await DrinkControlledFlask(player, now)) return;
+        // Further behind than a fight may take it: it walks back first. Without this every enemy met on the way keeps it
+        // fighting where it stands, the engage leash is pushed forward each time it picks one, and it never closes the gap
+        // at all (live 2026-11-11: four followers stuck 110 cells behind the player, swinging at whatever came by).
+        if (!inTown && Dist(here, leader.Walk.Position(now)) > ControlledEngageLeash)
         {
-            HoldControlledFollowerAttack(player, now, seconds, enemy.Id);
-            var bytes = new LoginWriter().U16(InstanceTransfer.UseSkillOnObjectId).U32(enemy.Id)
-                .U16(gem.Id).U16(0xffff).U16(onTheMove ? (ushort)1 : (ushort)0).ToArray();
-            await OnClientMessages([(InstanceTransfer.UseSkillOnObjectId, bytes)], [], player);
+            plan.EngageUntil = 0;
+            ControlledSmallTalkAt(player, now);
+            return;
         }
-        else if (!following) IdleControlledFollower(player, leader, now);
+        // The enemy it picks for itself: the rarest, then what is on the player's back (ControlledCombat.ControlledTarget).
+        var enemy = inTown ? null : ControlledTarget(player, leader, here, now);
+        if (enemy is not { } picked)
+        {
+            plan.EngageUntil = 0;                       // nothing to fight: the party tightens again
+            if (!following) IdleControlledFollower(player, leader, now);
+            ControlledSmallTalkAt(player, now);
+            return;
+        }
+        // It has picked a fight, so the leash widens for as long as it keeps one (ControlledFollowing).
+        plan.EngageUntil = now + 1.2;
+        var at = picked.Monster.Walk.Position(now);
+        double distance = Dist(here, at);
+        if (picked.Monster.Rarity >= MonsterRarity.Rare) ControlledWarn(player, now, picked.Id, $"当心，{picked.Monster.Label}！");
+        if (leader.PlayerLife > 0 && leader.PlayerMaxLife > 0 && leader.PlayerLife / (double)leader.PlayerMaxLife < .3
+            && MindOf(player).Talk > .7)
+            ControlledSay(player, now, "你血不多了，退一下。", gap: 120);
+        var skills = ControlledSkills(player);
+        if (skills.Count == 0) return;
+        // A crowd inside its reach is given ground, as a player kites (ControlledMind.ControlledBackOff).
+        if (ControlledBackOff(player, leader, at, distance, skills.Max(s => s.Reach), now)) return;
+        // A gem that reaches it, area first when a pack stands there, and one that is both off cooldown and affordable: a
+        // cooling gem hands the turn to the next instead of standing still on it.
+        var reaching = ControlledSkillsFor(skills, distance, ControlledPacked(player, picked.Monster, now));
+        var skill = reaching.FirstOrDefault(s => s.Mana <= player.PlayerMana && ControlledSkillReady(player, s, now));
+        bool onTheMove = following || leader.Walk.Moving(now);
+        double gap = Dist(here, leader.Walk.Position(now));
+        double ahead = ControlledAhead(here, leader.Walk.Position(now), leader.Walk.Destination);
+        if (skill is null)
+        {
+            if (reaching.Count == 0)
+            {
+                ApproachControlledTarget(player, leader, at, skills.Max(s => s.Reach), now);
+                return;
+            }
+            // Every gem that reaches is beyond its mana: the weapon's own attack costs none and still hits, as a player's
+            // fallback does. A party of bots used to stand in front of the boss with 3 to 10 mana, swinging at nothing
+            // (live 2026-11-10: Malachai taking ~1,300 damage a second from five characters).
+            if (reaching.Any(s => s.Mana <= player.PlayerMana)) return;   // the rest is cooling: wait a tick
+            if (onTheMove && !ControlledFollowAttackFits(gap, leader.Walk.Moving(now) ? leader.Walk.Speed : 0, .6, ahead))
+                return;
+            HoldControlledFollowerAttack(player, now, .6, picked.Id);
+            var bare = new LoginWriter().U16(InstanceTransfer.UseSkillOnObjectId).U32(picked.Id)
+                .U16(SkillCatalog.FirstSkillId).U16(0xffff).U16(onTheMove ? (ushort)1 : (ushort)0).ToArray();
+            await OnClientMessages([(InstanceTransfer.UseSkillOnObjectId, bare)], [], player);
+            return;
+        }
+        if (onTheMove && !ControlledFollowAttackFits(gap, leader.Walk.Moving(now) ? leader.Walk.Speed : 0, skill.Seconds, ahead))
+            return;
+        HoldControlledFollowerAttack(player, now, skill.Seconds, picked.Id);
+        var bytes = new LoginWriter().U16(InstanceTransfer.UseSkillOnObjectId).U32(picked.Id)
+            .U16(skill.Id).U16(0xffff).U16(onTheMove ? (ushort)1 : (ushort)0).ToArray();
+        await OnClientMessages([(InstanceTransfer.UseSkillOnObjectId, bytes)], [], player);
     }
 
     static double ControlledInPlaceReach(Player player, ushort skill, int effect)
@@ -139,6 +180,7 @@ public static partial class BotPlay
         if (SkillsFor(player).IsMelee(effect)) return WeaponFor(player).Range;
         if (SkillsFor(player).IsSelfTargeted(effect))
             return SkillRadius(player, SupportedSkill(player, skill).Stats, SkillsFor(player).IsSpell(effect), effect);
-        return 65;
+        // A spell or an arrow reaches as far as the bot fights (ControlledSight), rather than the 65 an older check used.
+        return ControlledSight;
     }
 }

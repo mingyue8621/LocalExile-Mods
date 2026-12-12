@@ -3,71 +3,71 @@
   "settings": {
     "baseLevel": {
       "type": "integer", "default": 80, "min": 2, "max": 100,
-      "label": "First prestige level", "description": "Character level required to earn rank 1."
+      "label": "首次转世所需等级", "description": "拿到第 1 阶转世所需的角色等级。"
     },
     "levelsPerRank": {
       "type": "integer", "default": 2, "min": 1, "max": 98,
-      "label": "Levels per rank", "description": "Levels added to the previous rank's requirement until the maximum required level."
+      "label": "每阶提升的等级数", "description": "每一阶比上一阶多加的等级要求，直到最高要求等级。"
     },
     "levelCap": {
       "type": "integer", "default": 100, "min": 2, "max": 100,
-      "label": "Maximum required level", "description": "Highest character level a prestige rank may require, including custom rank requirements."
+      "label": "最高要求等级", "description": "转世阶位可以要求的最高角色等级，含自定义阶位的要求。"
     },
     "rankLevelOverrides": {
       "type": "map", "default": {}, "value": { "type": "integer", "min": 2, "max": 100 },
-      "label": "Level by prestige rank", "description": "Enter a positive rank such as 3 and its level. A level above the configured cap uses the cap. A level that lowers the requirement or repeats it below the cap is invalid. Later ranks rise from the override by Levels per rank."
+      "label": "按阶位指定等级", "description": "填入正数阶位（例如 3）与对应等级。超过上限的等级按上限计算；比上一阶更低、或未到上限却重复的等级无效。之后的阶位从该指定值按「每阶提升的等级数」继续递增。"
     },
     "requireKitava": {
       "type": "bool", "default": true,
-      "label": "Require Act 10 Kitava", "description": "Require earned campaign completion in the current life before retirement."
+      "label": "需要通关第十章奇塔弗", "description": "退隐前必须在当前这一世里真正通关剧情。"
     },
     "allowChatConfirmation": {
       "type": "bool", "default": true,
-      "label": "Allow chat confirmation", "description": "Allow players to confirm retirement by typing the prestige confirmation command."
+      "label": "允许聊天栏确认", "description": "允许玩家在聊天栏输入转世确认指令来完成退隐。"
     },
     "rankShimmer": {
       "type": "bool", "default": true, "applies": "restart",
-      "label": "Prestige rank shimmer", "description": "Add a subtle golden shimmer to the prestige rank in the character panel."
+      "label": "转世阶位流光", "description": "给角色面板上的转世阶位加一层淡淡的金色流光。"
     },
     "heirloomRank": {
       "type": "integer", "default": 5, "min": 1, "max": 10000,
-      "label": "Heirloom milestone rank", "description": "Record eligibility for a future heirloom once, at the first retirement at or above this rank."
+      "label": "传家宝里程碑阶位", "description": "首次达到或超过该阶位退隐时，记录一次未来的传家宝资格。"
     },
     "maxBonusPicks": {
       "type": "integer", "default": 10, "min": 0, "max": 1000,
-      "label": "Total permanent bonus choices", "description": "Maximum number of permanent stat choices over the character's lives. Taking gold leaves a choice available for a later rank."
+      "label": "永久加成可选总次数", "description": "角色生生世世能选的永久属性加成总次数。选金币则把这次机会留给之后的阶位。"
     },
     "lifePerPick": {
       "type": "integer", "default": 5, "min": 1, "max": 1000,
-      "label": "Life per choice", "description": "Maximum life gained each time the player chooses life."
+      "label": "每次选择增加的生命", "description": "玩家选择生命时最多获得的生命。"
     },
     "maxLifePicks": {
       "type": "integer", "default": 5, "min": 0, "max": 1000,
-      "label": "Maximum life choices", "description": "Set to zero to disable future life choices."
+      "label": "生命选择次数上限", "description": "设为 0 则之后不能再选生命。"
     },
     "manaPerPick": {
       "type": "integer", "default": 5, "min": 1, "max": 1000,
-      "label": "Mana per choice", "description": "Maximum mana gained each time the player chooses mana."
+      "label": "每次选择增加的魔力", "description": "玩家选择魔力时最多获得的魔力。"
     },
     "maxManaPicks": {
       "type": "integer", "default": 5, "min": 0, "max": 1000,
-      "label": "Maximum mana choices", "description": "Set to zero to disable future mana choices."
+      "label": "魔力选择次数上限", "description": "设为 0 则之后不能再选魔力。"
     },
     "movementSpeedPerPick": {
       "type": "integer", "default": 1, "min": 1, "max": 100, "unit": "%",
-      "label": "Movement speed per choice", "description": "Increased movement speed gained each time the player chooses movement speed."
+      "label": "每次选择增加的移动速度", "description": "玩家选择移动速度时获得的移动速度提高。"
     },
     "maxMovementSpeedPicks": {
       "type": "integer", "default": 5, "min": 0, "max": 1000,
-      "label": "Maximum movement speed choices", "description": "Set to zero to disable future movement speed choices."
+      "label": "移动速度选择次数上限", "description": "设为 0 则之后不能再选移动速度。"
     },
     "baseGold": {
       "type": "integer", "default": 5000, "min": 0, "max": 10000000,
-      "label": "Gold at rank 1", "description": "Gold paid to the league stash when the player chooses gold at the first rank."
+      "label": "第 1 阶的金币", "description": "在第一阶选择金币时，付给联赛仓库的金币数额。"
     },
     "goldPerRank": {
       "type": "integer", "default": 1000, "min": 0, "max": 10000000,
-      "label": "Extra gold per rank", "description": "Added to the gold award for each rank after the first. Past choices keep the value recorded when earned."
+      "label": "每阶额外金币", "description": "第一阶之后每多一阶加进金币奖励的数额。已选过的按当时记录的数值。"
     }
   }
 }

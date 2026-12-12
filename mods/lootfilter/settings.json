@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "default": true,
+      "label": "安装物品过滤器",
+      "description": "把模组自带的过滤器放进客户端的过滤器目录。关掉就不动客户端。"
+    },
+    "filterSet": {
+      "type": "choice",
+      "default": "jianxin",
+      "options": [
+        { "value": "jianxin", "label": "剑心（七档）" },
+        { "value": "yile", "label": "一乐（八档，小结巴音效）" },
+        { "value": "wenzi", "label": "文子（六档，物价版）" }
+      ],
+      "label": "用哪一套过滤器",
+      "description": "三套都已换算成本服 3.29 的客户端数据。换一套后点 /lootfilter install 重新装一遍；另外两套的文件留在客户端，进游戏也能自己切。模组只装文件，不替角色选档。"
+    },
+    "copySounds": {
+      "type": "bool",
+      "default": true,
+      "label": "同时安装音效",
+      "description": "过滤器里的提示音（剑心 231 个、一乐 250 个、文子 240 个）。缺了不影响过滤，只是没有声音。"
+    },
+    "filtersSource": {
+      "type": "text",
+      "default": "",
+      "label": "过滤器来源目录",
+      "advanced": true,
+      "description": "换一版过滤器时填它所在的文件夹（该目录下所有 .filter 都会被装进去）；留空用模组自带的那一套。"
+    },
+    "soundSource": {
+      "type": "text",
+      "default": "",
+      "label": "音效来源目录",
+      "advanced": true,
+      "description": "留空就用模组自带的音效。想整套换成别的风格（经典日漫 / 曼波 / 招财进宝 / 唱歌）时，填那个文件夹的路径。"
+    },
+    "targetFolder": {
+      "type": "text",
+      "default": "",
+      "label": "客户端过滤器目录",
+      "advanced": true,
+      "description": "留空 = 我的文档\\My Games\\Path of Exile，和客户端自己放过滤器的地方一致。"
+    }
+  }
+}

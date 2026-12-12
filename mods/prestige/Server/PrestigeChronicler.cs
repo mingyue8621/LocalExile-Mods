@@ -7,7 +7,7 @@ internal static class PrestigeChronicler
 {
     internal const string Area = "2_11_endgame_town";
     const string Actor = "Metadata/NPC/League/Prophecy/Navali";
-    const string Name = "Navali, the Chronicler";
+    const string Name = "记述者娜瓦莉";
 
     internal static void Register(string owner, Func<Player, Task> preview)
     {

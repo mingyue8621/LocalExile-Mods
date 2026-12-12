@@ -1,10 +1,77 @@
 {
   "version": 1,
   "settings": {
-    "normal": { "type": "number", "default": 0.005, "min": 0, "max": 1, "format": "percent", "label": "Normal monster bonus map chance" },
-    "magic": { "type": "number", "default": 0.01, "min": 0, "max": 1, "format": "percent", "label": "Magic monster bonus map chance" },
-    "rare": { "type": "number", "default": 0.05, "min": 0, "max": 1, "format": "percent", "label": "Rare monster bonus map chance" },
-    "unique": { "type": "number", "default": 0.2, "min": 0, "max": 1, "format": "percent", "label": "Unique monster bonus map chance" },
-    "campaign": { "type": "bool", "default": false, "label": "Bonus Tier 1 maps in Acts 8 to 10" }
+    "normal": {
+      "type": "number",
+      "default": 0.03,
+      "min": 0,
+      "max": 1,
+      "step": 0.001,
+      "label": "普通怪掉图率",
+      "description": "普通怪物每次击杀掉一张地图的概率。0.03 就是百分之三，1 表示每次必掉。"
+    },
+    "magic": {
+      "type": "number",
+      "default": 0.07,
+      "min": 0,
+      "max": 1,
+      "step": 0.001,
+      "label": "魔法怪掉图率",
+      "description": "魔法（蓝色）怪物。"
+    },
+    "rare": {
+      "type": "number",
+      "default": 0.15,
+      "min": 0,
+      "max": 1,
+      "step": 0.001,
+      "label": "稀有怪掉图率",
+      "description": "稀有（黄色）怪物。"
+    },
+    "unique": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "step": 0.01,
+      "label": "传奇怪掉图率",
+      "description": "传奇怪物，包括地图首领。1 表示每个首领必掉一张。"
+    },
+    "followMap": {
+      "type": "bool",
+      "default": true,
+      "label": "跟随当前地图阶数",
+      "description": "开启时和官方一致：在地图里，普通怪掉本图同阶，魔法怪和稀有怪掉 +1 阶，地图首领掉 +2 阶。关闭时一律掉下面设定的阶数。"
+    },
+    "tier": {
+      "type": "integer",
+      "default": 1,
+      "min": 1,
+      "max": 16,
+      "label": "剧情里掉的阶数",
+      "description": "官方在剧情阶段只掉最低阶（T1），这里默认也是 1。关闭「跟随当前地图阶数」时，地图里也用这个阶数。"
+    },
+    "maxTier": {
+      "type": "integer",
+      "default": 16,
+      "min": 1,
+      "max": 16,
+      "label": "最高阶数",
+      "description": "+1、+2 提升之后的阶数不会超过这个值。"
+    },
+    "campaign": {
+      "type": "bool",
+      "default": false,
+      "label": "所有章节都掉图",
+      "description": "官方是第八章才开始掉地图。关着就和官方一致：A8 到 A10 和异界地图才掉，A1 到 A7、藏身处、矿坑都不掉。打开则任何区域都掉。"
+    },
+    "monsters": {
+      "type": "list",
+      "default": [],
+      "maxItems": 64,
+      "item": { "type": "text", "maxLength": 120 },
+      "label": "仅限这些怪物",
+      "description": "留空表示所有怪物。否则怪物的种类 id 或名字里要包含其中一项（不区分大小写）。"
+    }
   }
 }

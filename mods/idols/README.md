@@ -1,63 +1,59 @@
-# Idols
+# 神像
 
-Legacy of Phrecia's Idols (3.25): items with map modifiers that affect every map you open while they lie in the Idol
-inventory, and are not used up. Monsters in maps drop them, the 41 unique ones too, and Faustus gambles them.
+先祖菲西亚的神像（3.25）：带地图词缀的物品，只要躺在神像仓里，就会作用于你打开的每一张地图，而且不会被消耗。
+地图里的怪物会掉，41 件传奇神像同样会掉，浮士德也会赌出来。
 
-- **With the optional LECE client half (`idols.Client.dll`):** unlocks the full **32-cell Phrecia Idol Board** (a 6×6
-  grid with the 4 corner cells locked), persisted automatically in `characters.db` inside `MapRelics1` (inventory row
-  89). Real Idols move atomically between your inventory and the 32-cell board with hover tooltips showing their real
-  modifiers, plus a one-click migration button from the vanilla 4×5 side panel.
-- **Vanilla 3.29.3 clients (graceful fallback):** the 3.29.3 clients have the Idols' data but no Idol panel, so vanilla
-  clients continue to use the map device's storage grid in the Atlas screen's left side panel (`MapDeviceStorage1`, row
-  62, 4×5 = 20 cells). Modifiers and `UniqueMapRelicLimits` apply seamlessly across **both** row 62 and row 89.
+- **装了可选的 LECE 客户端半身（`idols.Client.dll`）：** 解锁完整的 **32 格菲西亚神像棋盘**（6×6 网格，四个角锁住），
+  自动存在 `characters.db` 的 `MapRelics1`（背包行 89）里。真神像会在背包与 32 格棋盘之间原子搬动，悬浮提示显示它们真实的
+  词缀，另有一个按钮可以从原版 4×5 侧栏一键迁移过来。
+- **原版 3.29.3 客户端（自动回退）：** 3.29.3 客户端有神像的数据但没有神像面板，所以原版客户端继续用舆图界面左侧
+  地图仪的储存格（`MapDeviceStorage1`，行 62，4×5 = 20 格）。词缀与 `UniqueMapRelicLimits` 会同时作用于**行 62 与行 89**。
 
-It was LocalExile's Legacy module `Idols`. Path of Exile 3.29 has no Idols, so it lives here now. What it does in
-detail, and what the client shows: LocalExile's
-[Agents/docs/game/idols.md](https://github.com/LocalExile/LocalExile/blob/main/Agents/docs/game/idols.md).
+它原本是 LocalExile 的 Legacy 模块 `Idols`。流放之路 3.29 没有神像，所以现在住在这里。详细行为与客户端显示见 LocalExile 的
+[Agents/docs/game/idols.md](https://github.com/LocalExile/LocalExile/blob/main/Agents/docs/game/idols.md)。
 
-## Turning it on
+## 怎么开启
 
-It is a league's mod (`"leagues": "listed"`): it runs only in the leagues that list it. The Phrecia league of the mod
-[phreciaascendancies](../phreciaascendancies/) lists it; install both for Phrecia. For another league, tick **Idols** in
-its list in Waypoint's Leagues section, or add it in `data/league-modules.json` of your LocalExile:
+它是联赛模组（`"leagues": "listed"`）：只在列出它的联赛里运行。模组
+[phreciaascendancies](../phreciaascendancies/) 的菲西亚联赛列了它；玩菲西亚就把两个都装上。换别的联赛，可以在 Waypoint 的
+联赛页面里给它勾上**神像**，或者在自己的 LocalExile 的 `data/league-modules.json` 里加：
 
 ```json
 { "Standard": { "add": ["idols"] } }
 ```
 
-Then restart the servers: they read which leagues list a mod when they start.
+然后重启服务端：它是在启动时读「哪些联赛列了某个模组」的。
 
-A league that listed the old module (`Legacy/Idols` or `Idols`) lists this mod: the id is the same in any case. The
-settings below move with it, from `data/modules/Idols.json` to `data/mods/idols.json`, at the first start.
+原本列了旧模块（`Legacy/Idols` 或 `Idols`）的联赛会自动列上这个模组：id 是一样的。下面的设置也会跟着搬，
+第一次启动时从 `data/modules/Idols.json` 移到 `data/mods/idols.json`。
 
-| Setting | Default | |
+| 设置 | 默认 | 说明 |
 |---|---|---|
-| `enableAtlasTree` | off | off, as in Legacy of Phrecia: Idols replace the Atlas passive tree, which the client hides; on, the tree stays usable beside them |
-| `dropRate` | 1 | how many times as often monsters in maps drop Idols; 0 stops them |
+| `enableAtlasTree` | 关 | 关着时跟先祖菲西亚一样：神像替代舆图天赋树，客户端会把它藏起来；开着则天赋树照常可用 |
+| `dropRate` | 1 | 地图怪物掉神像的频率倍数；填 0 就完全不掉 |
 
-## Chat commands & controls
+## 指令与操作
 
-| Command / Keybind | What it does |
+| 指令 / 快捷键 | 作用 |
 |---|---|
-| `/idols` | Opens the 32-cell Phrecia Idol Board when LECE is connected; on a vanilla client, prints your placed Idol counts and active map modifier summary |
-| `/idols status` | Prints placed Idol counts on both the 32-cell board (row 89) and the 4×5 side panel (row 62), active map modifier summary, and LECE status |
-| `/idols migrate` | Moves Idols from the vanilla 4×5 Atlas side panel (row 62) into free valid slots on the 32-cell Idol Board (row 89) |
-| `/idols unmigrate` | Moves Idols from the 32-cell Idol Board (row 89) back into the 4×5 Atlas side panel (row 62), as many as fit |
-| `Alt+I` / HUD **Idol Board** button | Toggles the 32-cell Phrecia Idol Board (only shown in leagues where `idols` is active) |
+| `/idols` | 连上 LECE 时打开 32 格菲西亚神像棋盘；原版客户端则打印已放置的神像数量与当前生效的地图词缀汇总 |
+| `/idols status` | 打印 32 格棋盘（行 89）与 4×5 侧栏（行 62）各自的放置数量、生效地图词缀汇总，以及 LECE 连接状态 |
+| `/idols migrate` | 把神像从原版 4×5 舆图侧栏（行 62）搬进 32 格神像棋盘的合法空位（行 89） |
+| `/idols unmigrate` | 把神像从 32 格棋盘（行 89）搬回 4×5 舆图侧栏（行 62），能放几个放几个 |
+| `Alt+I` / 悬浮窗**神像棋盘**按钮 | 开关 32 格菲西亚神像棋盘（只在 `idols` 生效的联赛里显示） |
 
-## The unique Idols
+## 传奇神像
 
-`sql/updates/world/` adds the 41 unique Idols to the world database, marked so they never drop as ordinary uniques:
-only this mod drops them. The file is LocalExile's own, moved here unchanged. A database that already has it from
-LocalExile does not run it again: the updater knows the file by its text and only renames its record.
+`sql/updates/world/` 会把 41 件传奇神像加进世界库，并标记成不会作为普通传奇掉落：只有本模组会掉它们。这个文件是
+LocalExile 自己的，原样搬过来了。已经有它的库不会再跑一遍：更新器按文件内容识别，只改名它的记录。
 
-Unique Idol limits (`UniqueMapRelicLimits`) are enforced across both row 62 and row 89 combined.
+传奇神像的上限（`UniqueMapRelicLimits`）按行 62 与行 89 合并计算。
 
-## LocalExile versions
+## LocalExile 版本
 
-Needs a LocalExile with league mods ([LocalExile #1588](https://github.com/LocalExile/LocalExile/pull/1588)): works with
-LocalExile v0.7.0-beta and v0.7.1-beta (1.0.0: v0.6.1-beta). The optional LECE client half requires
-`LocalExile.Client.Sdk` `>=1.2.3 <2.0.0` (3.29.3c / 3.29.3d). While a LocalExile still has the Legacy module, that
-module runs and this mod waits ("LocalExile has a module of that id").
+需要一个支持联赛模组的 LocalExile（[LocalExile #1588](https://github.com/LocalExile/LocalExile/pull/1588)）：适用
+LocalExile v0.7.0-beta 与 v0.7.1-beta（1.0.0 版是 v0.6.1-beta）。可选的 LECE 客户端半身要求
+`LocalExile.Client.Sdk` `>=1.2.3 <2.0.0`（3.29.3c / 3.29.3d）。只要 LocalExile 里还有那个 Legacy 模块，就是那个模块在跑，
+本模组会等着（提示「LocalExile has a module of that id」）。
 
-`tests/` holds its tests from LocalExile; they need LocalExile's test project and do not run here yet.
+`tests/` 是它从 LocalExile 带过来的测试；需要 LocalExile 的测试工程，在这里还跑不起来。

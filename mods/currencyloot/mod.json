@@ -1,8 +1,8 @@
 {
   "id": "currencyloot",
-  "name": "Currency Loot",
-  "description": "Adds configurable bonus rolls for specific currencies on monster kills.",
-  "author": "zj1022",
+  "name": "控制通货",
+  "description": "控制每次击杀掉什么通货：逐项设定数量、对哪些怪物生效，以及是否保留服务端自己的掉落。",
+  "author": "mingyue8621",
   "version": "1.1.0",
   "compatibleClientVersions": [
     "0.5.2-beta",

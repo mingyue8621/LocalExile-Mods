@@ -6,40 +6,40 @@
       "default": 500,
       "min": 1,
       "max": 2000,
-      "label": "Max Regex Roll Attempts",
-      "description": "Hard upper limit on currency rolls executed in a single Roll Until Regex Match request."
+      "label": "正则洗点最大次数",
+      "description": "一次「洗到匹配正则」请求里最多花掉多少次通货。"
     },
     "vendorAllRequiresConfirmation": {
       "type": "bool",
       "default": true,
-      "label": "Confirm Before Vendor All",
-      "description": "When true, clicking Vendor All (or running /stashqol vendor) once prompts for confirmation before selling eligible items in the active stash tab."
+      "label": "一键卖店前确认",
+      "description": "开启后，点一次「一键卖店」（或执行 /stashqol vendor）会先要求确认，再卖掉当前仓库页里可卖的东西。"
     },
     "bulkUseMaxActions": {
       "type": "integer",
       "default": 200,
       "min": 1,
       "max": 500,
-      "label": "Max Bulk Stack Actions",
-      "description": "Maximum number of item uses executed per Ctrl+Shift+RMB bulk stack trigger."
+      "label": "批量堆叠最大次数",
+      "description": "每次 Ctrl+Shift+右键批量堆叠最多执行多少次使用。"
     },
     "pobAutoApplyOnLevelUp": {
       "type": "bool",
       "default": true,
-      "label": "Auto-Apply PoB Passives On Level Up",
-      "description": "Automatically allocates the next connected planned passive skill nodes whenever the character levels up."
+      "label": "升级时自动分配 PoB 天赋",
+      "description": "角色每次升级后，自动点出计划里下一个相连的天赋点。"
     },
     "upgradeCorruptedMaps": {
       "type": "bool",
       "default": false,
-      "label": "Include Corrupted Maps In 3-to-1 Upgrade",
-      "description": "When false (default), corrupted maps are skipped during Map Stash 3-to-1 tier upgrades."
+      "label": "地图三合一包含已腐化地图",
+      "description": "关闭（默认）时，地图仓三合一升阶会跳过已腐化的地图。"
     },
     "customAffinityRoutes": {
       "type": "list",
       "default": [],
-      "label": "Custom Stash Affinity Routes",
-      "description": "Optional extra affinity routes formatted as ClassOrBaseName=TabIndex (for example Helmets=4, Rings=5, Metadata/Items/Armours/Boots/=6). Applied by Deposit All and LECE Ctrl+Click routing.",
+      "label": "自定义仓库亲和路由",
+      "description": "可选的额外亲和路由，写成 类别或底材名=仓库页序号（例如 头盔=4、戒指=5、Metadata/Items/Armours/Boots/=6）。一键存入与 LECE 的 Ctrl+点击都会用。",
       "item": {
         "type": "text"
       }

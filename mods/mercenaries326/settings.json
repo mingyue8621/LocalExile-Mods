@@ -5,64 +5,64 @@
       "type": "bool",
       "default": true,
       "applies": "now",
-      "label": "Allow unique body armour",
-      "description": "Allow permanent mercenaries to equip Unique Body Armours (3.26 parity; native drag and Ctrl+click require the optional LECE (formerly NativeMods) client plugin, or use /merc326 equip on vanilla clients)."
+      "label": "允许装备传奇胸甲",
+      "description": "允许永久佣兵装备传奇胸甲（与 3.26 一致；原生拖拽与 Ctrl+点击需要可选的 LECE（原 NativeMods）客户端插件，原版客户端可用 /merc326 equip 命令）。"
     },
     "spawnInAllZones": {
       "type": "bool",
       "default": false,
       "applies": "nextArea",
-      "label": "Spawn in every combat zone",
-      "description": "Spawn a mercenary encounter in every campaign combat zone, and in every map that can have one, once the character has reached The Mud Flats, scaled to player level."
+      "label": "在所有战斗区域生成",
+      "description": "角色到达泥沼地后，在每个剧情战斗区域、以及所有可能出现佣兵的地图中生成一次佣兵遭遇，等级随玩家等级缩放。"
     },
     "enableNobleBloodDamagePenalty": {
       "type": "bool",
       "default": false,
       "applies": "now",
-      "label": "Noble Blood -30% damage penalty",
-      "description": "Apply Luminary Noble Blood's 30% less Mercenary and Minion Damage penalty (off by default for 3.26 parity)."
+      "label": "圣辉·贵族之血 -30% 伤害惩罚",
+      "description": "启用圣辉「贵族之血」的佣兵与召唤物伤害降低 30% 惩罚（为保持 3.26 原样，默认关闭）。"
     },
     "enableOathOfFealty": {
       "type": "bool",
       "default": true,
       "applies": "now",
-      "label": "Oath of Fealty",
-      "description": "Link skills cost 50% less, have infinite attachment duration, and you do not die when your linked permanent mercenary dies."
+      "label": "效忠誓言",
+      "description": "连结技能消耗降低 50%、连接持续时间无限，且你连接的永久佣兵死亡时你不会跟着死亡。"
     },
     "enableGoldenGlory": {
       "type": "bool",
       "default": true,
       "applies": "now",
-      "label": "Golden Glory",
-      "description": "Increases and reductions to Light Radius also apply to the buff effect of Link skills on your permanent mercenary."
+      "label": "金色荣光",
+      "description": "光照范围的提高与降低，同样作用于你永久佣兵身上连结技能的增益效果。"
     },
     "enableLoyalBodyguard": {
       "type": "bool",
       "default": true,
       "applies": "now",
-      "label": "Loyal Bodyguard",
-      "description": "20% of hit damage is taken from your nearest permanent mercenary before your Life or Energy Shield if their Life is higher; 40% of damage they take is recouped as Life if their Life is lower."
+      "label": "忠诚护卫",
+      "description": "若最近的永久佣兵生命高于你，受到击中伤害的 20% 先由他承担；若其生命低于你，他受到伤害的 40% 转化为生命回复。"
     },
     "enableBestowedKnighthood": {
       "type": "bool",
       "default": true,
       "applies": "now",
-      "label": "Bestowed Knighthood",
-      "description": "Your permanent mercenary has 50% increased effect of non-curse auras from skills and 100% chance to taunt on hit."
+      "label": "授勋骑士",
+      "description": "你的永久佣兵身上来自技能的非诅咒光环效果提高 50%，且击中时有 100% 几率嘲讽。"
     },
     "enableLegendaryArmsDamageBonus": {
       "type": "bool",
       "default": true,
       "applies": "now",
-      "label": "Legendary Arms damage bonus",
-      "description": "Your permanent mercenary and their minions deal 8% more damage per equipped unique item."
+      "label": "传奇武装伤害加成",
+      "description": "你的永久佣兵及其召唤物每装备一件传奇物品，造成的伤害提高 8%。"
     },
     "enableLuminarySmallNodes": {
       "type": "bool",
       "default": true,
       "applies": "now",
-      "label": "Luminary small passive bonuses",
-      "description": "Grant all 7 Luminary small passives (+30% Mercenary and Minion maximum Life, +45% Mercenary and Minion Damage, +20% Link Skill Cast Speed, +35% Light Radius)."
+      "label": "圣辉小点天赋",
+      "description": "直接获得全部 7 个圣辉小点天赋（佣兵与召唤物最大生命 +30%、佣兵与召唤物伤害 +45%、连结技能施法速度 +20%、光照范围 +35%）。"
     }
   }
 }

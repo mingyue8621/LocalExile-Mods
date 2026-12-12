@@ -85,7 +85,7 @@ public sealed class ExcitingItemsMod : IMod, IDisposable
         catch (Exception e) { mod.Log($"loot filters not updated: {e.Message}"); }
         GameEvents.AreaTick.Add(id, GameEvents.Always((player, _) => Scan(player)));
         GameEvents.Command(id, "exciting",
-            "/exciting (Exciting Items: the chances) | /exciting next implicit [1-3] | empowered | extra | all (the next magic, rare or unique drop gets it)",
+            "/exciting（惊喜物品：查看概率）| /exciting next implicit [1-3] | empowered | extra | all（让下一件魔法/稀有/传奇掉落带上它）",
             async (player, args) =>
             {
                 var modPlayer = Program.PlayerOf(player);
@@ -101,14 +101,14 @@ public sealed class ExcitingItemsMod : IMod, IDisposable
                         _ => new Forced(count, true, true, player),
                     };
                     Volatile.Write(ref _forced, forced);
-                    await modPlayer.Tell($"Exciting Items: your next magic, rare or unique drop gets {Effects(forced.Implicits, forced.Empowered, forced.Extra)}.");
+                    await modPlayer.Tell($"惊喜物品：你下一件魔法、稀有或传奇掉落会带上{Effects(forced.Implicits, forced.Empowered, forced.Extra)}。");
                     return;
                 }
                 var c = _choices;
                 int known = Pool(Game.ItemsFor(player), Game.UniquesFor(player), Game.DropsFor(player)).Count;
-                await modPlayer.Tell($"Exciting Items: unique implicits 1 in {c.Implicits.Chance} / {c.Implicits.ChanceTwo} / {c.Implicits.ChanceThree} " +
-                    $"({c.Implicits.Mode}, {known} modifiers known); empowered 1 in {c.Empowered.Chance} (+{Low(c)}-{High(c)}%); " +
-                    $"extra fractured modifier 1 in {c.ExtraModifier.Chance}. /exciting next implicit|empowered|extra|all forces one.");
+                await modPlayer.Tell($"惊喜物品：传奇固定词缀 1 / {c.Implicits.Chance} / {c.Implicits.ChanceTwo} / {c.Implicits.ChanceThree} " +
+                    $"（{ModeText(c.Implicits.Mode)}，已知 {known} 条词缀）；强化词缀 1 / {c.Empowered.Chance}（+{Low(c)}-{High(c)}%）；" +
+                    $"额外破碎词缀 1 / {c.ExtraModifier.Chance}。/exciting next implicit|empowered|extra|all 可强制下一件。");
             });
     }
 
@@ -122,11 +122,27 @@ public sealed class ExcitingItemsMod : IMod, IDisposable
     static int Low(Choices c) => Math.Max(1, c.Empowered.Percent.ElementAtOrDefault(0));
     static int High(Choices c) => Math.Max(Low(c), c.Empowered.Percent.ElementAtOrDefault(1));
 
-    static string Effects(int implicits, bool empowered, bool extra) => string.Join(", ", new[]
+    static string ModeText(string mode) => mode.ToLowerInvariant() switch
     {
-        implicits > 0 ? (implicits == 1 ? "a unique implicit" : $"{implicits} unique implicits") : null,
-        empowered ? "an empowered modifier" : null,
-        extra ? "an extra fractured modifier" : null,
+        "wild" => "狂野",
+        "sanity" => "合理",
+        "thematic" => "主题",
+        _ => mode,
+    };
+
+    static string RarityText(ItemRarity rarity) => rarity switch
+    {
+        ItemRarity.Magic => "魔法",
+        ItemRarity.Rare => "稀有",
+        ItemRarity.Unique => "传奇",
+        _ => rarity.ToString(),
+    };
+
+    static string Effects(int implicits, bool empowered, bool extra) => string.Join("、", new[]
+    {
+        implicits > 0 ? (implicits == 1 ? "一条传奇固定词缀" : $"{implicits} 条传奇固定词缀") : null,
+        empowered ? "一条强化词缀" : null,
+        extra ? "一条额外破碎词缀" : null,
     }.Where(s => s is not null));
 
     static bool Takes(string[] rarities, ItemRarity rarity) => rarities.Contains(rarity.ToString(), StringComparer.OrdinalIgnoreCase);
@@ -471,7 +487,7 @@ public sealed class ExcitingItemsMod : IMod, IDisposable
                 watch.Ours.Add(newId);
                 if (forced is not null) Interlocked.CompareExchange(ref _forced, null, forced);
                 string name = Game.ItemsFor(player).ByHash(changed.TypeHash)?.Name ?? "item";
-                replaced.Add((id, newId, replacement, $"{changed.Rarity} {name} with {effects}"));
+                replaced.Add((id, newId, replacement, $"{RarityText(changed.Rarity)} {name}，带 {effects}"));
                 _log($"{changed.Rarity} {name} at ({lying.GridX}, {lying.GridY}): {string.Join("; ", log)}");
             }
         }
@@ -479,7 +495,7 @@ public sealed class ExcitingItemsMod : IMod, IDisposable
         {
             await Game.SendWorldRemoval(player, oldId, $"excitingitems: replace world item 0x{oldId:x}");
             await Game.SendGroundItem(player, newId, replacement, $"excitingitems: 0x02bb create world item 0x{newId:x} ({label})", justDropped: true);
-            if (_choices.Announce) await Program.PlayerOf(player).Tell("* Exciting item dropped: " + label);
+            if (_choices.Announce) await Program.PlayerOf(player).Tell("* 掉落惊喜物品：" + label);
         }
     }
 

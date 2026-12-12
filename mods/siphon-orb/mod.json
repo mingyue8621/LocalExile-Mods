@@ -1,7 +1,7 @@
 {
   "id": "siphon-orb",
-  "name": "Orb of Siphoning",
-  "description": "Adds Orb of Siphoning and Charged Orb of Siphoning custom currencies with a native Recombinator-style modifier picker UI (and /siphon chat fallback) to steal an explicit modifier from one Magic or Rare item and imbue it onto another.",
+  "name": "虹吸宝珠",
+  "description": "新增「虹吸宝珠」与「充能虹吸宝珠」两种自制通货：带原生重组台风格的词缀选择界面（也可用 /siphon 指令），从一件魔法或稀有物品上偷走一条固定词缀，再赋到另一件物品上。",
   "author": "mrnamwen",
   "version": "1.1.0",
   "compatibleClientVersions": [

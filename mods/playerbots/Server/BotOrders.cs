@@ -60,12 +60,14 @@ public static partial class BotPlay
         brain.Receipt = new(intent.Id, state, detail, now);
     }
 
-    public static bool ControlledMoveFits(Player player, Player leader, int x, int y, double now)
+    /// <summary>Whether a step to this cell keeps the bot in the party, on the floor and reachable without leaving the
+    /// leader's radius. The leash is the follow one unless it is fighting (an approach or a back-off passes the engage one).</summary>
+    public static bool ControlledMoveFits(Player player, Player leader, int x, int y, double now,
+        double leash = ControlledFollowerLeash)
     {
         var at = (X: x, Y: y);
         var origin = leader.Walk.Position(now);
-        if (Dist(player.Walk.Position(now), origin) > ControlledFollowerLeash || Dist(at, origin) > ControlledFollowerLeash)
-            return false;
+        if (Dist(player.Walk.Position(now), origin) > leash || Dist(at, origin) > leash) return false;
         bool Floor(int gx, int gy) => gx >= 0 && gy >= 0 && gx < player.Layout.GridW && gy < player.Layout.GridH
             && player.Layout.WalkableFor(gx, gy, 2) && !player.Barrier.Contains((gx, gy));
         var bodies = player.Blockers;
@@ -74,7 +76,7 @@ public static partial class BotPlay
         var path = ClientPathfinder.FindPath(player.Walk.Position(now), at, Floor,
             player.Layout.GridW, player.Layout.GridH, bodies, 2);
         return path.Count > 1 && path[^1] == at && !path.Zip(path.Skip(1))
-            .Any(p => ClientPathfinder.Line(p.First, p.Second).Any(cell => Dist(cell, origin) > ControlledFollowerLeash));
+            .Any(p => ClientPathfinder.Line(p.First, p.Second).Any(cell => Dist(cell, origin) > leash));
     }
 
     static bool ControlledExternalMovement(Player player, Player leader, double now) =>

@@ -66,13 +66,13 @@ public sealed class StateControlMod : IMod
     ChatCommands AddCommands(ChatCommands commands, Player player)
     {
         var subs = Subcommands(player);
-        string usage = "/scon <command> (State Control). Commands: " + string.Join(" | ", subs.Values.Select(v => v.Usage))
-            + ". A save name is letters, digits, _ and -; without one the name is \"default\".";
+        string usage = "/scon <命令>（状态控制）。可用命令：" + string.Join(" | ", subs.Values.Select(v => v.Usage))
+            + "。存档名只能是字母、数字、_ 和 -，不写就用 \"default\"。";
         return commands.Add("scon", usage, async args =>
         {
             if (args.Length == 0 || !subs.TryGetValue(args[0], out var sub))
             {
-                await player.Commands!.Reply((args.Length == 0 ? "" : $"State Control: no command \"{args[0]}\". ") + usage);
+                await player.Commands!.Reply((args.Length == 0 ? "" : $"状态控制：没有 \"{args[0]}\" 这个命令。") + usage);
                 return;
             }
             await sub.Run(args[1..]);
@@ -83,14 +83,14 @@ public sealed class StateControlMod : IMod
     static string? SlotName(string[] args) => args.Length == 0 ? "default"
         : args.Length == 1 && args[0].Length is > 0 and <= 40 && args[0].All(c => char.IsAsciiLetterOrDigit(c) || c is '_' or '-') ? args[0].ToLowerInvariant() : null;
 
-    const string BadName = "State Control: a save name is one word of letters, digits, _ and -, at most 40 long.";
+    const string BadName = "状态控制：存档名是一串字母、数字、_ 和 -，最长 40 个字符。";
 
     Dictionary<string, (string Usage, Func<string[], Task> Run)> Subcommands(Player player) => new(StringComparer.OrdinalIgnoreCase)
     {
-        ["save_character"] = ("save_character [name] (keep this character as it is now under that name)", async args =>
+        ["save_character"] = ("save_character [名字]（把这个角色当前的样子按这个名字存下来）", async args =>
         {
             if (SlotName(args) is not { } slot) { await player.Commands!.Reply(BadName); return; }
-            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("State Control: this character has no account record."); return; }
+            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("状态控制：这个角色没有账号记录。"); return; }
             // What waits in memory (experience, moved items) is written first: the state is the save as it is now.
             Program.SaveUnsavedProgressNow("save state");
             string? why = Saves.Atomically(() =>
@@ -100,23 +100,23 @@ public sealed class StateControlMod : IMod
                 return null;
             });
             _log($"{record.Name}: {(why is null ? $"state saved as {slot}" : "not saved: " + why)}");
-            await player.Commands!.Reply(why is null ? $"State Control: {record.Name} saved as \"{slot}\". /scon load_character {slot} puts it back." : $"State Control: not saved: {why}.");
+            await player.Commands!.Reply(why is null ? $"状态控制：{record.Name} 已存为 \"{slot}\"。用 /scon load_character {slot} 可以放回去。" : $"状态控制：没有保存：{why}。");
         }),
-        ["load_character"] = ("load_character [name] (put the character saved under that name back as it was; if it is the one you play, you return to character selection)", async args =>
+        ["load_character"] = ("load_character [名字]（把按这个名字存的角色还原；如果正是你在玩的这个，会被送回选人界面）", async args =>
         {
             if (SlotName(args) is not { } slot) { await player.Commands!.Reply(BadName); return; }
-            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("State Control: this character has no account record."); return; }
+            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("状态控制：this character has no account record."); return; }
             string? text = Get(CharacterScope(record.AccountId), slot)
                 // A state kept before saves had names: the character's own, as "default".
                 ?? (slot == "default" ? Saves.Db.GetMeta(CharacterKey + id.ToString("N")) : null);
             if (text is not { Length: > 0 } || JsonSerializer.Deserialize<CharacterState>(text, Json) is not { } state)
-            { await player.Commands!.Reply($"State Control: no character is saved as \"{slot}\". {Listed("characters", CharacterScope(record.AccountId))}"); return; }
-            await LoadCharacters(player, id, [state], $"\"{slot}\"");
+            { await player.Commands!.Reply($"状态控制：没有名为 \"{slot}\" 的角色存档。{Listed("角色", CharacterScope(record.AccountId))}"); return; }
+            await LoadCharacters(player, id, [state], $"角色 \"{slot}\"");
         }),
-        ["saveall_characters"] = ("saveall_characters [name] (keep every character of this account as it is now, as one set under that name)", async args =>
+        ["saveall_characters"] = ("saveall_characters [名字]（把这个账号所有角色当前的样子作为一个集合按这个名字存下来）", async args =>
         {
             if (SlotName(args) is not { } slot) { await player.Commands!.Reply(BadName); return; }
-            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("State Control: this character has no account record."); return; }
+            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("状态控制：this character has no account record."); return; }
             Program.SaveUnsavedProgressNow("save state");
             var saved = Saves.Atomically(() =>
             {
@@ -125,23 +125,23 @@ public sealed class StateControlMod : IMod
                 return states;
             });
             _log($"{record.Name}: {saved.Count} character(s) saved as set {slot}");
-            await player.Commands!.Reply(saved.Count == 0 ? "State Control: no character of this account has a save yet."
-                : $"State Control: {saved.Count} character(s) saved as \"{slot}\" ({string.Join(", ", saved.Select(c => c.Record.Name))}). /scon loadall_characters {slot} puts them back.");
+            await player.Commands!.Reply(saved.Count == 0 ? "状态控制：这个账号还没有任何角色存档。"
+                : $"状态控制：{saved.Count} 个角色已作为 \"{slot}\" 存下（{string.Join("、", saved.Select(c => c.Record.Name))}）。用 /scon loadall_characters {slot} 可以放回去。");
         }),
-        ["loadall_characters"] = ("loadall_characters [name] (put every character of the set saved under that name back; you return to character selection if yours is among them)", async args =>
+        ["loadall_characters"] = ("loadall_characters [名字]（把按这个名字存的整组角色都还原；如果其中有你在玩的角色，会被送回选人界面）", async args =>
         {
             if (SlotName(args) is not { } slot) { await player.Commands!.Reply(BadName); return; }
-            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("State Control: this character has no account record."); return; }
+            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("状态控制：this character has no account record."); return; }
             List<CharacterState>? states = Get(SetScope(record.AccountId), slot) is { Length: > 0 } text ? JsonSerializer.Deserialize<List<CharacterState>>(text, Json) : null;
             if (states is null && slot == "default")
                 // The states kept before saves had names: each character's own.
                 states = [.. Accounts.CharactersOf(record.AccountId).Select(c => Saves.Db.GetMeta(CharacterKey + c.Id.ToString("N")))
                     .Where(t => t is { Length: > 0 }).Select(t => JsonSerializer.Deserialize<CharacterState>(t!, Json)).OfType<CharacterState>()];
             if (states is not { Count: > 0 })
-            { await player.Commands!.Reply($"State Control: no set of characters is saved as \"{slot}\". {Listed("sets", SetScope(record.AccountId))}"); return; }
-            await LoadCharacters(player, id, states, $"set \"{slot}\"");
+            { await player.Commands!.Reply($"状态控制：没有名为 \"{slot}\" 的角色组存档。{Listed("角色组", SetScope(record.AccountId))}"); return; }
+            await LoadCharacters(player, id, states, $"角色组 \"{slot}\"");
         }),
-        ["save_stash"] = ("save_stash [name] (keep every tab of this league's stash as it is now under that name)", async args =>
+        ["save_stash"] = ("save_stash [名字]（把这个联赛仓库的每一页当前内容按这个名字存下来）", async args =>
         {
             if (SlotName(args) is not { } slot) { await player.Commands!.Reply(BadName); return; }
             string key = StashOf(player);
@@ -153,10 +153,10 @@ public sealed class StateControlMod : IMod
                 return Count(state);
             });
             _log($"stash {key}: {(items < 0 ? "nothing to save" : $"{items} item(s) saved as {slot}")}");
-            await player.Commands!.Reply(items < 0 ? "State Control: the stash has not been opened yet: nothing to save."
-                : $"State Control: stash saved as \"{slot}\" ({items} item(s)). /scon load_stash {slot} puts it back.");
+            await player.Commands!.Reply(items < 0 ? "状态控制：仓库还没打开过，没有可保存的内容。"
+                : $"状态控制：仓库已存为 \"{slot}\"（{items} 件物品）。用 /scon load_stash {slot} 可以放回去。");
         }),
-        ["load_stash"] = ("load_stash [name] (put the stash saved under that name back; undo_stash brings back the one it replaces)", async args =>
+        ["load_stash"] = ("load_stash [名字]（把按这个名字存的仓库还原；undo_stash 可以把被它替换掉的那份放回来）", async args =>
         {
             if (SlotName(args) is not { } slot) { await player.Commands!.Reply(BadName); return; }
             string key = StashOf(player);
@@ -164,29 +164,29 @@ public sealed class StateControlMod : IMod
             int? items = from.Length > 0 ? LoadStash(key, from, keepUndo: true) : null;
             if (items is not null) await ShowStashAgain(player);
             await player.Commands!.Reply(items is not null
-                ? $"State Control: stash \"{slot}\" loaded ({items} item(s)); /scon undo_stash brings back the one it replaced."
-                : $"State Control: no stash is saved as \"{slot}\". {Listed("stashes", StashScope(key))}");
+                ? $"状态控制：仓库 \"{slot}\" 已载入（{items} 件物品）；/scon undo_stash 可以把被它替换掉的那份放回来。"
+                : $"状态控制：没有名为 \"{slot}\" 的仓库存档。{Listed("仓库", StashScope(key))}");
         }),
-        ["undo_stash"] = ("undo_stash (the stash as it was before the last load_stash, clear_stash, remove_tab or organise_stash)", async _ =>
+        ["undo_stash"] = ("undo_stash（回到上一次 load_stash、clear_stash、remove_tab 或 organise_stash 之前的仓库）", async _ =>
         {
             string key = StashOf(player);
             int? undone = LoadStash(key, UndoKey + key, keepUndo: false);
             if (undone is not null) await ShowStashAgain(player);
             await player.Commands!.Reply(undone is not null
-                ? $"State Control: the stash is as it was before ({undone} item(s))."
-                : "State Control: nothing to undo.");
+                ? $"状态控制：仓库已回到之前的状态（{undone} 件物品）。"
+                : "状态控制：没有可撤销的内容。");
         }),
-        ["list"] = ("list (the names of what is saved: characters, sets of characters, stashes)", async _ =>
+        ["list"] = ("list（列出存过的东西：角色、角色组、仓库）", async _ =>
         {
             string key = StashOf(player);
             Guid? account = player.Character.Id is { } id ? Accounts.GetCharacter(id)?.AccountId : null;
-            await player.Commands!.Reply("State Control: " + (account is { } a ? Listed("characters", CharacterScope(a)) + " " + Listed("sets", SetScope(a)) + " " : "")
+            await player.Commands!.Reply("状态控制：" + (account is { } a ? Listed("characters", CharacterScope(a)) + " " + Listed("sets", SetScope(a)) + " " : "")
                 + Listed("stashes", StashScope(key)));
         }),
-        ["delete"] = ("delete character | set | stash <name> (forget one save)", async args =>
+        ["delete"] = ("delete character | set | stash <名字>（删掉一份存档）", async args =>
         {
             if (args.Length != 2 || SlotName(args[1..]) is not { } slot || args[0].ToLowerInvariant() is not ("character" or "set" or "stash") )
-            { await player.Commands!.Reply("State Control: /scon delete character | set | stash <name>."); return; }
+            { await player.Commands!.Reply("状态控制：用法 /scon delete character | set | stash <名字>。"); return; }
             Guid? account = player.Character.Id is { } id ? Accounts.GetCharacter(id)?.AccountId : null;
             string? scope = args[0].ToLowerInvariant() switch
             {
@@ -195,12 +195,12 @@ public sealed class StateControlMod : IMod
                 _ => account is { } a ? CharacterScope(a) : null,
             };
             bool gone = scope is not null && Saves.Atomically(() => Remove(scope, slot));
-            await player.Commands!.Reply(gone ? $"State Control: {args[0].ToLowerInvariant()} \"{slot}\" forgotten." : $"State Control: no {args[0].ToLowerInvariant()} is saved as \"{slot}\".");
+            await player.Commands!.Reply(gone ? $"状态控制：已删除 {args[0].ToLowerInvariant()} \"{slot}\"。" : $"状态控制：没有名为 \"{slot}\" 的 {args[0].ToLowerInvariant()} 存档。");
         }),
-        ["clear_stash"] = ("clear_stash confirm (empty every tab of this league's stash; undo_stash puts it back)", async args =>
+        ["clear_stash"] = ("clear_stash confirm（清空这个联赛仓库的所有页；undo_stash 可以放回去）", async args =>
         {
             if (args.Length == 0 || !args[0].Equals("confirm", StringComparison.OrdinalIgnoreCase))
-            { await player.Commands!.Reply("State Control: /scon clear_stash confirm empties every stash tab of this league. /scon undo_stash puts the items back."); return; }
+            { await player.Commands!.Reply("状态控制：/scon clear_stash confirm 会清空这个联赛的所有仓库页；/scon undo_stash 会把物品放回去。"); return; }
             string key = StashOf(player);
             int removed = Saves.Atomically(() =>
             {
@@ -212,9 +212,9 @@ public sealed class StateControlMod : IMod
             });
             _log($"stash {key}: {(removed < 0 ? "nothing to clear" : $"{removed} item(s) cleared")}");
             if (removed >= 0) await ShowStashAgain(player);
-            await player.Commands!.Reply(removed < 0 ? "State Control: the stash has not been opened yet." : $"State Control: {removed} item(s) removed from the stash; /scon undo_stash puts them back.");
+            await player.Commands!.Reply(removed < 0 ? "状态控制：仓库还没打开过。" : $"状态控制：已从仓库移除 {removed} 件物品；/scon undo_stash 可以放回去。");
         }),
-        ["fill_stash"] = ("fill_stash [amount] (put every item its special stash tabs hold into them)", async args =>
+        ["fill_stash"] = ("fill_stash [数量]（把每个特殊仓库页该装的东西塞满）", async args =>
         {
             int amount = args.Length > 0 && int.TryParse(args[0], out int wanted) && wanted > 0 ? wanted : _choices.FillAmount;
             if (Game.ItemsFor(player).Error is { } error) { await player.Commands!.Reply(error); return; }
@@ -232,43 +232,43 @@ public sealed class StateControlMod : IMod
             lines.AddRange(FillUniqueTabs(player));
             // The tabs it added (gems, uniques) are in the client's tab list only once the list goes out again.
             await Game.SendTabListAgain(player, InstanceStash.Personal);
-            await player.Commands!.Reply(lines.Count == 0 ? "State Control: the stash has no special tabs." : $"State Control: {string.Join("; ", lines)}.");
+            await player.Commands!.Reply(lines.Count == 0 ? "状态控制：这个仓库没有特殊页。" : $"状态控制：{string.Join("; ", lines)}.");
         }),
-        ["add_tab"] = ("add_tab <type> [count] [name] (add stash tabs; add_tab list shows the types)", async args =>
+        ["add_tab"] = ("add_tab <类型> [数量] [名字]（加仓库页；add_tab list 看有哪些类型）", async args =>
         {
             if (args.Length == 0 || args[0].Equals("list", StringComparison.OrdinalIgnoreCase) || !TabTypes.TryGetValue(args[0], out var type))
             {
-                await player.Commands!.Reply((args.Length == 0 || args[0].Equals("list", StringComparison.OrdinalIgnoreCase) ? "" : $"State Control: no tab type \"{args[0]}\". ") +
-                    $"/scon add_tab <type> [count] [name], types: {string.Join(", ", TabTypes.Keys)}. Folders are made in the stash: a tab's settings, Folder, Create New Folder.");
+                await player.Commands!.Reply((args.Length == 0 || args[0].Equals("list", StringComparison.OrdinalIgnoreCase) ? "" : $"状态控制：没有 \"{args[0]}\" 这种页类型。") +
+                    $"/scon add_tab <类型> [数量] [名字]，可用类型：{string.Join("、", TabTypes.Keys)}。文件夹在仓库里建：页面的设置 → 文件夹 → 新建文件夹。");
                 return;
             }
             int count = 1, nameAt = 1;
             if (args.Length > 1 && int.TryParse(args[1], out int n)) { count = n; nameAt = 2; }
-            if (count is < 1 or > 50) { await player.Commands!.Reply("State Control: /scon add_tab adds 1 to 50 tabs at a time."); return; }
+            if (count is < 1 or > 50) { await player.Commands!.Reply("状态控制：/scon add_tab 一次可加 1 到 50 页。"); return; }
             string name = args.Length > nameAt ? string.Join(' ', args[nameAt..]).Trim() : "";
-            if (name.Length > 64) { await player.Commands!.Reply("State Control: a tab name is at most 64 characters."); return; }
+            if (name.Length > 64) { await player.Commands!.Reply("状态控制：页名最长 64 个字符。"); return; }
             var stash = Game.PersonalStashOf(player);
             var (r, g, b) = type.Colour;
             IReadOnlyList<int> added;
             try { added = stash.AddTabs(type.Id, count, name.Length > 0 ? name : type.Name, r, g, b); }
-            catch (Exception e) when (e is InvalidOperationException or ArgumentException) { await player.Commands!.Reply($"State Control: no tab added: {e.Message}."); return; }
+            catch (Exception e) when (e is InvalidOperationException or ArgumentException) { await player.Commands!.Reply($"状态控制：没有加页：{e.Message}。"); return; }
             // One tab with a name of its own keeps it as typed (a premium kind can be renamed; the rest keep "name 1").
             if (count == 1 && name.Length > 0) stash.Rename(added[0], name);
             var names = added.Select(stash.NameOf).ToList();
             // A Map or Unique tab's pages are made when the stash is read: read it again.
             if (type.Id is StashRules.Map or StashRules.Unique) AccountStash.Forget(StashOf(player));
             await Game.SendTabListAgain(player, InstanceStash.Personal);
-            await player.Commands!.Reply($"State Control: added {string.Join(", ", names)} ({type.Name}){(StashRules.NotShown(type.Id) ? "; the server does not show this kind's items yet" : "")}.");
+            await player.Commands!.Reply($"状态控制：已加 {string.Join("、", names)}（{type.Name}）{(StashRules.NotShown(type.Id) ? "；服务端暂时还不显示这类页的物品" : "")}。");
         }),
-        ["organise_stash"] = ("organise_stash [fresh] confirm (a clean stash: themed, coloured folders with special-tab affinities)", async args =>
+        ["organise_stash"] = ("organise_stash [fresh] confirm（整理出一个干净的仓库：按主题分好、带颜色的文件夹，特殊页各归其位）", async args =>
         {
             bool fresh = args.Any(a => a.Equals("fresh", StringComparison.OrdinalIgnoreCase));
             if (!args.Any(a => a.Equals("confirm", StringComparison.OrdinalIgnoreCase)))
             {
-                await player.Commands!.Reply("State Control: /scon organise_stash confirm rebuilds this league's stash into folders: Dump, Armour, Weapons, Jewellery, " +
-                    "Uniques, Currency & Crafting, Mapping, Gems, Flasks & Cards, Projects. Special tabs are kept with what is in them; the items of your " +
-                    "normal, premium and quad tabs go into the Dump tabs. /scon organise_stash fresh confirm removes everything first (items too). " +
-                    "Either way /scon undo_stash puts the old stash back.");
+                await player.Commands!.Reply("状态控制：/scon organise_stash confirm 会把这个联赛的仓库整理成文件夹：Dump、护甲、武器、首饰、" +
+                    "传奇、通货与制作、地图、宝石、药剂与命运卡、工程。特殊页连同里面的东西保留；你的 " +
+                    "普通、高级、quad 页里的物品会并入 Dump 页。/scon organise_stash fresh confirm 会先清空一切（物品也一起）。" +
+                    "两种方式都能用 /scon undo_stash 把旧仓库放回来。");
                 return;
             }
             string key = StashOf(player);
@@ -278,21 +278,21 @@ public sealed class StateControlMod : IMod
             AccountStash.Forget(key);
             await ShowStashAgain(player);
             _log($"stash {key}: organised ({string.Join("; ", lines)})");
-            await player.Commands!.Reply($"State Control: the stash is organised ({string.Join("; ", lines)}). Enter another area or log in again if a tab looks empty; /scon undo_stash puts the old stash back.");
+            await player.Commands!.Reply($"状态控制：仓库已整理好（{string.Join("；", lines)}）。如果某个页看起来是空的，进另一个区域或重新登录；/scon undo_stash 可以把旧仓库放回来。");
         }),
-        ["organize_stash"] = ("organize_stash [fresh] confirm (the same as organise_stash)", args => Subcommands(player)["organise_stash"].Run(args)),
-        ["remove_tab"] = ("remove_tab <name> | all confirm (remove stash tabs with what is in them; undo_stash puts them back)", async args =>
+        ["organize_stash"] = ("organize_stash [fresh] confirm（与 organise_stash 相同）", args => Subcommands(player)["organise_stash"].Run(args)),
+        ["remove_tab"] = ("remove_tab <名字> | all confirm（连同里面的物品一起删掉仓库页；undo_stash 可以放回去）", async args =>
         {
             if (args.Length == 0)
-            { await player.Commands!.Reply("State Control: /scon remove_tab <name> removes the tabs of that name with their items; /scon remove_tab all confirm removes every tab. /scon undo_stash puts them back."); return; }
+            { await player.Commands!.Reply("状态控制：/scon remove_tab <名字> 会连同物品一起删掉该名字的仓库页；/scon remove_tab all confirm 删掉所有页。/scon undo_stash 可以放回去。"); return; }
             bool all = args[0].Equals("all", StringComparison.OrdinalIgnoreCase);
             if (all && !(args.Length > 1 && args[1].Equals("confirm", StringComparison.OrdinalIgnoreCase)))
-            { await player.Commands!.Reply("State Control: /scon remove_tab all confirm removes every tab of this league's stash with its items, and leaves one empty tab. /scon undo_stash puts them back."); return; }
+            { await player.Commands!.Reply("状态控制：/scon remove_tab all confirm 会连同物品一起删掉这个联赛仓库的所有页，只留一个空页。/scon undo_stash 可以放回去。"); return; }
             string name = string.Join(' ', args).Trim();
             string key = StashOf(player);
             var stash = Game.PersonalStashOf(player);
             var tabs = Enumerable.Range(0, stash.Count).Where(t => stash.IsShownTab(t) && (all || stash.NameOf(t).Equals(name, StringComparison.OrdinalIgnoreCase))).ToList();
-            if (tabs.Count == 0) { await player.Commands!.Reply($"State Control: no stash tab is named \"{name}\"."); return; }
+            if (tabs.Count == 0) { await player.Commands!.Reply($"状态控制：没有名为 \"{name}\" 的仓库页。"); return; }
             if (ReadStash(key) is { } before) Saves.Db.SetMeta(UndoKey + key, JsonSerializer.Serialize(before, Json));
             var names = new List<string>();
             int items = 0;
@@ -307,23 +307,23 @@ public sealed class StateControlMod : IMod
                 stash.Rename(stash.AddTabs(1, 1, "Stash", 0x7c, 0x54, 0x36)[0], "Stash");
             await Game.SendTabListAgain(player, InstanceStash.Personal);
             _log($"stash {key}: removed {names.Count} tab(s), {items} item(s)");
-            await player.Commands!.Reply($"State Control: removed {(all ? $"all {names.Count} tabs" : string.Join(", ", names))} ({items} item(s)). /scon undo_stash puts them back.");
+            await player.Commands!.Reply($"状态控制：已删除 {(all ? $"全部 {names.Count} 页" : string.Join("、", names))}（{items} 件物品）。/scon undo_stash 可以放回去。");
         }),
-        ["level"] = ("level <1-100> (set this character's level: its passive points follow, and going down takes back the last passives allocated)", async args =>
+        ["level"] = ("level <1-100>（设置这个角色的等级：天赋点跟着变，降级会收回最后点的天赋）", async args =>
         {
             if (args.Length != 1 || !int.TryParse(args[0], out int level) || level is < 1 or > 100)
-            { await player.Commands!.Reply("State Control: /scon level <1-100>."); return; }
+            { await player.Commands!.Reply("状态控制：用法 /scon level <1-100>。"); return; }
             int before = player.Pools.Level;
-            if (level == before) { await player.Commands!.Reply($"State Control: this character is level {level} already."); return; }
+            if (level == before) { await player.Commands!.Reply($"状态控制：这个角色已经是 {level} 级了。"); return; }
             int allocated = player.Character.Passives.Count;
             if (!await Program.WorldOf(player).SetLevelAsync(level, "State Control"))
-            { await player.Commands!.Reply("State Control: the level could not be set (a dead hardcore character keeps its level)."); return; }
+            { await player.Commands!.Reply("状态控制：等级没能设置（已死亡的专家角色保留原等级）。"); return; }
             int taken = Math.Max(0, allocated - player.Character.Passives.Count);
             _log($"{Program.CharacterName(player)}: level {before} to {level}");
-            await player.Commands!.Reply($"State Control: level {before} to {level}: {Math.Abs(level - before)} passive point(s) {(level > before ? "more" : "fewer")}"
-                + (taken > 0 ? $"; the last {taken} passive(s) allocated were taken back" : "") + ".");
+            await player.Commands!.Reply($"状态控制：等级 {before} 改为 {level}：天赋点 {(level > before ? "多" : "少")}了 {Math.Abs(level - before)} 点"
+                + (taken > 0 ? $"；最后点的 {taken} 个天赋已收回" : "") + "。");
         }),
-        ["pantheon"] = ("pantheon (every Pantheon god unlocked with all its upgrades)", async _ =>
+        ["pantheon"] = ("pantheon（解锁所有万神殿神明及其全部升级）", async _ =>
         {
             var flags = new List<string>();
             foreach (var god in PantheonCatalog.Default.Gods)
@@ -333,38 +333,38 @@ public sealed class StateControlMod : IMod
                 flags.AddRange(god.Upgrades.Select(u => u.Flag).OfType<string>());
             }
             flags = [.. flags.Distinct()];
-            if (flags.Count == 0) { await player.Commands!.Reply("State Control: this server has no Pantheon data."); return; }
+            if (flags.Count == 0) { await player.Commands!.Reply("状态控制：这个服务端没有万神殿数据。"); return; }
             await Program.WorldOf(player).SetQuestFlagsAsync(flags);
             _log($"{Program.CharacterName(player)}: Pantheon completed ({flags.Count} flags)");
-            await player.Commands!.Reply($"State Control: every Pantheon god is unlocked with its upgrades. Choose yours in the Pantheon panel (or at Sin).");
+            await player.Commands!.Reply($"状态控制：所有万神殿神明及其升级都已解锁。在万神殿面板（或找罪恶）选定你要的。");
         }),
-        ["rename_character"] = ("rename_character <new name> (rename this character: 3 to 23 letters, digits, _ or -; you return to character selection)", async args =>
+        ["rename_character"] = ("rename_character <新名字>（给这个角色改名：3 到 23 个字母、数字、_ 或 -；会被送回选人界面）", async args =>
         {
             if (args.Length != 1 || args[0].Length is < 3 or > 23 || !args[0].All(c => char.IsLetterOrDigit(c) || c is '_' or '-'))
-            { await player.Commands!.Reply("State Control: /scon rename_character <new name>: one word of 3 to 23 letters, digits, _ or -."); return; }
+            { await player.Commands!.Reply("状态控制：用法 /scon rename_character <新名字>：一串 3 到 23 个字母、数字、_ 或 -。"); return; }
             string name = args[0];
-            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("State Control: this character has no account record."); return; }
-            if (string.Equals(record.Name, name, StringComparison.Ordinal)) { await player.Commands!.Reply("State Control: that is its name already."); return; }
-            if (Accounts.FindCharacter(name) is { } taken && taken.Id != id) { await player.Commands!.Reply($"State Control: the name {name} is taken."); return; }
+            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("状态控制：this character has no account record."); return; }
+            if (string.Equals(record.Name, name, StringComparison.Ordinal)) { await player.Commands!.Reply("状态控制：它已经叫这个名字了。"); return; }
+            if (Accounts.FindCharacter(name) is { } taken && taken.Id != id) { await player.Commands!.Reply($"状态控制：名字 {name} 已被占用。"); return; }
             // The save is kept under the character's name, so it is renamed once this connection has made its last save.
             _renames[id] = (name, DateTimeOffset.UtcNow);
             _log($"{record.Name}: to be renamed {name} at rest");
-            _ = Program.EndAsync(player, "character renamed", $"State Control: {record.Name} is now {name}. Select your character again.");
+            _ = Program.EndAsync(player, "character renamed", $"状态控制：{record.Name} 现在叫 {name}。请重新选择角色。");
         }),
-        ["make_characters"] = ("make_characters [campaign] (a level 100 character of every ascendancy; campaign: at the end of the story)", async args =>
+        ["make_characters"] = ("make_characters [campaign]（每个升华各一个 100 级角色；campaign：放在剧情结尾）", async args =>
         {
             bool campaign = args.Length > 0 && args[0].Equals("campaign", StringComparison.OrdinalIgnoreCase);
-            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("State Control: this character has no account record."); return; }
+            if (player.Character.Id is not { } id || Accounts.GetCharacter(id) is not { } record) { await player.Commands!.Reply("状态控制：this character has no account record."); return; }
             var choices = Game.Ascendancies.Definitions.Where(d => d.Identity.Family == AscendancyFamily.Normal).ToList();
             int have = Accounts.CharactersOf(record.AccountId).Count;
             if (have + choices.Count > MostCharacters)
-            { await player.Commands!.Reply($"State Control: {choices.Count} characters are made, one for each ascendancy, and an account holds {MostCharacters}: this one has {have}. Delete {have + choices.Count - MostCharacters} first."); return; }
+            { await player.Commands!.Reply($"状态控制：要生成 {choices.Count} 个角色（每个升华一个），而一个账号最多容纳 {MostCharacters} 个，这个账号已有 {have} 个。请先删掉 {have + choices.Count - MostCharacters} 个。"); return; }
             var made = new List<string>();
             foreach (var choice in choices)
                 if (Enum.IsDefined((CharacterClass)choice.BaseClass))
                     made.Add(MakeCharacter(record, (CharacterClass)choice.BaseClass, choice, campaign, Game.ItemsFor(player)));
             _log($"{record.Name}: made {string.Join(", ", made)}{(campaign ? " (campaign)" : "")}");
-            await player.Commands!.Reply($"State Control: made {string.Join(", ", made)}: level 100{(campaign ? ", at the end of the story" : "")}. They are in the character selection.");
+            await player.Commands!.Reply($"状态控制：已生成 {string.Join("、", made)}：100 级{(campaign ? "，位于剧情结尾" : "")}。在选人界面可以看到。");
         }),
     };
 
@@ -400,7 +400,7 @@ public sealed class StateControlMod : IMod
     }
 
     static string Listed(string what, string scope) =>
-        Names(scope) is { Count: > 0 } names ? $"Saved {what}: {string.Join(", ", names)}." : $"No {what} saved.";
+        Names(scope) is { Count: > 0 } names ? $"已存的{what}：{string.Join("、", names)}。" : $"还没有存过{what}。";
 
     /// <summary>A character as the database has it now: its save and its account record. Null before its first save.</summary>
     static CharacterState? StateOf(CharacterRecord record) =>
@@ -416,14 +416,14 @@ public sealed class StateControlMod : IMod
         {
             Guid other = state.Record.Id;
             if (other == playing) { _pending[playing] = (state, DateTimeOffset.UtcNow); leaving = true; told.Add(state.Record.Name); }
-            else if (Program.InGame.Keys.Any(c => c.Character.Id == other && !c.Closed)) told.Add($"{state.Record.Name} (in game elsewhere: not loaded)");
-            else told.Add(Restore(state) is { } why ? $"{state.Record.Name} (not loaded: {why})" : state.Record.Name);
+            else if (Program.InGame.Keys.Any(c => c.Character.Id == other && !c.Closed)) told.Add($"{state.Record.Name}（正在别处游戏中：未载入）");
+            else told.Add(Restore(state) is { } why ? $"{state.Record.Name}（未载入：{why}）" : state.Record.Name);
         }
         _log($"loading {what}: {string.Join(", ", told)}");
-        if (!leaving) { await player.Commands!.Reply($"State Control: loaded {what}: {string.Join(", ", told)}."); return; }
+        if (!leaving) { await player.Commands!.Reply($"状态控制：已载入{what}：{string.Join("、", told)}。"); return; }
         // This character's own state waits for its connection's last save: the connection ends now, and is not
         // waited for here, where it would wait for this very command.
-        _ = Program.EndAsync(player, "save states loaded", $"State Control: loaded {what}: {string.Join(", ", told)}. Select your character again.");
+        _ = Program.EndAsync(player, "save states loaded", $"状态控制：已载入{what}：{string.Join("、", told)}。请重新选择角色。");
     }
 
     // ---- characters ----
@@ -434,9 +434,9 @@ public sealed class StateControlMod : IMod
         string? why = Saves.Atomically(() =>
         {
             var accounts = Accounts;
-            if (accounts.GetCharacter(state.Record.Id) is not { } now) return "the character no longer exists";
-            if (now.AccountId != state.Record.AccountId || now.League != state.Record.League) return "it has moved to another account or league";
-            if (now.HardcoreDeath is not null) return "it died in Hardcore";
+            if (accounts.GetCharacter(state.Record.Id) is not { } now) return "这个角色已经不存在了";
+            if (now.AccountId != state.Record.AccountId || now.League != state.Record.League) return "它已经转到别的账号或联赛";
+            if (now.HardcoreDeath is not null) return "它已经在专家模式中死亡";
             // The name is the save's key: a renamed character keeps its new name and gets the state under it.
             CharacterSaves.Write(now.Name, state.Save);
             accounts.UpdateCharacter(now with { Class = state.Record.Class, Level = state.Record.Level, AreaId = state.Record.AreaId, LastTown = state.Record.LastTown });
@@ -548,7 +548,7 @@ public sealed class StateControlMod : IMod
         var stash = Game.PersonalStashOf(player);
         foreach (int tab in player.Connection.StashTabsSent.ToArray())
             await Program.Send(player, InstanceInventories.RemoveInventory(stash.InventoryOf(tab)),
-                $"0x00c1 unload stash tab {tab} inventory {stash.InventoryOf(tab)} (State Control: the stash was replaced)");
+                $"0x00c1 unload stash tab {tab} inventory {stash.InventoryOf(tab)} （状态控制：仓库已被替换）");
         player.Connection.StashTabsSent.Clear();
         (PreloadedTabsField?.GetValue(player.Connection) as HashSet<int>)?.Clear();
         await Game.SendTabListAgain(player, InstanceStash.Personal);
@@ -692,9 +692,9 @@ public sealed class StateControlMod : IMod
             }
             if (done) placed++; else lost++;
         }
-        if (moving.Count > 0) lines.Add($"{placed} item(s) moved into the Dump tabs{(lost > 0 ? $", {lost} did not fit (undo_stash has them)" : "")}");
+        if (moving.Count > 0) lines.Add($"{placed} 件物品已并入 Dump 页{(lost > 0 ? $"，{lost} 件放不下（undo_stash 里还留着）" : "")}");
         stash.SetPositions(order.Select((tab, at) => ((ushort)tab, (ushort)at)));
-        lines.Add($"{Layout.Length} folders, {order.Count - Layout.Length} tabs");
+        lines.Add($"{Layout.Length} 个文件夹、{order.Count - Layout.Length} 页");
         return lines;
     });
 
@@ -754,11 +754,11 @@ public sealed class StateControlMod : IMod
                             }
                     return res;
                 });
-                told.Add($"{stash.NameOf(parent)}: {fill.Added} unique(s){(fill.Skipped.Count > 0 ? $", {fill.Skipped.Count} the server cannot make" : "")}");
+                told.Add($"{stash.NameOf(parent)}：{fill.Added} 件传奇{(fill.Skipped.Count > 0 ? $"，{fill.Skipped.Count} 件服务端无法生成" : "")}");
             }
             catch (Exception e) when (e is ArgumentException or InvalidOperationException or KeyNotFoundException) { told.Add($"{stash.NameOf(parent)}: {e.Message}"); }
         }
-        told.Add("enter another area to see the unique tabs");
+        told.Add("进入另一个区域就能看到传奇页");
         return told;
     }
 
@@ -835,7 +835,7 @@ public sealed class StateControlMod : IMod
         {
             if (stash.FillFlasks(tab, Game.ItemsFor(player), Game.ShapeOf, out string why) is not { } flasks) { told.Add($"{name}: {why}"); return told; }
             if (flasks.Added.Count > 0) await Game.SendTabChange(player, stash, tab, [], flasks.Added, $"0x00bf stash tab {tab}: /fill_stash, {flasks.Added.Count} flask(s)");
-            told.Add($"{name}: {flasks.Added.Count} flask(s)");
+            told.Add($"{name}：{flasks.Added.Count} 瓶药剂");
         }
         else if (type == StashRules.Unique) { }   // the unique tabs are filled together (FillUniqueTabs)
         else if (type == StashRules.Gem && GemTabs.Any(g => g.Name == name)) { }   // filled with the first gem tab, below
@@ -854,7 +854,7 @@ public sealed class StateControlMod : IMod
                 });
                 if (stash.FillCells(at, wanted, i => $"{i.TypeHash:x8}:{i.GemVariant}", Game.ShapeOf, out string gemWhy) is not { } put) { told.Add($"{tabName}: {gemWhy}"); continue; }
                 if (!added && put.Added.Count > 0) await Game.SendTabChange(player, stash, at, [], put.Added, $"0x00bf stash tab {at}: /fill_stash, {put.Added.Count} gem(s)");
-                told.Add($"{tabName}: {put.Added.Count} gem(s){(put.Skipped > 0 ? $", {put.Skipped} found no room" : "")}");
+                told.Add($"{tabName}：{put.Added.Count} 颗宝石{(put.Skipped > 0 ? $"，{put.Skipped} 颗放不下" : "")}");
             }
             return told;
         }
@@ -890,7 +890,7 @@ public sealed class StateControlMod : IMod
                 var gone = now.Where(i => preExistingIds.Contains(i.Id)).Select(i => i.Id).ToList();
                 await Game.SendTabChange(player, stash, tab, gone, now, $"0x00bf stash tab {tab}: /fill_stash {amount}, {now.Count} slot(s)");
             }
-            told.Add($"{name}: {now.Count} kind(s)");
+            told.Add($"{name}：{now.Count} 种");
         }
         return told;
     }

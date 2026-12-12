@@ -1,8 +1,8 @@
 {
   "id": "mapdrop",
-  "name": "Map Drop",
-  "description": "Adds configurable bonus map drops in Atlas maps and optionally in the late campaign.",
-  "author": "zj1022",
+  "name": "地图掉落",
+  "description": "控制每次击杀掉多少地图：按怪物稀有度给概率，掉落与当前地图同阶（或固定阶数），首领必掉。",
+  "author": "mingyue8621",
   "version": "1.1.0",
   "compatibleClientVersions": [
     "0.6.0-beta",

@@ -1,35 +1,38 @@
-# Crucible
+# 熔炉（Crucible）
 
-Brings back the **Crucible (3.21)** league as a selectable league (`Crucible`) with Weapon Passive Skill Trees, in-zone Crucible Forges, Magmatic Ore, Igneous/Crystalline Geodes, Primeval/Primordial Remnants, and the Forge of the Titans.
+把 **3.21 熔炉**联赛搬回来，作为可选联赛「熔炉」：带武器天赋树、区域内的熔炉装置、熔岩矿、火成/晶化晶簇、原初/元初遗迹，以及泰坦之熔炉。
 
-## Features
+## 功能
 
-- **Crucible League**: Adds the `Crucible` league alongside standard leagues (without affecting Standard or other leagues).
-- **Weapon Passive Skill Trees**: 5-column branching triangular trees on weapons, shields, and special Crucible uniques, serialized natively via the `Mods` component bit-7 record (`GameEvents.ItemModsWire`) and persisted in `Item.ContentData["crucible.tree"]`.
-  - Allocated nodes apply local/global stats, weapon tooltip DPS, level/attribute requirements, granted skills/supports, Heist magnitude scaling (`GameEvents.ItemExtraMods`), and granted passive tree notables/keystones (`GameEvents.GrantedPassives`).
-  - Orb of Scouring unallocates the deepest allocated node (`C→S 0x0116`), refunding back to the prior column's bar threshold.
-  - Sell-bonus nodes (`SellBonus` `Type = 2`) award bonus currency, Geodes, Magmatic Ore, or specific Uniques when sold to vendors (`GameEvents.VendorRecipe`).
-  - Trees survive reforges such as Ancient Orb (`GameEvents.CurrencyCrafted`) when the result can still carry a tree.
-- **In-Zone Crucible Forges**: Areas roll `Crucible` rooms (`map_crucible_league`) with `CrucibleDevice`, fissure arms, molten pools, stasis-frozen monsters (`crucible_frozen`), tier merging, breakout combat, completion VFX (`CrucibleCompletePlayer` / `CrucibleCompletePlayerLevelUp`), and XP progression on completion.
-- **Native Forge Popup Restoration (LECE 1.2.3+ optional client plugin)**: When running with LocalExile Client Extender (LECE), `crucible.Client.dll` restores the full 3.21 Crucible Forge popup on 3.29.3c/d without altering vanilla clients:
-  - Weapon selector page (equipped weapon sets, unique Crucible helmet, and the Page 0 `MainInventory` slot) and Back button.
-  - Interactive passive-tree branch picker and native popup click-and-hold channelling (no action-bar `crucible_channel` slot clutter).
-  - Live potential-XP preview bar and node fill glow while channelling.
-  - Inventory item highlight on reveal/node allocation (`CrucibleRulesListener::OnCompleted`).
-  - KB/M Orb of Scouring node unallocation directly inside the Forge popup (`C→S 0x0116` confirmation dialog).
-  - Vanilla clients without LECE continue to work seamlessly via automatic target selection and action-bar `crucible_channel`.
-- **Magmatic Ore**: Applies stored Crucible XP directly to eligible items (`GameEvents.CurrencyUse`), including Hinekora's Lock foresight previews.
-- **Geodes & Forge of the Titans**: Right-click `Igneous Geode` / `Crystalline Geode` to roll `Primeval Remnant` / `Primordial Remnant`, open normal or Uber Forge of the Titans in the Map Device, fight Crucible monster packs, and combine two weapon/shield trees at the Combining Bench (`C→S 0x0299` → `S→C 0x029a`).
+- **熔炉联赛**：在标准联赛之外新增「熔炉」联赛，不影响标准与其它联赛。
+- **武器天赋树**：武器、盾牌与熔炉专属传奇上带 5 列分支三角树，通过 `Mods` 组件第 7 位记录（`GameEvents.ItemModsWire`）原生序列化，并持久化在 `Item.ContentData["crucible.tree"]` 里。
+  - 已点亮的节点会应用本地/全局属性、武器面板 DPS、等级与属性需求、赋予技能与辅助、夺宝强度缩放（`GameEvents.ItemExtraMods`），以及赋予天赋树的显著天赋与核心天赋（`GameEvents.GrantedPassives`）。
+  - 重铸石会取消最深的已点亮节点（`C→S 0x0116`），把点数退回到上一列的进度阈值。
+  - 售卖加成节点（`SellBonus`，`Type = 2`）在卖给商人时额外给通货、晶簇、熔岩矿或指定传奇（`GameEvents.VendorRecipe`）。
+  - 古代石等重铸（`GameEvents.CurrencyCrafted`）之后，只要结果还能带树，树就会保留。
+  - 物品编辑器与 Path of Building 导入只写得出沿第 0 行的一条链（它们表达不了分支），服务端读出这类「裸链」时补成全树：1/2/3/（3 或 4）/1 个节点，链上的词条各落在它自己的 `WeaponPassiveSkills.NodeSpawnLocation` 允许的列，其余槽位按同规则随机取词条，经验直接给到解锁第 5 列的档位；同一件物品每次重新读取都会重新随机（同一次登录内保持稳定）。
+- **区域内的熔炉装置**：区域会随机出现「熔炉」房间（`map_crucible_league`），带熔炉装置、裂缝臂、熔岩池、静止冻结的怪物（`crucible_frozen`）、层数合并、突围战斗、完成特效（`CrucibleCompletePlayer` / `CrucibleCompletePlayerLevelUp`），完成后结算熔炉经验。
+- **原生熔炉弹窗恢复（LECE 1.2.3+ 可选客户端插件）**：装了 LocalExile Client Extender（LECE）时，`crucible.Client.dll` 会在 3.29.3c/d 上恢复完整的 3.21 熔炉弹窗，不装的原版客户端不受影响：
+  - 武器选择页（已装备的两套武器、熔炉专属传奇头，以及第 0 页 `MainInventory` 的格子）与返回按钮。
+  - 可交互的天赋树分支选择，以及弹窗内原生长按引导（不必再占动作栏的 `crucible_channel`）。
+  - 引导过程中的潜在经验预览条与节点填充高光。
+  - 揭示或点亮节点时高亮背包里的对应物品（`CrucibleRulesListener::OnCompleted`）。
+  - 在熔炉弹窗里直接用鼠标键盘点重铸石取消节点（`C→S 0x0116` 确认框）。
+  - 没装 LECE 的原版客户端照旧可用：自动选择目标，走动作栏的 `crucible_channel`。
+- **熔岩矿**：把存下的熔炉经验直接注入可用装备（`GameEvents.CurrencyUse`），包括希内科拉之锁的预见预览。
+- **晶簇与泰坦之熔炉**：右键「火成晶簇」/「晶化晶簇」掷出「原初遗迹」/「元初遗迹」，在地图装置里开启普通或终局泰坦之熔炉，打熔炉怪群，并在合成台把两把武器/盾牌的树合成（`C→S 0x0299` → `S→C 0x029a`）。
 
-## Settings
+## 设置
 
-Configured via `settings.json`:
+在 `settings.json` 里配置：
 
-- `experienceMultiplier` (default `1`): Multiplier applied to Crucible weapon tree experience awarded on Forge completion.
-- `geodeDropRate` (default `1`): Multiplier applied to Igneous/Crystalline Geode drop chance from completed map Forges.
+- `experienceMultiplier`（默认 `1`）：熔炉完成时获得的武器树经验倍率。
+- `geodeDropRate`（默认 `1`）：地图熔炉完成后掉落火成/晶化晶簇的几率倍率。
 
-## Compatibility
+## 兼容性
 
-Requires LocalExile `0.7.1-beta` or later (includes the generic modding item hooks from `#1718`: `ItemModsWire`, `ItemExtraMods`, `GrantedPassives`, `CurrencyUse`, `CurrencyCrafted`).
+需要 LocalExile `0.7.1-beta` 或更高版本（含 `#1718` 带来的通用模组物品钩子：`ItemModsWire`、`ItemExtraMods`、`GrantedPassives`、`CurrencyUse`、`CurrencyCrafted`）。
 
-Because this mod adds the `Crucible` league, installing, enabling, or disabling it requires restarting the LocalExile servers.
+原生熔炉弹窗需要 LECE `1.2.3` 及以上；没装或版本不够时会自动退回原版客户端的交互方式。
+
+由于这个模组会新增「熔炉」联赛，安装、启用或禁用它都需要重启 LocalExile 服务端。

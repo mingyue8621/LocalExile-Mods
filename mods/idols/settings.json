@@ -4,13 +4,13 @@
     "enableAtlasTree": {
       "type": "bool",
       "default": false,
-      "label": "Keep the Atlas passive tree",
-      "description": "Off, as in Legacy of Phrecia: Idols replace the Atlas passive tree, which the client hides. On: the Atlas passive tree stays usable beside the Idols."
+      "label": "保留异界天赋树",
+      "description": "关闭时与先祖菲西亚一致：神像取代异界天赋树，客户端会把它藏起来。开启则天赋树与神像并存可用。"
     },
     "dropRate": {
       "type": "number", "default": 1, "min": 0, "max": 100, "format": "multiplier",
-      "label": "Idol drop rate",
-      "description": "How many times as often monsters in maps drop Idols. 0 stops them dropping."
+      "label": "神像掉率",
+      "description": "地图里怪物掉神像的倍率。0 表示不掉。"
     }
   }
 }

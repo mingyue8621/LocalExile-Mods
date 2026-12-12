@@ -20,7 +20,7 @@ public sealed class CurrencyAuraMod : IMod
     }
     const int SightCells = 60;       // about a screen: with the delay on, drops this close get their timer when they land
     const double PruneSeconds = 5;   // how often timers of items gone from the ground are dropped
-    const string Usage = "/currencyaura [on|off|radius <5-100>|delay on|off|<seconds>|cards on|off|scarabs on|off|fragments on|off|skip <item>|unskip <item>]";
+    const string Usage = "/currencyaura [on|off|radius <5-100 格>|delay on|off|<秒>|cards on|off|scarabs on|off|fragments on|off|skip <物品>|unskip <物品>]";
     readonly System.Runtime.CompilerServices.ConditionalWeakTable<Player, Seen> seen = new();
     IModContext mod = null!;
     volatile Choices choices = null!;
@@ -173,18 +173,18 @@ public sealed class CurrencyAuraMod : IMod
             "skip" or "unskip" when args.Length > 1 => c with { Skip = Edit(c.Skip, string.Join(" ", args.Skip(1)).Trim().Trim('"'), action == "skip") },
             _ => null,
         };
-        if (next is null) { await player.Commands!.Reply("Use " + Usage + "."); return; }
+        if (next is null) { await player.Commands!.Reply("用法：" + Usage + "。"); return; }
         // Saved first: a refused save changes nothing, so the settings in memory always match the saved ones.
         if (next != c)
         {
             try { mod.SaveSettings(next); }
-            catch (ArgumentException e) { await player.Commands!.Reply($"Currency Aura: not saved ({e.Message})."); return; }
+            catch (ArgumentException e) { await player.Commands!.Reply($"通货拾取：没有保存（{e.Message}）。"); return; }
             choices = next;
         }
-        await player.Commands!.Reply($"Currency Aura: {(next.Enabled ? "on" : "off")}, radius {next.Radius} cells, " +
-            $"delay {(next.Delay ? Seconds(next.DelaySeconds) + " s" : "off")}, " +
-            $"cards {(next.Cards ? "on" : "off")}, scarabs {(next.Scarabs ? "on" : "off")}, fragments {(next.Fragments ? "on" : "off")}. " +
-            $"Skipped: {(next.Skip.Count == 0 ? "none" : string.Join(", ", next.Skip))}.");
+        await player.Commands!.Reply($"通货拾取：{(next.Enabled ? "开" : "关")}，半径 {next.Radius} 格，" +
+            $"延迟 {(next.Delay ? Seconds(next.DelaySeconds) + " 秒" : "关")}，" +
+            $"命运卡 {(next.Cards ? "开" : "关")}，圣甲虫 {(next.Scarabs ? "开" : "关")}，裂片 {(next.Fragments ? "开" : "关")}。" +
+            $"永不拾取：{(next.Skip.Count == 0 ? "无" : string.Join("、", next.Skip))}。");
     }
 
     static List<string> Edit(List<string> list, string item, bool add)

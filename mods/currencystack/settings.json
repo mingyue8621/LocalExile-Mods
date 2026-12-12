@@ -1,0 +1,4715 @@
+{
+  "version": 1,
+  "settings": {
+    "Blighted Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Blighted的癫狂宝珠",
+      "description": "Blighted Delirium Orb"
+    },
+    "Skittering Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Skittering的癫狂宝珠",
+      "description": "Skittering Delirium Orb"
+    },
+    "Essence of Horror": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "“恐怖”精华",
+      "description": "Essence of Horror"
+    },
+    "Essence of Hysteria": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "“歇斯底里”精华",
+      "description": "Essence of Hysteria"
+    },
+    "Essence of Insanity": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "“疯狂”精华",
+      "description": "Essence of Insanity"
+    },
+    "Essence of Delirium": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "“癫狂”精华",
+      "description": "Essence of Delirium"
+    },
+    "Essence of Desolation": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "“荒芜”精华",
+      "description": "Essence of Desolation"
+    },
+    "Blessing of Uul-Netol": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "乌尔-尼托之祝福",
+      "description": "Blessing of Uul-Netol"
+    },
+    "Opalescent Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "乳白之油",
+      "description": "Opalescent Oil"
+    },
+    "Dead Man's Sulphur": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "亡者硫磺",
+      "description": "Dead Man's Sulphur；原本上限就高于 9999，保留原值。"
+    },
+    "Coin of Desecration": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "亵渎之硬币",
+      "description": "Coin of Desecration"
+    },
+    "Fine Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "优质癫狂宝珠",
+      "description": "Fine Delirium Orb"
+    },
+    "Portal Scroll": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "传送卷轴",
+      "description": "Portal Scroll"
+    },
+    "Whispering Essence of Woe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "低语的“悲哀”精华",
+      "description": "Whispering Essence of Woe"
+    },
+    "Whispering Essence of Hatred": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "低语的“憎恨”精华",
+      "description": "Whispering Essence of Hatred"
+    },
+    "Whispering Essence of Greed": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "低语的“贪婪”精华",
+      "description": "Whispering Essence of Greed"
+    },
+    "Whispering Essence of Contempt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "低语的“轻蔑”精华",
+      "description": "Whispering Essence of Contempt"
+    },
+    "Harbinger's Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "先驱宝珠",
+      "description": "Harbinger's Orb"
+    },
+    "Harbinger's Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "先驱碎片",
+      "description": "Harbinger's Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Comprehensive Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "全面侦察报告",
+      "description": "Comprehensive Scouting Report"
+    },
+    "Faceted Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "切面化石",
+      "description": "Faceted Fossil"
+    },
+    "Cartographer's Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "制图师癫狂宝珠",
+      "description": "Cartographer's Delirium Orb"
+    },
+    "Cartographer's Chisel": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "制图钉",
+      "description": "Cartographer's Chisel"
+    },
+    "Orb of Annulment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "剥离石",
+      "description": "Orb of Annulment"
+    },
+    "Annulment Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "剥离石碎片",
+      "description": "Annulment Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Coin of Power": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "力量之硬币",
+      "description": "Coin of Power"
+    },
+    "Power Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "力量符文",
+      "description": "Power Rune"
+    },
+    "Accelerating Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "加速催化剂",
+      "description": "Accelerating Catalyst"
+    },
+    "Fossilised Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "化石化癫狂宝珠",
+      "description": "Fossilised Delirium Orb"
+    },
+    "Crusader's Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "十字军崇高宝珠",
+      "description": "Crusader's Exalted Orb"
+    },
+    "Elevated Sextant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "升华六分仪",
+      "description": "Elevated Sextant"
+    },
+    "Exceptional Sun Artifact": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "卓越太阳神器",
+      "description": "Exceptional Sun Artifact"
+    },
+    "Exceptional Broken Circle Artifact": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "卓越破碎圆环神器",
+      "description": "Exceptional Broken Circle Artifact"
+    },
+    "Exceptional Eldritch Ichor": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "卓越秘术体液",
+      "description": "Exceptional Eldritch Ichor"
+    },
+    "Exceptional Eldritch Ember": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "卓越秘术余烬",
+      "description": "Exceptional Eldritch Ember"
+    },
+    "Exceptional Order Artifact": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "卓越秩序神器",
+      "description": "Exceptional Order Artifact"
+    },
+    "Exceptional Black Scythe Artifact": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "卓越黑镰神器",
+      "description": "Exceptional Black Scythe Artifact"
+    },
+    "Mirror of Kalandra": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "卡兰德的魔镜",
+      "description": "Mirror of Kalandra"
+    },
+    "Scroll Fragment": {
+      "type": "integer",
+      "default": 5,
+      "min": 2,
+      "max": 9999,
+      "label": "卷轴碎片",
+      "description": "Scroll Fragment；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Reflecting Mist": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "反射迷雾",
+      "description": "Reflecting Mist"
+    },
+    "Glassblower's Bauble": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "吹制匠的宝珠",
+      "description": "Glassblower's Bauble"
+    },
+    "Wailing Essence of Loathing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“厌恶”精华",
+      "description": "Wailing Essence of Loathing"
+    },
+    "Wailing Essence of Spite": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“怨恨”精华",
+      "description": "Wailing Essence of Spite"
+    },
+    "Wailing Essence of Sorrow": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“悲伤”精华",
+      "description": "Wailing Essence of Sorrow"
+    },
+    "Wailing Essence of Woe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“悲哀”精华",
+      "description": "Wailing Essence of Woe"
+    },
+    "Wailing Essence of Anger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“愤怒”精华",
+      "description": "Wailing Essence of Anger"
+    },
+    "Wailing Essence of Wrath": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“愤怒”精华",
+      "description": "Wailing Essence of Wrath"
+    },
+    "Wailing Essence of Hatred": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“憎恨”精华",
+      "description": "Wailing Essence of Hatred"
+    },
+    "Wailing Essence of Torment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“折磨”精华",
+      "description": "Wailing Essence of Torment"
+    },
+    "Wailing Essence of Rage": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“狂怒”精华",
+      "description": "Wailing Essence of Rage"
+    },
+    "Wailing Essence of Zeal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“狂热”精华",
+      "description": "Wailing Essence of Zeal"
+    },
+    "Wailing Essence of Fear": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“畏惧”精华",
+      "description": "Wailing Essence of Fear"
+    },
+    "Wailing Essence of Doubt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“疑惑”精华",
+      "description": "Wailing Essence of Doubt"
+    },
+    "Wailing Essence of Anguish": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“苦痛”精华",
+      "description": "Wailing Essence of Anguish"
+    },
+    "Wailing Essence of Suffering": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“苦难”精华",
+      "description": "Wailing Essence of Suffering"
+    },
+    "Wailing Essence of Greed": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“贪婪”精华",
+      "description": "Wailing Essence of Greed"
+    },
+    "Wailing Essence of Contempt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "哀号的“轻蔑”精华",
+      "description": "Wailing Essence of Contempt"
+    },
+    "Muttering Essence of Sorrow": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“悲伤”精华",
+      "description": "Muttering Essence of Sorrow"
+    },
+    "Muttering Essence of Woe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“悲哀”精华",
+      "description": "Muttering Essence of Woe"
+    },
+    "Muttering Essence of Anger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“愤怒”精华",
+      "description": "Muttering Essence of Anger"
+    },
+    "Muttering Essence of Hatred": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“憎恨”精华",
+      "description": "Muttering Essence of Hatred"
+    },
+    "Muttering Essence of Torment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“折磨”精华",
+      "description": "Muttering Essence of Torment"
+    },
+    "Muttering Essence of Fear": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“畏惧”精华",
+      "description": "Muttering Essence of Fear"
+    },
+    "Muttering Essence of Greed": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“贪婪”精华",
+      "description": "Muttering Essence of Greed"
+    },
+    "Muttering Essence of Contempt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "喃喃的“轻蔑”精华",
+      "description": "Muttering Essence of Contempt"
+    },
+    "Sanctified Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "圣化化石",
+      "description": "Sanctified Fossil"
+    },
+    "Templar Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "圣堂武僧星盘",
+      "description": "Templar Astrolabe"
+    },
+    "Templar Enshrouding Crystal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "圣堂武僧笼罩水晶",
+      "description": "Templar Enshrouding Crystal"
+    },
+    "Astragali": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "圣骨",
+      "description": "Astragali"
+    },
+    "Orb of Horizons": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "地平线s之宝珠",
+      "description": "Orb of Horizons"
+    },
+    "Horizon Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "地平线碎片",
+      "description": "Horizon Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Foulborn Orb of Augmentation": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "增幅之邪生宝珠",
+      "description": "Foulborn Orb of Augmentation"
+    },
+    "Augmentation Implant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "增幅植入体",
+      "description": "Augmentation Implant"
+    },
+    "Orb of Augmentation": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "增幅石",
+      "description": "Orb of Augmentation"
+    },
+    "Amplifying Power Core": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "增幅能量核心",
+      "description": "Amplifying Power Core"
+    },
+    "Augmenting Power Core": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "增强能量核心",
+      "description": "Augmenting Power Core"
+    },
+    "Blessing of Chayula": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "夏乌拉之祝福",
+      "description": "Blessing of Chayula"
+    },
+    "Master Cartographer's Seal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "大师制图师封印",
+      "description": "Master Cartographer's Seal"
+    },
+    "Azure Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "天蓝之油",
+      "description": "Azure Oil"
+    },
+    "Sun Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "太阳符文",
+      "description": "Sun Rune"
+    },
+    "Cyaxan's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "奇克赞金币",
+      "description": "Cyaxan's Ducat"
+    },
+    "Apprentice Cartographer's Seal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "学徒制图师封印",
+      "description": "Apprentice Cartographer's Seal"
+    },
+    "Grand Sun Artifact": {
+      "type": "integer",
+      "default": 25000,
+      "min": 2,
+      "max": 25000,
+      "label": "宏大太阳神器",
+      "description": "Grand Sun Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Grand Broken Circle Artifact": {
+      "type": "integer",
+      "default": 25000,
+      "min": 2,
+      "max": 25000,
+      "label": "宏大破碎圆环神器",
+      "description": "Grand Broken Circle Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Grand Eldritch Ichor": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "宏大秘术体液",
+      "description": "Grand Eldritch Ichor"
+    },
+    "Grand Eldritch Ember": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "宏大秘术余烬",
+      "description": "Grand Eldritch Ember"
+    },
+    "Grand Order Artifact": {
+      "type": "integer",
+      "default": 25000,
+      "min": 2,
+      "max": 25000,
+      "label": "宏大秩序神器",
+      "description": "Grand Order Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Grand Black Scythe Artifact": {
+      "type": "integer",
+      "default": 25000,
+      "min": 2,
+      "max": 25000,
+      "label": "宏大黑镰神器",
+      "description": "Grand Black Scythe Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Dense Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "密集化石",
+      "description": "Dense Fossil"
+    },
+    "Frigid Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "寒冷化石",
+      "description": "Frigid Fossil"
+    },
+    "Regal Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尊贵石",
+      "description": "Regal Orb"
+    },
+    "Regal Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "尊贵石碎片",
+      "description": "Regal Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Screaming Essence of Loathing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“厌恶”精华",
+      "description": "Screaming Essence of Loathing"
+    },
+    "Screaming Essence of Scorn": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“嘲讽”精华",
+      "description": "Screaming Essence of Scorn"
+    },
+    "Screaming Essence of Envy": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“嫉妒”精华",
+      "description": "Screaming Essence of Envy"
+    },
+    "Screaming Essence of Spite": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“怨恨”精华",
+      "description": "Screaming Essence of Spite"
+    },
+    "Screaming Essence of Dread": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“恐惧”精华",
+      "description": "Screaming Essence of Dread"
+    },
+    "Screaming Essence of Sorrow": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“悲伤”精华",
+      "description": "Screaming Essence of Sorrow"
+    },
+    "Screaming Essence of Woe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“悲哀”精华",
+      "description": "Screaming Essence of Woe"
+    },
+    "Screaming Essence of Misery": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“悲惨”精华",
+      "description": "Screaming Essence of Misery"
+    },
+    "Screaming Essence of Anger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“愤怒”精华",
+      "description": "Screaming Essence of Anger"
+    },
+    "Screaming Essence of Wrath": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“愤怒”精华",
+      "description": "Screaming Essence of Wrath"
+    },
+    "Screaming Essence of Hatred": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“憎恨”精华",
+      "description": "Screaming Essence of Hatred"
+    },
+    "Screaming Essence of Torment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“折磨”精华",
+      "description": "Screaming Essence of Torment"
+    },
+    "Screaming Essence of Rage": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“狂怒”精华",
+      "description": "Screaming Essence of Rage"
+    },
+    "Screaming Essence of Zeal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“狂热”精华",
+      "description": "Screaming Essence of Zeal"
+    },
+    "Screaming Essence of Fear": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“畏惧”精华",
+      "description": "Screaming Essence of Fear"
+    },
+    "Screaming Essence of Doubt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“疑惑”精华",
+      "description": "Screaming Essence of Doubt"
+    },
+    "Screaming Essence of Anguish": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“苦痛”精华",
+      "description": "Screaming Essence of Anguish"
+    },
+    "Screaming Essence of Suffering": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“苦难”精华",
+      "description": "Screaming Essence of Suffering"
+    },
+    "Screaming Essence of Greed": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“贪婪”精华",
+      "description": "Screaming Essence of Greed"
+    },
+    "Screaming Essence of Contempt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "尖啸的“轻蔑”精华",
+      "description": "Screaming Essence of Contempt"
+    },
+    "Mountain Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "山符文",
+      "description": "Mountain Rune"
+    },
+    "Exalted Implant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "崇高植入体",
+      "description": "Exalted Implant"
+    },
+    "Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "崇高石",
+      "description": "Exalted Orb"
+    },
+    "Exalted Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "崇高石碎片",
+      "description": "Exalted Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Jeweller's Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "工匠石",
+      "description": "Jeweller's Orb"
+    },
+    "Engineer's Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "工程师宝珠",
+      "description": "Engineer's Orb"
+    },
+    "Engineer's Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "工程师碎片",
+      "description": "Engineer's Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Sinistral Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "左手催化剂",
+      "description": "Sinistral Catalyst"
+    },
+    "Hinekora's Lock": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "希妮可拉锁",
+      "description": "Hinekora's Lock"
+    },
+    "Imperial Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "帝国癫狂宝珠",
+      "description": "Imperial Delirium Orb"
+    },
+    "Imperial Enshrouding Crystal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "帝国笼罩水晶",
+      "description": "Imperial Enshrouding Crystal"
+    },
+    "Exotic Coinage": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "异域铸币",
+      "description": "Exotic Coinage"
+    },
+    "Aberrant Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "异常化石",
+      "description": "Aberrant Fossil"
+    },
+    "Chromatic Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "彩渲染石",
+      "description": "Chromatic Orb"
+    },
+    "Influenced Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "影响侦察报告",
+      "description": "Influenced Scouting Report"
+    },
+    "Coin of Restoration": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "恢复之硬币",
+      "description": "Coin of Restoration"
+    },
+    "Shrieking Essence of Loathing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“厌恶”精华",
+      "description": "Shrieking Essence of Loathing"
+    },
+    "Shrieking Essence of Scorn": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“嘲讽”精华",
+      "description": "Shrieking Essence of Scorn"
+    },
+    "Shrieking Essence of Envy": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“嫉妒”精华",
+      "description": "Shrieking Essence of Envy"
+    },
+    "Shrieking Essence of Spite": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“怨恨”精华",
+      "description": "Shrieking Essence of Spite"
+    },
+    "Shrieking Essence of Dread": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“恐惧”精华",
+      "description": "Shrieking Essence of Dread"
+    },
+    "Shrieking Essence of Sorrow": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“悲伤”精华",
+      "description": "Shrieking Essence of Sorrow"
+    },
+    "Shrieking Essence of Woe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“悲哀”精华",
+      "description": "Shrieking Essence of Woe"
+    },
+    "Shrieking Essence of Misery": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“悲惨”精华",
+      "description": "Shrieking Essence of Misery"
+    },
+    "Shrieking Essence of Anger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“愤怒”精华",
+      "description": "Shrieking Essence of Anger"
+    },
+    "Shrieking Essence of Wrath": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“愤怒”精华",
+      "description": "Shrieking Essence of Wrath"
+    },
+    "Shrieking Essence of Hatred": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“憎恨”精华",
+      "description": "Shrieking Essence of Hatred"
+    },
+    "Shrieking Essence of Torment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“折磨”精华",
+      "description": "Shrieking Essence of Torment"
+    },
+    "Shrieking Essence of Rage": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“狂怒”精华",
+      "description": "Shrieking Essence of Rage"
+    },
+    "Shrieking Essence of Zeal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“狂热”精华",
+      "description": "Shrieking Essence of Zeal"
+    },
+    "Shrieking Essence of Fear": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“畏惧”精华",
+      "description": "Shrieking Essence of Fear"
+    },
+    "Shrieking Essence of Doubt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“疑惑”精华",
+      "description": "Shrieking Essence of Doubt"
+    },
+    "Shrieking Essence of Anguish": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“苦痛”精华",
+      "description": "Shrieking Essence of Anguish"
+    },
+    "Shrieking Essence of Suffering": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“苦难”精华",
+      "description": "Shrieking Essence of Suffering"
+    },
+    "Shrieking Essence of Greed": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“贪婪”精华",
+      "description": "Shrieking Essence of Greed"
+    },
+    "Shrieking Essence of Contempt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "悲鸣的“轻蔑”精华",
+      "description": "Shrieking Essence of Contempt"
+    },
+    "Warlord's Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "战团长崇高宝珠",
+      "description": "Warlord's Exalted Orb"
+    },
+    "Shuddering Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "战栗化石",
+      "description": "Shuddering Fossil"
+    },
+    "Blessing of Tul": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "托沃之祝福",
+      "description": "Blessing of Tul"
+    },
+    "Coin of Skill": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "技能之硬币",
+      "description": "Coin of Skill"
+    },
+    "Grasping Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "抓取星盘",
+      "description": "Grasping Astrolabe"
+    },
+    "Armoursmith's Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "护甲匠癫狂宝珠",
+      "description": "Armoursmith's Delirium Orb"
+    },
+    "Armourer's Scrap": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "护甲片",
+      "description": "Armourer's Scrap"
+    },
+    "Challenging Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "挑战癫狂宝珠",
+      "description": "Challenging Delirium Orb"
+    },
+    "Explorer's Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "探索者侦察报告",
+      "description": "Explorer's Scouting Report"
+    },
+    "Crescent Splinter": {
+      "type": "integer",
+      "default": 10,
+      "min": 2,
+      "max": 9999,
+      "label": "新月裂片",
+      "description": "Crescent Splinter；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Journey Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "旅程符文",
+      "description": "Journey Rune"
+    },
+    "Scroll of Wisdom": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "智慧卷轴",
+      "description": "Scroll of Wisdom"
+    },
+    "Intrinsic Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "本质催化剂",
+      "description": "Intrinsic Catalyst"
+    },
+    "Orb of Chance": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "机会石",
+      "description": "Orb of Chance"
+    },
+    "Bound Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "束缚化石",
+      "description": "Bound Fossil"
+    },
+    "Binding Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "束缚碎片",
+      "description": "Binding Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Bound Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "束缚符文",
+      "description": "Bound Rune"
+    },
+    "Blighted Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "枯萎侦察报告",
+      "description": "Blighted Scouting Report"
+    },
+    "Fundamental Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "根本化石",
+      "description": "Fundamental Fossil"
+    },
+    "Prismatic Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "棱镜之油",
+      "description": "Prismatic Oil"
+    },
+    "Deceptive Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "欺诈星盘",
+      "description": "Deceptive Astrolabe"
+    },
+    "Eternal Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "永恒宝珠",
+      "description": "Eternal Orb"
+    },
+    "Fading Reflecting Mist": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "消逝反射迷雾",
+      "description": "Fading Reflecting Mist"
+    },
+    "Abyssal Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "深渊癫狂宝珠",
+      "description": "Abyssal Delirium Orb"
+    },
+    "Sepia Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "深褐之油",
+      "description": "Sepia Oil"
+    },
+    "Chaotic Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "混沌星盘",
+      "description": "Chaotic Astrolabe"
+    },
+    "Chaos Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "混沌石",
+      "description": "Chaos Orb"
+    },
+    "Chaos Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "混沌石碎片",
+      "description": "Chaos Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Imbued Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "灌注催化剂",
+      "description": "Imbued Catalyst"
+    },
+    "Instilling Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "灌注宝珠",
+      "description": "Instilling Orb"
+    },
+    "Dextral Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "灵巧催化剂",
+      "description": "Dextral Catalyst"
+    },
+    "Deft Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "灵巧化石",
+      "description": "Deft Fossil"
+    },
+    "Enkindling Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "点燃宝珠",
+      "description": "Enkindling Orb"
+    },
+    "Orb of Alchemy": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "点金石",
+      "description": "Orb of Alchemy"
+    },
+    "Alchemy Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "点金石碎片",
+      "description": "Alchemy Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Scorched Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "焦灼化石",
+      "description": "Scorched Fossil"
+    },
+    "Journeyman Cartographer's Seal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "熟手制图师封印",
+      "description": "Journeyman Cartographer's Seal"
+    },
+    "Hunter's Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "猎手崇高宝珠",
+      "description": "Hunter's Exalted Orb"
+    },
+    "Jeweller's Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "珠宝匠癫狂宝珠",
+      "description": "Jeweller's Delirium Orb"
+    },
+    "Amber Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "琥珀之油",
+      "description": "Amber Oil"
+    },
+    "Vaal Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "瓦尔侦察报告",
+      "description": "Vaal Scouting Report"
+    },
+    "Vaal Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "瓦尔宝珠",
+      "description": "Vaal Orb"
+    },
+    "Vaal Enshrouding Crystal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "瓦尔笼罩水晶",
+      "description": "Vaal Enshrouding Crystal"
+    },
+    "Electroshock Scroll": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "电击卷轴",
+      "description": "Electroshock Scroll"
+    },
+    "Delirious Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "癫狂侦察报告",
+      "description": "Delirious Scouting Report"
+    },
+    "Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "癫狂宝珠",
+      "description": "Delirium Orb"
+    },
+    "Albino Crab Claw": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "白化蟹钳",
+      "description": "Albino Crab Claw"
+    },
+    "Albino Rhoa Feather": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "白化鸵鸟羽毛",
+      "description": "Albino Rhoa Feather"
+    },
+    "Brinehook's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "盐钩金币",
+      "description": "Brinehook's Ducat"
+    },
+    "Fungal Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "真菌星盘",
+      "description": "Fungal Astrolabe"
+    },
+    "Coin of Knowledge": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "知识之硬币",
+      "description": "Coin of Knowledge"
+    },
+    "Abrasive Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "研磨催化剂",
+      "description": "Abrasive Catalyst"
+    },
+    "Broken Mirror of Kalandra": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "破损的卡兰德之镜",
+      "description": "Broken Mirror of Kalandra"
+    },
+    "Fragmented Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "破碎癫狂宝珠",
+      "description": "Fragmented Delirium Orb"
+    },
+    "Fractured Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "破裂化石",
+      "description": "Fractured Fossil"
+    },
+    "Fracturing Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "破裂宝珠",
+      "description": "Fracturing Orb"
+    },
+    "Fracturing Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "破裂碎片",
+      "description": "Fracturing Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Fragmentation Scroll": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "碎裂卷轴",
+      "description": "Fragmentation Scroll"
+    },
+    "Blacksmith's Whetstone": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "磨刀石",
+      "description": "Blacksmith's Whetstone"
+    },
+    "Blessed Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "祝福石",
+      "description": "Blessed Orb"
+    },
+    "Divine Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "神圣石",
+      "description": "Divine Orb"
+    },
+    "Djinn-Touched Vaal Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "神灯触碰的瓦尔宝珠",
+      "description": "Djinn-Touched Vaal Orb"
+    },
+    "Orb of Binding": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "禁锢石",
+      "description": "Orb of Binding"
+    },
+    "Eldritch Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "秘术崇高宝珠",
+      "description": "Eldritch Exalted Orb"
+    },
+    "Empty Coffin": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "空棺",
+      "description": "Empty Coffin"
+    },
+    "Hollow Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "空洞化石",
+      "description": "Hollow Fossil"
+    },
+    "Glyphic Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "符文化石",
+      "description": "Glyphic Fossil"
+    },
+    "Blessing of Xoph": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "索伏之祝福",
+      "description": "Blessing of Xoph"
+    },
+    "Violet Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "紫罗兰之油",
+      "description": "Violet Oil"
+    },
+    "Pristine Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "纯净化石",
+      "description": "Pristine Fossil"
+    },
+    "Crystallised Rancour": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "结晶怨恨",
+      "description": "Crystallised Rancour"
+    },
+    "Fruiting Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "结果星盘",
+      "description": "Fruiting Astrolabe"
+    },
+    "Crimson Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "绯红之油",
+      "description": "Crimson Oil"
+    },
+    "Tangled Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "缠绕化石",
+      "description": "Tangled Fossil"
+    },
+    "Verdant Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "翠绿之油",
+      "description": "Verdant Oil"
+    },
+    "Fertile Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "肥沃催化剂",
+      "description": "Fertile Catalyst"
+    },
+    "Power Core": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "能量核心",
+      "description": "Power Core"
+    },
+    "Corroded Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "腐蚀化石",
+      "description": "Corroded Fossil"
+    },
+    "Blessing of Esh": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "艾许之祝福",
+      "description": "Blessing of Esh"
+    },
+    "Teal Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "蓝绿之油",
+      "description": "Teal Oil"
+    },
+    "Aetheric Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "虚空化石",
+      "description": "Aetheric Fossil"
+    },
+    "Orb of Transmutation": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "蜕变石",
+      "description": "Orb of Transmutation"
+    },
+    "Alteration Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "蜕变石碎片",
+      "description": "Alteration Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Bloodstained Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "血染化石",
+      "description": "Bloodstained Fossil"
+    },
+    "Haemocombustion Scroll": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "血燃卷轴",
+      "description": "Haemocombustion Scroll"
+    },
+    "Ancestral Tattoo of Bloodlines": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "血脉之先祖纹身",
+      "description": "Ancestral Tattoo of Bloodlines"
+    },
+    "Awakened Sextant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "觉醒六分仪",
+      "description": "Awakened Sextant"
+    },
+    "Awakener's Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "觉醒者之石",
+      "description": "Awakener's Orb"
+    },
+    "Deregulation Scroll": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "解除管制卷轴",
+      "description": "Deregulation Scroll"
+    },
+    "Bounty Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "赏金符文",
+      "description": "Bounty Rune"
+    },
+    "Ancient Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "远古宝珠",
+      "description": "Ancient Orb"
+    },
+    "Ancient Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "远古石碎片",
+      "description": "Ancient Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Lucent Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "透亮化石",
+      "description": "Lucent Fossil"
+    },
+    "Clear Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "透明之油",
+      "description": "Clear Oil"
+    },
+    "Foulborn Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "邪生崇高宝珠",
+      "description": "Foulborn Exalted Orb"
+    },
+    "Bestiary Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "野兽宝珠",
+      "description": "Bestiary Orb"
+    },
+    "Metallic Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "金属化石",
+      "description": "Metallic Fossil"
+    },
+    "Blacksmith's Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "铁匠癫狂宝珠",
+      "description": "Blacksmith's Delirium Orb"
+    },
+    "Silver Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "银之油",
+      "description": "Silver Oil"
+    },
+    "Orb of Fusing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "链接石",
+      "description": "Orb of Fusing"
+    },
+    "Jagged Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "锯齿化石",
+      "description": "Jagged Fossil"
+    },
+    "Serrated Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "锯齿化石",
+      "description": "Serrated Fossil"
+    },
+    "Tempering Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "锻炼催化剂",
+      "description": "Tempering Catalyst"
+    },
+    "Gilded Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "镀金化石",
+      "description": "Gilded Fossil"
+    },
+    "Elder's Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "长老崇高宝珠",
+      "description": "Elder's Exalted Orb"
+    },
+    "Enchant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "附魔",
+      "description": "Enchant"
+    },
+    "Deafening Essence of Loathing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“厌恶”精华",
+      "description": "Deafening Essence of Loathing"
+    },
+    "Deafening Essence of Scorn": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“嘲讽”精华",
+      "description": "Deafening Essence of Scorn"
+    },
+    "Deafening Essence of Envy": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“嫉妒”精华",
+      "description": "Deafening Essence of Envy"
+    },
+    "Deafening Essence of Spite": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“怨恨”精华",
+      "description": "Deafening Essence of Spite"
+    },
+    "Deafening Essence of Dread": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“恐惧”精华",
+      "description": "Deafening Essence of Dread"
+    },
+    "Deafening Essence of Sorrow": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“悲伤”精华",
+      "description": "Deafening Essence of Sorrow"
+    },
+    "Deafening Essence of Woe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“悲哀”精华",
+      "description": "Deafening Essence of Woe"
+    },
+    "Deafening Essence of Misery": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“悲惨”精华",
+      "description": "Deafening Essence of Misery"
+    },
+    "Deafening Essence of Anger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“愤怒”精华",
+      "description": "Deafening Essence of Anger"
+    },
+    "Deafening Essence of Wrath": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“愤怒”精华",
+      "description": "Deafening Essence of Wrath"
+    },
+    "Deafening Essence of Hatred": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“憎恨”精华",
+      "description": "Deafening Essence of Hatred"
+    },
+    "Deafening Essence of Torment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“折磨”精华",
+      "description": "Deafening Essence of Torment"
+    },
+    "Deafening Essence of Rage": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“狂怒”精华",
+      "description": "Deafening Essence of Rage"
+    },
+    "Deafening Essence of Zeal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“狂热”精华",
+      "description": "Deafening Essence of Zeal"
+    },
+    "Deafening Essence of Fear": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“畏惧”精华",
+      "description": "Deafening Essence of Fear"
+    },
+    "Deafening Essence of Doubt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“疑惑”精华",
+      "description": "Deafening Essence of Doubt"
+    },
+    "Deafening Essence of Anguish": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“苦痛”精华",
+      "description": "Deafening Essence of Anguish"
+    },
+    "Deafening Essence of Suffering": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“苦难”精华",
+      "description": "Deafening Essence of Suffering"
+    },
+    "Deafening Essence of Greed": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“贪婪”精华",
+      "description": "Deafening Essence of Greed"
+    },
+    "Deafening Essence of Contempt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "震耳的“轻蔑”精华",
+      "description": "Deafening Essence of Contempt"
+    },
+    "Indigo Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "靛蓝之油",
+      "description": "Indigo Oil"
+    },
+    "Diviner's Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "预言者癫狂宝珠",
+      "description": "Diviner's Delirium Orb"
+    },
+    "Greater Sun Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "高等太阳神器",
+      "description": "Greater Sun Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Greater Broken Circle Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "高等破碎圆环神器",
+      "description": "Greater Broken Circle Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Greater Eldritch Ichor": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "高等秘术体液",
+      "description": "Greater Eldritch Ichor"
+    },
+    "Greater Eldritch Ember": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "高等秘术余烬",
+      "description": "Greater Eldritch Ember"
+    },
+    "Greater Order Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "高等秩序神器",
+      "description": "Greater Order Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Greater Black Scythe Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "高等黑镰神器",
+      "description": "Greater Black Scythe Artifact；原本上限就高于 9999，保留原值。"
+    },
+    "Mirror Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "魔镜碎片",
+      "description": "Mirror Shard；满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Golden Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "黄金之油",
+      "description": "Golden Oil"
+    },
+    "Black Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "黑油",
+      "description": "Black Oil"
+    },
+    "Armour Recombinator": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Armour Recombinator"
+    },
+    "Burial Medallion": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Burial Medallion"
+    },
+    "Eldritch Chaos Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Eldritch Chaos Orb"
+    },
+    "Eldritch Orb of Annulment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Eldritch Orb of Annulment"
+    },
+    "Flesh of Xesht": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Flesh of Xesht"
+    },
+    "Forbidden Tattoo of the Duelist": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Forbidden Tattoo of the Duelist"
+    },
+    "Forbidden Tattoo of the Marauder": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Forbidden Tattoo of the Marauder"
+    },
+    "Forbidden Tattoo of the Ranger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Forbidden Tattoo of the Ranger"
+    },
+    "Forbidden Tattoo of the Scion": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Forbidden Tattoo of the Scion"
+    },
+    "Forbidden Tattoo of the Shadow": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Forbidden Tattoo of the Shadow"
+    },
+    "Forbidden Tattoo of the Templar": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Forbidden Tattoo of the Templar"
+    },
+    "Forbidden Tattoo of the Witch": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Forbidden Tattoo of the Witch"
+    },
+    "Foulborn Regal Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Foulborn Regal Orb"
+    },
+    "Gemcutter's Prism": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Gemcutter's Prism"
+    },
+    "Gemcutters Lens": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Gemcutters Lens"
+    },
+    "Honoured Tattoo of the Barbarian": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Barbarian"
+    },
+    "Honoured Tattoo of the Berserker": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Berserker"
+    },
+    "Honoured Tattoo of the Dove": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Dove"
+    },
+    "Honoured Tattoo of the Flock": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Flock"
+    },
+    "Honoured Tattoo of the Flood": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Flood"
+    },
+    "Honoured Tattoo of the Hatungo": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Hatungo"
+    },
+    "Honoured Tattoo of the Hunter": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Hunter"
+    },
+    "Honoured Tattoo of the Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Makanga"
+    },
+    "Honoured Tattoo of the Mountain": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Mountain"
+    },
+    "Honoured Tattoo of the Oak": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Oak"
+    },
+    "Honoured Tattoo of the Pa": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Pa"
+    },
+    "Honoured Tattoo of the Pillager": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Pillager"
+    },
+    "Honoured Tattoo of the Sky": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Sky"
+    },
+    "Honoured Tattoo of the Storm": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Storm"
+    },
+    "Honoured Tattoo of the Tuatara": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Tuatara"
+    },
+    "Honoured Tattoo of the Turtle": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Turtle"
+    },
+    "Honoured Tattoo of the Warlord": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Warlord"
+    },
+    "Honoured Tattoo of the Wise": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Honoured Tattoo of the Wise"
+    },
+    "Infused Engineer's Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Infused Engineer's Orb"
+    },
+    "Jewellery Recombinator": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Jewellery Recombinator"
+    },
+    "Journey Tattoo of Makanui": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Journey Tattoo of Makanui"
+    },
+    "Journey Tattoo of the Body": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Journey Tattoo of the Body"
+    },
+    "Journey Tattoo of the Mind": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Journey Tattoo of the Mind"
+    },
+    "Journey Tattoo of the Soul": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Journey Tattoo of the Soul"
+    },
+    "Kalguuran Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Kalguuran Delirium Orb"
+    },
+    "Karui Enshrouding Crystal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Karui Enshrouding Crystal"
+    },
+    "Katakohi's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Katakohi's Ducat"
+    },
+    "Kishara's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Kishara's Ducat"
+    },
+    "Lesser Black Scythe Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Lesser Black Scythe Artifact",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Lesser Broken Circle Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Lesser Broken Circle Artifact",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Lesser Eldritch Ember": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lesser Eldritch Ember"
+    },
+    "Lesser Eldritch Ichor": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lesser Eldritch Ichor"
+    },
+    "Lesser Order Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Lesser Order Artifact",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Lesser Sun Artifact": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Lesser Sun Artifact",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Life Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Life Rune"
+    },
+    "Lightless Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lightless Astrolabe"
+    },
+    "Loyalty Tattoo of Ahuana": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Ahuana"
+    },
+    "Loyalty Tattoo of Akoya": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Akoya"
+    },
+    "Loyalty Tattoo of Ikiaho": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Ikiaho"
+    },
+    "Loyalty Tattoo of Kahuturoa": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Kahuturoa"
+    },
+    "Loyalty Tattoo of Kaom": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Kaom"
+    },
+    "Loyalty Tattoo of Kiloava": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Kiloava"
+    },
+    "Loyalty Tattoo of Maata": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Maata"
+    },
+    "Loyalty Tattoo of Rakiata": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Rakiata"
+    },
+    "Loyalty Tattoo of Tawhanuku": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Tawhanuku"
+    },
+    "Loyalty Tattoo of Utula": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Loyalty Tattoo of Utula"
+    },
+    "Lycia's Invocation of Acrobatics": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Acrobatics"
+    },
+    "Lycia's Invocation of Ancestral Bond": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Ancestral Bond"
+    },
+    "Lycia's Invocation of Arrow Dancing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Arrow Dancing"
+    },
+    "Lycia's Invocation of Avatar of Fire": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Avatar of Fire"
+    },
+    "Lycia's Invocation of Blood Magic": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Blood Magic"
+    },
+    "Lycia's Invocation of Call to Arms": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Call to Arms"
+    },
+    "Lycia's Invocation of Conduit": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Conduit"
+    },
+    "Lycia's Invocation of Crimson Dance": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Crimson Dance"
+    },
+    "Lycia's Invocation of Divine Shield": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Divine Shield"
+    },
+    "Lycia's Invocation of Eldritch Battery": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Eldritch Battery"
+    },
+    "Lycia's Invocation of Elemental Equilibrium": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Elemental Equilibrium"
+    },
+    "Lycia's Invocation of Elemental Overload": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Elemental Overload"
+    },
+    "Lycia's Invocation of Eternal Youth": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Eternal Youth"
+    },
+    "Lycia's Invocation of Ghost Dance": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Ghost Dance"
+    },
+    "Lycia's Invocation of Ghost Reaver": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Ghost Reaver"
+    },
+    "Lycia's Invocation of Glancing Blows": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Glancing Blows"
+    },
+    "Lycia's Invocation of Hex Master": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Hex Master"
+    },
+    "Lycia's Invocation of Imbalanced Guard": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Imbalanced Guard"
+    },
+    "Lycia's Invocation of Iron Grip": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Iron Grip"
+    },
+    "Lycia's Invocation of Iron Reflexes": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Iron Reflexes"
+    },
+    "Lycia's Invocation of Iron Will": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Iron Will"
+    },
+    "Lycia's Invocation of Lethe Shade": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Lethe Shade"
+    },
+    "Lycia's Invocation of Magebane": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Magebane"
+    },
+    "Lycia's Invocation of Mind over Matter": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Mind over Matter"
+    },
+    "Lycia's Invocation of Minion Instability": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Minion Instability"
+    },
+    "Lycia's Invocation of Pain Attunement": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Pain Attunement"
+    },
+    "Lycia's Invocation of Perfect Agony": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Perfect Agony"
+    },
+    "Lycia's Invocation of Point Blank": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Point Blank"
+    },
+    "Lycia's Invocation of Precise Technique": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Precise Technique"
+    },
+    "Lycia's Invocation of Resolute Technique": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Resolute Technique"
+    },
+    "Lycia's Invocation of Runebinder": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Runebinder"
+    },
+    "Lycia's Invocation of Solipsism": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Solipsism"
+    },
+    "Lycia's Invocation of Supreme Ego": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Supreme Ego"
+    },
+    "Lycia's Invocation of Unwavering Stance": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Unwavering Stance"
+    },
+    "Lycia's Invocation of Vaal Pact": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Vaal Pact"
+    },
+    "Lycia's Invocation of Versatile Combatant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Versatile Combatant"
+    },
+    "Lycia's Invocation of Wicked Ward": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Wicked Ward"
+    },
+    "Lycia's Invocation of Wind Dancer": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Wind Dancer"
+    },
+    "Lycia's Invocation of Zealot's Oath": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of Zealot's Oath"
+    },
+    "Lycia's Invocation of the Agnostic": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of the Agnostic"
+    },
+    "Lycia's Invocation of the Impaler": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Lycia's Invocation of the Impaler"
+    },
+    "Maraketh Enshrouding Crystal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Maraketh Enshrouding Crystal"
+    },
+    "Maven's Chisel of Avarice": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Maven's Chisel of Avarice"
+    },
+    "Maven's Chisel of Divination": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Maven's Chisel of Divination"
+    },
+    "Maven's Chisel of Procurement": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Maven's Chisel of Procurement"
+    },
+    "Maven's Chisel of Proliferation": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Maven's Chisel of Proliferation"
+    },
+    "Maven's Chisel of Scarabs": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Maven's Chisel of Scarabs"
+    },
+    "Memory of Loneliness": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Memory of Loneliness"
+    },
+    "Memory of Reverence": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Memory of Reverence"
+    },
+    "Memory of Trauma": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Memory of Trauma"
+    },
+    "Merrick's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Merrick's Ducat"
+    },
+    "Nameless Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Nameless Astrolabe"
+    },
+    "Necromancy Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Necromancy Net"
+    },
+    "Noxious Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Noxious Catalyst"
+    },
+    "Obscured Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Obscured Delirium Orb"
+    },
+    "Oil Extractor": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Oil Extractor"
+    },
+    "Operative's Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Operative's Scouting Report"
+    },
+    "Opulent Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Opulent Fossil"
+    },
+    "Orb of Alteration": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Alteration"
+    },
+    "Orb of Conflict": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Conflict"
+    },
+    "Orb of Dominance": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Dominance"
+    },
+    "Orb of Intention": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Intention"
+    },
+    "Orb of Regret": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Regret"
+    },
+    "Orb of Remembrance": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Remembrance"
+    },
+    "Orb of Scouring": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Scouring"
+    },
+    "Orb of Unmaking": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Unmaking"
+    },
+    "Orb of Unravelling": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Orb of Unravelling"
+    },
+    "Otherworldly Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Otherworldly Scouting Report"
+    },
+    "Perandus Coin": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Perandus Coin"
+    },
+    "Primal Crystallised Lifeforce": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Primal Crystallised Lifeforce",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Primal Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Primal Delirium Orb"
+    },
+    "Primal Wisps": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Primal Wisps",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Prime Regrading Lens": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Prime Regrading Lens"
+    },
+    "Prime Sextant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Prime Sextant"
+    },
+    "Prismatic Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Prismatic Catalyst"
+    },
+    "Prismatic Fossil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Prismatic Fossil"
+    },
+    "Prospecting Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Prospecting Astrolabe"
+    },
+    "Red Packet": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Red Packet"
+    },
+    "Redeemer's Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Redeemer's Exalted Orb"
+    },
+    "Reflective Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Reflective Oil"
+    },
+    "Refracting Fog": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Refracting Fog"
+    },
+    "Regal Implant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Regal Implant"
+    },
+    "Reinforced Iron Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Reinforced Iron Net"
+    },
+    "Reinforced Rope Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Reinforced Rope Net"
+    },
+    "Reinforced Steel Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Reinforced Steel Net"
+    },
+    "Remnant of Corruption": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Remnant of Corruption"
+    },
+    "Ritual Splinter": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Ritual Splinter",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Ritual Vessel": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Ritual Vessel"
+    },
+    "River Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "River Rune"
+    },
+    "Rogue's Marker": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Rogue's Marker",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Rotmother's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Rotmother's Ducat"
+    },
+    "Runegraft of Bellows": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Bellows"
+    },
+    "Runegraft of Blasphemy": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Blasphemy"
+    },
+    "Runegraft of Connection": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Connection"
+    },
+    "Runegraft of Consecration": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Consecration"
+    },
+    "Runegraft of Fury": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Fury"
+    },
+    "Runegraft of Gemcraft": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Gemcraft"
+    },
+    "Runegraft of Loyalty": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Loyalty"
+    },
+    "Runegraft of Quaffing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Quaffing"
+    },
+    "Runegraft of Rallying": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Rallying"
+    },
+    "Runegraft of Refraction": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Refraction"
+    },
+    "Runegraft of Restitching": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Restitching"
+    },
+    "Runegraft of Resurgence": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Resurgence"
+    },
+    "Runegraft of Rotblood": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Rotblood"
+    },
+    "Runegraft of Stability": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Stability"
+    },
+    "Runegraft of Suffering": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Suffering"
+    },
+    "Runegraft of Time": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Time"
+    },
+    "Runegraft of Treachery": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of Treachery"
+    },
+    "Runegraft of the Agile": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Agile"
+    },
+    "Runegraft of the Angler": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Angler"
+    },
+    "Runegraft of the Bound": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Bound"
+    },
+    "Runegraft of the Combatant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Combatant"
+    },
+    "Runegraft of the Fortress": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Fortress"
+    },
+    "Runegraft of the Gauche": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Gauche"
+    },
+    "Runegraft of the Imbued": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Imbued"
+    },
+    "Runegraft of the Jeweller": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Jeweller"
+    },
+    "Runegraft of the Novamark": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Novamark"
+    },
+    "Runegraft of the River": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the River"
+    },
+    "Runegraft of the Sinistral": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Sinistral"
+    },
+    "Runegraft of the Soulwick": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Soulwick"
+    },
+    "Runegraft of the Spellbound": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Spellbound"
+    },
+    "Runegraft of the Warp": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Warp"
+    },
+    "Runegraft of the Witchmark": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runegraft of the Witchmark"
+    },
+    "Runic Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Runic Astrolabe"
+    },
+    "Sacred Crystallised Lifeforce": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Sacred Crystallised Lifeforce"
+    },
+    "Sacred Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Sacred Orb"
+    },
+    "Scrap Metal": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Scrap Metal"
+    },
+    "Secondary Regrading Lens": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Secondary Regrading Lens"
+    },
+    "Shaper's Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Shaper's Exalted Orb"
+    },
+    "Silver Coin": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Silver Coin"
+    },
+    "Simple Iron Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Simple Iron Net"
+    },
+    "Simple Rope Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Simple Rope Net"
+    },
+    "Simple Sextant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Simple Sextant"
+    },
+    "Simple Steel Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Simple Steel Net"
+    },
+    "Simulacrum Splinter": {
+      "type": "integer",
+      "default": 300,
+      "min": 2,
+      "max": 9999,
+      "label": "Simulacrum Splinter",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Singular Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Singular Delirium Orb"
+    },
+    "Singular Scouting Report": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Singular Scouting Report"
+    },
+    "Specularity Scroll": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Specularity Scroll"
+    },
+    "Splinter of Chayula": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Splinter of Chayula",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Splinter of Esh": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Splinter of Esh",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Splinter of Tul": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Splinter of Tul",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Splinter of Uul-Netol": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Splinter of Uul-Netol",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Splinter of Xoph": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Splinter of Xoph",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Stacked Deck": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Stacked Deck"
+    },
+    "Strong Iron Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Strong Iron Net"
+    },
+    "Strong Rope Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Strong Rope Net"
+    },
+    "Strong Steel Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Strong Steel Net"
+    },
+    "Surveyor's Compass": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Surveyor's Compass"
+    },
+    "Tailoring Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tailoring Orb"
+    },
+    "Tainted Armourer's Scrap": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Armourer's Scrap"
+    },
+    "Tainted Blacksmith's Whetstone": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Blacksmith's Whetstone"
+    },
+    "Tainted Blessing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Blessing"
+    },
+    "Tainted Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Catalyst"
+    },
+    "Tainted Chaos Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Chaos Orb"
+    },
+    "Tainted Chromatic Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Chromatic Orb"
+    },
+    "Tainted Divine Teardrop": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Divine Teardrop"
+    },
+    "Tainted Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Exalted Orb"
+    },
+    "Tainted Jeweller's Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Jeweller's Orb"
+    },
+    "Tainted Mythic Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Mythic Orb"
+    },
+    "Tainted Oil": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Oil"
+    },
+    "Tainted Orb of Fusing": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tainted Orb of Fusing"
+    },
+    "Tattoo of the Arohongui Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Arohongui Makanga"
+    },
+    "Tattoo of the Arohongui Moonwarden": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Arohongui Moonwarden"
+    },
+    "Tattoo of the Arohongui Scout": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Arohongui Scout"
+    },
+    "Tattoo of the Arohongui Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Arohongui Shaman"
+    },
+    "Tattoo of the Arohongui Warmonger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Arohongui Warmonger"
+    },
+    "Tattoo of the Arohongui Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Arohongui Warrior"
+    },
+    "Tattoo of the Hinekora Deathwarden": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Hinekora Deathwarden"
+    },
+    "Tattoo of the Hinekora Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Hinekora Makanga"
+    },
+    "Tattoo of the Hinekora Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Hinekora Shaman"
+    },
+    "Tattoo of the Hinekora Storyteller": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Hinekora Storyteller"
+    },
+    "Tattoo of the Hinekora Warmonger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Hinekora Warmonger"
+    },
+    "Tattoo of the Hinekora Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Hinekora Warrior"
+    },
+    "Tattoo of the Kitava Blood Drinker": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Kitava Blood Drinker"
+    },
+    "Tattoo of the Kitava Heart Eater": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Kitava Heart Eater"
+    },
+    "Tattoo of the Kitava Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Kitava Makanga"
+    },
+    "Tattoo of the Kitava Rebel": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Kitava Rebel"
+    },
+    "Tattoo of the Kitava Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Kitava Shaman"
+    },
+    "Tattoo of the Kitava Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Kitava Warrior"
+    },
+    "Tattoo of the Ngamahu Firewalker": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ngamahu Firewalker"
+    },
+    "Tattoo of the Ngamahu Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ngamahu Makanga"
+    },
+    "Tattoo of the Ngamahu Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ngamahu Shaman"
+    },
+    "Tattoo of the Ngamahu Warmonger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ngamahu Warmonger"
+    },
+    "Tattoo of the Ngamahu Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ngamahu Warrior"
+    },
+    "Tattoo of the Ngamahu Woodcarver": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ngamahu Woodcarver"
+    },
+    "Tattoo of the Ramako Archer": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ramako Archer"
+    },
+    "Tattoo of the Ramako Fleetfoot": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ramako Fleetfoot"
+    },
+    "Tattoo of the Ramako Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ramako Makanga"
+    },
+    "Tattoo of the Ramako Scout": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ramako Scout"
+    },
+    "Tattoo of the Ramako Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ramako Shaman"
+    },
+    "Tattoo of the Ramako Sniper": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Ramako Sniper"
+    },
+    "Tattoo of the Rongokurai Brute": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Rongokurai Brute"
+    },
+    "Tattoo of the Rongokurai Goliath": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Rongokurai Goliath"
+    },
+    "Tattoo of the Rongokurai Guard": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Rongokurai Guard"
+    },
+    "Tattoo of the Rongokurai Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Rongokurai Makanga"
+    },
+    "Tattoo of the Rongokurai Turtle": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Rongokurai Turtle"
+    },
+    "Tattoo of the Rongokurai Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Rongokurai Warrior"
+    },
+    "Tattoo of the Tasalio Bladedancer": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tasalio Bladedancer"
+    },
+    "Tattoo of the Tasalio Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tasalio Makanga"
+    },
+    "Tattoo of the Tasalio Scout": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tasalio Scout"
+    },
+    "Tattoo of the Tasalio Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tasalio Shaman"
+    },
+    "Tattoo of the Tasalio Tideshifter": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tasalio Tideshifter"
+    },
+    "Tattoo of the Tasalio Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tasalio Warrior"
+    },
+    "Tattoo of the Tawhoa Herbalist": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tawhoa Herbalist"
+    },
+    "Tattoo of the Tawhoa Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tawhoa Makanga"
+    },
+    "Tattoo of the Tawhoa Naturalist": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tawhoa Naturalist"
+    },
+    "Tattoo of the Tawhoa Scout": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tawhoa Scout"
+    },
+    "Tattoo of the Tawhoa Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tawhoa Shaman"
+    },
+    "Tattoo of the Tawhoa Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tawhoa Warrior"
+    },
+    "Tattoo of the Tukohama Brawler": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tukohama Brawler"
+    },
+    "Tattoo of the Tukohama Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tukohama Makanga"
+    },
+    "Tattoo of the Tukohama Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tukohama Shaman"
+    },
+    "Tattoo of the Tukohama Warcaller": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tukohama Warcaller"
+    },
+    "Tattoo of the Tukohama Warmonger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tukohama Warmonger"
+    },
+    "Tattoo of the Tukohama Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Tukohama Warrior"
+    },
+    "Tattoo of the Valako Makanga": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Valako Makanga"
+    },
+    "Tattoo of the Valako Scout": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Valako Scout"
+    },
+    "Tattoo of the Valako Shaman": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Valako Shaman"
+    },
+    "Tattoo of the Valako Shieldbearer": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Valako Shieldbearer"
+    },
+    "Tattoo of the Valako Stormrider": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Valako Stormrider"
+    },
+    "Tattoo of the Valako Warrior": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tattoo of the Valako Warrior"
+    },
+    "Telesia's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Telesia's Ducat"
+    },
+    "Tempering Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tempering Orb"
+    },
+    "Thaumaturge's Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Thaumaturge's Delirium Orb"
+    },
+    "Thaumaturgical Net": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Thaumaturgical Net"
+    },
+    "The Changeling's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "The Changeling's Ducat"
+    },
+    "The Genteel's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "The Genteel's Ducat"
+    },
+    "Time Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Time Rune"
+    },
+    "Time-light Scroll": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Time-light Scroll"
+    },
+    "Timeless Astrolabe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Timeless Astrolabe"
+    },
+    "Timeless Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Timeless Delirium Orb"
+    },
+    "Timeless Eternal Empire Splinter": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Timeless Eternal Empire Splinter",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Timeless Karui Splinter": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Timeless Karui Splinter",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Timeless Maraketh Splinter": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Timeless Maraketh Splinter",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Timeless Templar Splinter": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Timeless Templar Splinter",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Timeless Vaal Splinter": {
+      "type": "integer",
+      "default": 100,
+      "min": 2,
+      "max": 9999,
+      "label": "Timeless Vaal Splinter",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Transforming Power Core": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Transforming Power Core"
+    },
+    "Transmutation Shard": {
+      "type": "integer",
+      "default": 20,
+      "min": 2,
+      "max": 9999,
+      "label": "Transmutation Shard",
+      "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
+    },
+    "Turbulent Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Turbulent Catalyst"
+    },
+    "Tzamoto's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Tzamoto's Ducat"
+    },
+    "Ukatoa's Ducat": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Ukatoa's Ducat"
+    },
+    "Unshaping Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Unshaping Orb"
+    },
+    "Unstable Catalyst": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Unstable Catalyst"
+    },
+    "Unstable Implant": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Unstable Implant"
+    },
+    "Valdo's Puzzle Box": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Valdo's Puzzle Box"
+    },
+    "Veiled Chaos Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Veiled Chaos Orb"
+    },
+    "Veiled Exalted Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Veiled Exalted Orb"
+    },
+    "Veiled Scarab": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Veiled Scarab"
+    },
+    "Vial of Awakening": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of Awakening"
+    },
+    "Vial of Consequence": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of Consequence"
+    },
+    "Vial of Dominance": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of Dominance"
+    },
+    "Vial of Fate": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of Fate"
+    },
+    "Vial of Sacrifice": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of Sacrifice"
+    },
+    "Vial of Summoning": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of Summoning"
+    },
+    "Vial of Transcendence": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of Transcendence"
+    },
+    "Vial of the Ghost": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of the Ghost"
+    },
+    "Vial of the Ritual": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Vial of the Ritual"
+    },
+    "Vivid Crystallised Lifeforce": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Vivid Crystallised Lifeforce",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Vivid Wisps": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Vivid Wisps",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Volatile Vaal Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Volatile Vaal Orb"
+    },
+    "War Rune": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "War Rune"
+    },
+    "Weapon Recombinator": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weapon Recombinator"
+    },
+    "Weeping Essence of Anger": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Anger"
+    },
+    "Weeping Essence of Contempt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Contempt"
+    },
+    "Weeping Essence of Doubt": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Doubt"
+    },
+    "Weeping Essence of Fear": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Fear"
+    },
+    "Weeping Essence of Greed": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Greed"
+    },
+    "Weeping Essence of Hatred": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Hatred"
+    },
+    "Weeping Essence of Rage": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Rage"
+    },
+    "Weeping Essence of Sorrow": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Sorrow"
+    },
+    "Weeping Essence of Suffering": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Suffering"
+    },
+    "Weeping Essence of Torment": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Torment"
+    },
+    "Weeping Essence of Woe": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Woe"
+    },
+    "Weeping Essence of Wrath": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Weeping Essence of Wrath"
+    },
+    "Whispering Delirium Orb": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "Whispering Delirium Orb"
+    },
+    "Wild Crystallised Lifeforce": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Wild Crystallised Lifeforce",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "Wild Wisps": {
+      "type": "integer",
+      "default": 50000,
+      "min": 2,
+      "max": 50000,
+      "label": "Wild Wisps",
+      "description": "原本上限就高于 9999，保留原值。"
+    },
+    "[DNT - UNUSED] Arcane Orders Runegraft": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "[未使用] Arcane Orders Runegraft",
+      "description": "[DNT - UNUSED] Arcane Orders Runegraft"
+    },
+    "[DNT - UNUSED] Limiting Runegraft": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "[未使用] Limiting Runegraft",
+      "description": "[DNT - UNUSED] Limiting Runegraft"
+    },
+    "[DNT - UNUSED] Martial Orders Runegraft": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "[未使用] Martial Orders Runegraft",
+      "description": "[DNT - UNUSED] Martial Orders Runegraft"
+    },
+    "[DNT - UNUSED] Test Runegraft": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "[未使用] Test Runegraft",
+      "description": "[DNT - UNUSED] Test Runegraft"
+    },
+    "[DNT] UNUSED": {
+      "type": "integer",
+      "default": 9999,
+      "min": 2,
+      "max": 9999,
+      "label": "[未使用] UNUSED",
+      "description": "[DNT] UNUSED"
+    }
+  }
+}

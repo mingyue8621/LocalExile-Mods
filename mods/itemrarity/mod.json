@@ -1,7 +1,7 @@
 {
   "id": "itemrarity",
   "name": "Item Rarity",
-  "description": "10 times the chance of magic, rare and unique equipment.",
+  "description": "Magic, rare and unique equipment each drop more often, with a multiplier of its own.",
   "author": "LocalExile",
   "version": "1.2.0",
   "compatibleClientVersions": [

@@ -12,7 +12,7 @@ internal sealed class PrestigePanel(IClientContext context) : IDisposable
     const string FoilLayout = "Metadata/UI/Mods/Prestige/Foil.ui";
     const string ControlType = "PrestigeRankLine";
     const string Anchor = "id = pic_difficulty_icon;";
-    const string Caption = "Prestige Rank";
+    const string Caption = "转世阶位";
     const string StockColour = "Colours.LabelTextColour";
     const int FramesPerSecond = 30;
     const int SweepFrames = 60;

@@ -26,6 +26,9 @@ public sealed class StashQolClientMod : IClientMod
     private int? _pendingVendorConfirmTab;
     private bool _pobAutoApply = true;
     private bool _unloading;
+    private readonly List<IDisposable> _toolbarHandles = [];
+    private bool _toolbarAttached;
+    private bool _uiFallbacksInstalled;
     private IReadOnlyList<CustomAffinityRouteRule> _customAffinityRoutes = [];
 
     private int _bulkUseTriggers;
@@ -45,60 +48,19 @@ public sealed class StashQolClientMod : IClientMod
         ArgumentNullException.ThrowIfNull(context);
         _context = context;
         _unloading = false;
+        _uiFallbacksInstalled = false;
         _customAffinityRoutes = [];
         IGameServices game = context.Game;
 
-        EnsureVirtualUiFallbacks(context, game);
+        // 1. The fallback .ui files are registered on the first AreaEntered too, never from Load():
+        //    RegisterVirtualTextFile while the client is still on the login screen (no UI root yet) makes
+        //    the following area load never complete — frames keep running, the loading overlay never
+        //    clears, nothing is logged. Same failure mode as the toolbar buttons below.
 
-        // 1. Register managed conflict-free native toolbar buttons across stock panels.
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.InventoryToolbar,
-            StashQolProtocol.SlotDepositAllId,
-            "Deposit All",
-            OnDepositAllClicked,
-            new SlotAttachmentOptions(Order: 10, Width: 112f, Height: 28f, Tooltip: "Deposit inventory items to matching affinity tabs or active stash tab.")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.InventoryToolbar,
-            StashQolProtocol.SlotSortInventoryId,
-            "Sort",
-            OnSortInventoryClicked,
-            new SlotAttachmentOptions(Order: 20, Width: 72f, Height: 28f, Tooltip: "Deterministically bin-pack and sort the 12x5 inventory.")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.InventoryToolbar,
-            StashQolProtocol.SlotRegexRollerId,
-            "Regex Roll",
-            OpenRegexRoller,
-            new SlotAttachmentOptions(Order: 30, Width: 104f, Height: 28f, Tooltip: "Open the Regex Item Roller dialog.")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.InventoryToolbar,
-            StashQolProtocol.SlotPobImportId,
-            "PoB Import",
-            OpenPobImport,
-            new SlotAttachmentOptions(Order: 40, Width: 104f, Height: 28f, Tooltip: "Import a PoB passive tree and toggle auto-apply on level up.")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.StashHeader,
-            StashQolProtocol.SlotVendorAllId,
-            "Vendor All",
-            OnVendorAllClicked,
-            new SlotAttachmentOptions(Order: 10, Width: 112f, Height: 28f, Tooltip: "Vendor eligible items in the active stash tab (requires confirmation).")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.MapTabBar,
-            StashQolProtocol.SlotUpgradeMapsId,
-            "Upgrade 3->1",
-            OnUpgradeMapsClicked,
-            new SlotAttachmentOptions(Order: 10, Width: 118f, Height: 28f, Tooltip: "Upgrade normal group-0 maps 3-to-1 in the Map Stash.")));
-
-        context.TrackDisposable(game.Screens.RegisterSlotButton(
-            ScreenSlot.BlightTabBar,
-            StashQolProtocol.SlotUpgradeOilsId,
-            "Upgrade Oils",
-            OnUpgradeOilsClicked,
-            new SlotAttachmentOptions(Order: 10, Width: 118f, Height: 28f, Tooltip: "Cascade 3-to-1 upgrades across all 13 Blight oil tiers.")));
+        // 2. Toolbar buttons are attached on the first AreaEntered instead of here: registering them
+        //    while the client is still on the login screen (no inventory / stash panel exists yet) makes
+        //    the following area load never complete — the loading overlay stays up forever, frames keep
+        //    running and nothing is logged. See EnsureToolbarButtons.
 
         // 2. Register discoverable keybind entry + low-level suppressible Ctrl+Shift+RMB handler.
         KeyChord defaultBulkChord = KeyChord.FromMouse(MouseButton.Right, KeyModifiers.Control | KeyModifiers.Shift);
@@ -125,6 +87,7 @@ public sealed class StashQolClientMod : IClientMod
         game.Screens.ActiveStashTabChanged += OnActiveStashTabChanged;
         game.Hover.HoverChanged += OnHoverChanged;
         game.Lifecycle.Disconnected += OnDisconnected;
+        game.Lifecycle.AreaEntered += OnAreaEntered;
 
         context.TrackDisposable(context.Net.On<StashQolToastNotification>(
             notification => DispatchOnGameThread(() => HandleToastNotification(notification))));
@@ -143,14 +106,87 @@ public sealed class StashQolClientMod : IClientMod
             ctx.Game.Screens.ActiveStashTabChanged -= OnActiveStashTabChanged;
             ctx.Game.Hover.HoverChanged -= OnHoverChanged;
             ctx.Game.Lifecycle.Disconnected -= OnDisconnected;
+            ctx.Game.Lifecycle.AreaEntered -= OnAreaEntered;
         }
 
         CloseRegexRoller();
         ClosePobImport();
+        DetachToolbarButtons();
         _pendingVendorConfirmTab = null;
         _capturedTarget = null;
         _customAffinityRoutes = [];
         _context = null;
+    }
+
+    /// <summary>
+    /// Attaches the stock-panel toolbar buttons on the first frame after the client finished entering an
+    /// area. Doing it from <see cref="Load"/> (login screen, no panels yet) leaves the next area load
+    /// permanently stuck on the loading overlay with no exception logged.
+    /// </summary>
+    private void OnAreaEntered(AreaEventArgs _)
+    {
+        if (_unloading || _context is not { } ctx)
+        {
+            return;
+        }
+
+        EnsureVirtualUiFallbacks(ctx, ctx.Game);
+        EnsureToolbarButtons(ctx.Game);
+    }
+
+    private void EnsureToolbarButtons(IGameServices game)
+    {
+        if (_toolbarAttached || _unloading)
+        {
+            return;
+        }
+
+        _toolbarAttached = true;
+
+        void Attach(ScreenSlot slot, string id, string text, Action onClick, SlotAttachmentOptions options)
+        {
+            try
+            {
+                _toolbarHandles.Add(game.Screens.RegisterSlotButton(slot, id, text, onClick, options));
+            }
+            catch (Exception ex)
+            {
+                _context?.Logger.Warn($"stashqol: failed to attach toolbar button '{id}': {ex.Message}");
+            }
+        }
+
+        Attach(ScreenSlot.InventoryToolbar, StashQolProtocol.SlotDepositAllId, "Deposit All", OnDepositAllClicked,
+            new SlotAttachmentOptions(Order: 10, Width: 112f, Height: 28f, Tooltip: "Deposit inventory items to matching affinity tabs or active stash tab."));
+        Attach(ScreenSlot.InventoryToolbar, StashQolProtocol.SlotSortInventoryId, "Sort", OnSortInventoryClicked,
+            new SlotAttachmentOptions(Order: 20, Width: 72f, Height: 28f, Tooltip: "Deterministically bin-pack and sort the 12x5 inventory."));
+        Attach(ScreenSlot.InventoryToolbar, StashQolProtocol.SlotRegexRollerId, "Regex Roll", OpenRegexRoller,
+            new SlotAttachmentOptions(Order: 30, Width: 104f, Height: 28f, Tooltip: "Open the Regex Item Roller dialog."));
+        Attach(ScreenSlot.InventoryToolbar, StashQolProtocol.SlotPobImportId, "PoB Import", OpenPobImport,
+            new SlotAttachmentOptions(Order: 40, Width: 104f, Height: 28f, Tooltip: "Import a PoB passive tree and toggle auto-apply on level up."));
+        Attach(ScreenSlot.StashHeader, StashQolProtocol.SlotVendorAllId, "Vendor All", OnVendorAllClicked,
+            new SlotAttachmentOptions(Order: 10, Width: 112f, Height: 28f, Tooltip: "Vendor eligible items in the active stash tab (requires confirmation)."));
+        Attach(ScreenSlot.MapTabBar, StashQolProtocol.SlotUpgradeMapsId, "Upgrade 3->1", OnUpgradeMapsClicked,
+            new SlotAttachmentOptions(Order: 10, Width: 118f, Height: 28f, Tooltip: "Upgrade normal group-0 maps 3-to-1 in the Map Stash."));
+        Attach(ScreenSlot.BlightTabBar, StashQolProtocol.SlotUpgradeOilsId, "Upgrade Oils", OnUpgradeOilsClicked,
+            new SlotAttachmentOptions(Order: 10, Width: 118f, Height: 28f, Tooltip: "Cascade 3-to-1 upgrades across all 13 Blight oil tiers."));
+    }
+
+    private void DetachToolbarButtons()
+    {
+        foreach (IDisposable handle in _toolbarHandles)
+        {
+            try
+            {
+                handle.Dispose();
+            }
+            catch
+            {
+                // Ignore teardown errors: the panels are already gone on disconnect.
+            }
+        }
+
+        _toolbarHandles.Clear();
+        _toolbarAttached = false;
     }
 
     public void OpenRegexRoller()
@@ -700,6 +736,7 @@ public sealed class StashQolClientMod : IClientMod
             _customAffinityRoutes = [];
             CloseRegexRoller();
             ClosePobImport();
+            DetachToolbarButtons();
         });
     }
 
@@ -747,22 +784,69 @@ public sealed class StashQolClientMod : IClientMod
         }
     }
 
-    private static void EnsureVirtualUiFallbacks(IClientContext context, IGameServices game)
+    /// <summary>
+    /// Registers the two panel <c>.ui</c> files once the client is inside an area. Registering them from
+    /// <see cref="Load"/> (login screen, no UI root yet) leaves the next area load stuck on the loading
+    /// overlay forever, so <c>mod.json</c> no longer lists them under <c>overlays</c> either — the loader
+    /// would inject them at that same moment.
+    /// </summary>
+    private void EnsureVirtualUiFallbacks(IClientContext context, IGameServices game)
     {
-        if (!game.Files.Exists(StashQolProtocol.RegexRollerUiPath))
+        if (_uiFallbacksInstalled || _unloading)
         {
-            context.TrackDisposable(game.Files.RegisterVirtualTextFile(
-                StashQolProtocol.RegexRollerUiPath,
-                FallbackRegexRollerUi,
-                priority: 50));
+            return;
         }
 
-        if (!game.Files.Exists(StashQolProtocol.PobImportUiPath))
+        _uiFallbacksInstalled = true;
+
+        RegisterUi(
+            StashQolProtocol.RegexRollerUiPath,
+            "RegexRoller.ui",
+            FallbackRegexRollerUi);
+        RegisterUi(
+            StashQolProtocol.PobImportUiPath,
+            "PobImport.ui",
+            FallbackPobImportUi);
+
+        void RegisterUi(string virtualPath, string fileName, string fallback)
         {
-            context.TrackDisposable(game.Files.RegisterVirtualTextFile(
-                StashQolProtocol.PobImportUiPath,
-                FallbackPobImportUi,
-                priority: 50));
+            try
+            {
+                if (game.Files.Exists(virtualPath))
+                {
+                    return;
+                }
+
+                context.TrackDisposable(game.Files.RegisterVirtualTextFile(
+                    virtualPath,
+                    TryReadBundledUi(context.ModDirectory, fileName) ?? fallback,
+                    priority: 60));
+            }
+            catch (Exception ex)
+            {
+                context.Logger.Warn($"stashqol: failed to register '{virtualPath}': {ex.Message}");
+            }
+        }
+    }
+
+    private static string? TryReadBundledUi(string modDirectory, string fileName)
+    {
+        try
+        {
+            string path = Path.Combine(
+                modDirectory,
+                "client-assets",
+                "Metadata",
+                "UI",
+                "Mods",
+                "StashQol",
+                fileName);
+
+            return File.Exists(path) ? File.ReadAllText(path) : null;
+        }
+        catch
+        {
+            return null;
         }
     }
 

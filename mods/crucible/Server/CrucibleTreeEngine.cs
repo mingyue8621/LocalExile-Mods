@@ -480,6 +480,29 @@ public static class CrucibleTreeEngine
         return new WeaponPassiveTreeNode(mod.Hash, rolled.Values);
     }
 
+    /// <summary>Rolls one skill for the 1-based <paramref name="spawnColumn"/> as a fresh tree rolls it, the mod values
+    /// included: what <see cref="CrucibleTreePlanner"/> fills the slots a bare chain leaves empty with. Null when no
+    /// skill of the tree's tags fits that column.</summary>
+    internal static WeaponPassiveTreeNode? RollNodeForColumn(
+        CrucibleTables tables,
+        ModCatalog mods,
+        HashSet<string> tags,
+        int ilvl,
+        int spawnColumn,
+        HashSet<int> usedFamilies,
+        HashSet<string> usedSkillIds,
+        bool hardMode,
+        Random random)
+    {
+        if (PickSkillForColumn(tables, mods, tags, ilvl, spawnColumn, usedFamilies, usedSkillIds,
+            allowMutations: false, hardMode, random) is not { } chosen) return null;
+
+        usedSkillIds.Add(chosen.Skill.Id);
+        foreach (int family in chosen.Mod.Families) usedFamilies.Add(family);
+        var rolled = chosen.Mod.Roll(ModSection.Implicit, random);
+        return new WeaponPassiveTreeNode(chosen.Mod.Hash, rolled.Values);
+    }
+
     static (CrucibleTables.SkillRow Skill, ModCatalog.Mod Mod)? PickSkillForColumn(
         CrucibleTables tables,
         ModCatalog mods,

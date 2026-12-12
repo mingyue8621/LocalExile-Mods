@@ -77,10 +77,10 @@ public static class PrestigeRules
 
     public static string? Eligibility(PrestigeSettings settings, PrestigeHistory history, int actualLevel, bool earnedKitava)
     {
-        if (actualLevel is < 1 or > 100) return "The saved character level is invalid.";
+        if (actualLevel is < 1 or > 100) return "存档里的角色等级无效。";
         int level = RequiredLevel(settings, history.Rank + 1);
-        if (actualLevel < level) return $"Reach level {level} to earn prestige rank {history.Rank + 1}.";
-        if (settings.RequireKitava && !earnedKitava) return "Defeat Act 10 Kitava in this life.";
+        if (actualLevel < level) return $"练到 {level} 级才能拿到第 {history.Rank + 1} 阶转世。";
+        if (settings.RequireKitava && !earnedKitava) return "在这一世里击败第十章奇塔弗。";
         return null;
     }
 
@@ -104,9 +104,9 @@ public static class PrestigeRules
             _ => throw new ArgumentOutOfRangeException(nameof(reward))
         };
         if (history.Lives.Count(life => life.Reward != PrestigeReward.Gold) >= settings.MaxBonusPicks)
-            return "All permanent bonus choices have been used.";
+            return "永久加成次数已经用完了。";
         if (history.Lives.Count(life => life.Reward == reward) >= cap)
-            return "This permanent bonus has reached its limit.";
+            return "这项永久加成已经到上限了。";
         return null;
     }
 

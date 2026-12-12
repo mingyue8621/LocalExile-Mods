@@ -1,58 +1,58 @@
-# Prestige
+# 转世轮回
 
-Prestige Rebirth is an opt-in softcore league. Retire an exile with Navali in Karui Shores to start the same character on the Twilight Strand with a new class starter kit. Each retirement earns one rank and a choice of a permanent character bonus or league gold.
+「转世重生」是一个可选的软核联赛。在卡鲁海岸找娜瓦莉让角色退隐安享，同一个角色就会带着新的职业初始装备，从暮光海滩重新开始。每退隐一次得到一阶转世，并可选一项永久角色加成或一笔联赛金币。
 
-Prestige 0.1.2 supports LocalExile 0.7.1-beta. To install a local package, close the game, stop the servers in Waypoint and extract the zip. Open **Waypoint → Mods → ⋮ → Install from folder…** and select the folder containing `mod.json`, `prestige.dll` and `prestige.Client.dll`. Waypoint installs both parts. Start the game through Waypoint.
+转世轮回 0.1.2 对应 LocalExile 0.7.1-beta。装本地包时，先关游戏、在 Waypoint 里停掉服务端，再解压压缩包。打开 **Waypoint → 模组 → ⋮ → 从文件夹安装…**，选中放着 `mod.json`、`prestige.dll` 与 `prestige.Client.dll` 的那个文件夹，Waypoint 会把服务端和客户端两部分一起装上。之后用 Waypoint 启动游戏。
 
-With LECE 1.3 enabled on game build 3.29.3d, press **C** (keyboard and mouse) to see **Prestige Rank** between the area name and Life. A broad gold highlight moves slowly across the caption, inspired by the Aureate foil on reliquary items. The number stays steady. The line appears only in prestige-enabled leagues. It shows **Prestige Rank 0** before your first retirement and reads your completed retirements from the Book of Lives when you enter an area. Players using the standard client can type `/prestige` to see their rank in chat.
+在 3.29.3d 客户端上启用 LECE 1.3 后，按 **C**（键鼠模式）就能在区域名与生命之间看到**转世阶位**。一道宽金色高光会在文字上缓慢掠过，灵感来自圣物匣物品上的赤金光。阶位数字本身静止不动。这一行只在启用了转世的联赛里出现：第一次退隐前显示**转世阶位 0**，进入区域时会从《生平之书》里读出已完成的退隐次数。用标准客户端的玩家可以在聊天栏输入 `/prestige` 查看自己的阶位。
 
-## Play
+## 玩法
 
-1. Install Prestige in Waypoint, restart LocalExile, and create a character in **Prestige Rebirth**. The mod runs in leagues that list `prestige`.
-2. Beat Act 10 Kitava in this life and reach the rank's required level. Defaults start at 80 and rise by two to 100. Later ranks continue at 100. Campaign Skip's synthetic completion is ineligible.
-3. Speak to **Navali** beside the Karui Shores waypoint. Her stock nameplate reads Navali. She introduces herself as the Chronicler in chat. You can also type `/prestige` for the same preview.
-4. Bank your possessions, including equipment, flasks, socketed jewels, both weapon sets and backpack items. The preview identifies the first item to put away. Ordinary unmodified class starter supplies and recognized campaign quest items can be surrendered.
-5. In town, type `/prestige choose life`, `/prestige choose mana`, `/prestige choose speed`, or `/prestige choose gold`. Review the amount, then speak to Navali again. With chat confirmation enabled, `/prestige confirm` also works in town. `/prestige cancel` withdraws the choice. Traveling or reconnecting requires another choice.
-6. Retirement ends your session. Sign in if prompted and select the same character again. It begins at level 1. Use `/prestige history` to read the Book of Lives, newest first. `/prestige history 2` opens its next page.
+1. 在 Waypoint 里装好转世轮回，重启 LocalExile，在**转世重生**里建角色。模组只在列出 `prestige` 的联赛里生效。
+2. 在这一世里打赢第十章奇塔弗，并把角色等级练到该阶位要求的等级。默认从 80 级起步，每阶加 2 级，到 100 级封顶，之后的阶位都维持 100 级。「跳过剧情」补出来的通关记录不算数。
+3. 找卡鲁海岸传送点旁的**娜瓦莉**说话。她的默认名牌就是娜瓦莉，出场时会在聊天栏自称「记述者」。也可以输入 `/prestige` 看同样的预览。
+4. 先把身上的东西存起来，包括装备、药剂、镶在装备上的珠宝、两套武器和背包里的物品。预览会指出第一件需要收起来的东西。职业自带的普通初始装备，以及已认定的剧情任务物品，可以直接交给她。
+5. 在城镇里输入 `/prestige choose life`（生命）、`/prestige choose mana`（魔力）、`/prestige choose speed`（移动速度）或 `/prestige choose gold`（金币）。看清数额后再找娜瓦莉说一次话。若开着聊天栏确认，在城镇里输入 `/prestige confirm` 也可以。`/prestige cancel` 撤回选择。换区域或重新登录后需要重新选。
+6. 退隐会结束当前会话。需要重新登录时选同一个角色，它会从 1 级开始。用 `/prestige history` 翻《生平之书》，最新的排在最前；`/prestige history 2` 翻到第二页。
 
-| Starts over | Carries forward |
+| 会重置 | 会保留 |
 |---|---|
-| Character level and XP, skill bar, character passives and mastery choices, ascendancy, campaign quests and rewards, Pantheon choices and Kitava penalties | Name, class, cosmetics, banked items, shared gold, Atlas progression, hideout decorations, all discovered campaign waypoints and the Book of Lives |
+| 角色等级与经验、技能栏、角色天赋与专精选择、升华、剧情任务与奖励、万神殿选择与奇塔弗惩罚 | 名字、职业、外观、仓库里的物品、共享金币、异界图鉴进度、藏身处装饰、所有已发现的剧情传送点，以及《生平之书》 |
 
-Waypoints can be used as soon as you reach a waypoint in the new life. Account-wide Labyrinth trial unlocks follow ordinary league rules. Retiring clears your active hideout destination so you start on the beach.
+新的一世里，走到传送点就能立刻使用传送点。账号层面的迷宫试炼解锁照普通联赛规则走。退隐会清掉你当前选中的藏身处目的地，所以重生后是从海滩开始。
 
-## Rewards and milestones
+## 奖励与里程碑
 
-Each life records the required level, actual level, ascendancy, and reward amount. Retiring at level 94 when the first requirement was 80 records level 94, grants rank 1, and sets the next default requirement to **82**.
+每一世都会记下要求等级、实际等级、升华和奖励数额。比如第一阶要求 80 级时你在 94 级退隐，会记成 94 级、给到第 1 阶，并把下一阶的默认要求设成 **82** 级。
 
-| Reward | Starting values |
+| 奖励 | 初始数值 |
 |---|---|
-| Maximum life | +5 per choice, up to five choices |
-| Maximum mana | +5 per choice, up to five choices |
-| Movement speed | +1% per choice, up to five choices |
-| Gold | 5,000 league gold at rank 1, plus 1,000 for each additional rank |
+| 最大生命 | 每次选 +5，最多选五次 |
+| 最大魔力 | 每次选 +5，最多选五次 |
+| 移动速度 | 每次选 +1%，最多选五次 |
+| 金币 | 第 1 阶给 5000 联赛金币，之后每多一阶再加 1000 |
 
-The default budget is ten permanent choices across the three stats. A gold reward leaves that budget available for a later retirement. Earned bonuses belong to the character in a prestige-enabled league. Gold belongs to the league stash.
+三项属性加起来的默认预算是十次永久选择。选金币会把这一次机会留到以后退隐时再用。选到的加成属于启用了转世的联赛里的该角色，金币则进联赛仓库。
 
-The Book records eligibility for a future heirloom at rank 5 and a separate milestone on the first retirement whose **requirement** is level 100.
+《生平之书》会记录第 5 阶的传家宝资格，以及第一次**要求**等级为 100 的那次退隐的独立里程碑。
 
-## Configure
+## 配置
 
-Open **Waypoint → My Mods → Prestige** to edit the declared settings. You can also set override values in `data/mods/prestige.json`. Changes affect future retirements. Historical entries and the amount of a previously earned bonus stay as recorded.
+打开 **Waypoint → 我的模组 → 转世轮回** 修改暴露出来的设置项，也可以在 `data/mods/prestige.json` 里直接写覆盖值。改动只影响以后的退隐，历史记录和已经拿到的加成数额都按当时记下的算。
 
-| Setting | Effect |
+| 设置项 | 作用 |
 |---|---|
-| `baseLevel`, `levelsPerRank`, `levelCap` | First requirement, increase per rank, and maximum requirement |
-| `rankLevelOverrides` | Required level at named ranks. Later ranks increase from the most recent override until the cap. Ranks must rise until they reach the cap. |
-| `requireKitava`, `allowChatConfirmation` | Require fresh Act 10 completion and allow the final confirmation command in town |
-| `rankShimmer` | Show the Aureate foil animation on the character-panel caption. Turn this off for static text and restart the server. |
-| `heirloomRank` | First rank eligible for the heirloom milestone |
-| `maxBonusPicks` | Total permanent reward choices per character |
-| `lifePerPick`, `manaPerPick`, `movementSpeedPerPick` | Amount granted by each future choice |
-| `maxLifePicks`, `maxManaPicks`, `maxMovementSpeedPicks` | Per-stat limits on permanent choices |
-| `baseGold`, `goldPerRank` | First payout and increase per rank when choosing gold |
+| `baseLevel`、`levelsPerRank`、`levelCap` | 首次要求等级、每阶递增数、最高要求等级 |
+| `rankLevelOverrides` | 指定某些阶位的等级要求。之后的阶位从最近一次指定值继续递增，直到封顶。阶位要求必须一路升高到封顶为止。 |
+| `requireKitava`、`allowChatConfirmation` | 是否要求当世重新通关第十章、是否允许在城镇里用最终确认指令 |
+| `rankShimmer` | 是否在角色面板的文字上显示赤金流光。想要静态文字就关掉它，然后重启服务端。 |
+| `heirloomRank` | 第一个有资格拿传家宝里程碑的阶位 |
+| `maxBonusPicks` | 每个角色能选的永久奖励总次数 |
+| `lifePerPick`、`manaPerPick`、`movementSpeedPerPick` | 之后每次选择给出的数值 |
+| `maxLifePicks`、`maxManaPicks`、`maxMovementSpeedPicks` | 各属性永久选择的次数上限 |
+| `baseGold`、`goldPerRank` | 选金币时的首次发放数额与每阶递增数额 |
 
-For example, this keeps the early ranks two levels apart, then requires 97, 98, 99 and 100 for ranks 9 through 12.
+比如下面这份配置让前面几阶保持两级一档，然后把第 9 到第 12 阶分别要求 97、98、99 和 100 级。
 
 ```json
 {
@@ -63,4 +63,4 @@ For example, this keeps the early ranks two levels apart, then requires 97, 98, 
 }
 ```
 
-Credit: evrydayjunglist. The icon depicts a bronze ouroboros around the Book of Lives.
+致谢：evrydayjunglist。图标画的是《生平之书》外面环绕的一条青铜衔尾蛇。
