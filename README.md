@@ -76,8 +76,10 @@ works with. The maintainers publish the releases of the mods in this repository.
 | [mercenaries326](mods/mercenaries326/) | 把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。 |
 | [minionsrebuffed](mods/minionsrebuffed/) | 提高召唤物属性与唤醒灵体等级，恢复「召唤物伤害辅助」的加成，把召唤物的击杀也算作你的击杀，并为通常召不起来的尸体加上 /spectre。 |
 | [namesmith](mods/namesmith/) | 给稀有掉落与稀有怪物起有主题的生成名字（可在 names.json 里自定），还能用 /rename 给鼠标上的任意物品起自定义名字。 |
+| [necropolis](mods/necropolis/) | 把亡者之城的尸体打造做成 2D 的 64 格太平间与棺木柜界面，带磁吸自动拾取与殡葬人阿里莫尔。 |
 | [nessadevelopmenttabs](mods/nessadevelopmenttabs/) | 在列出这个模组的联赛里，奈莎会卖觉醒宝石、卓越宝石、地图、起源地图与传奇地图。 (a league's mod) |
 | [overlay](mods/overlay/) | 由 LECE 1.5.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。 |
+| [passiveloadouts](mods/passiveloadouts/) | 每个角色可保存多套命名的天赋树，在天赋树页用标签（需 LECE）或 /tree 命令切换，和舆图保存多套天赋一个思路。 |
 | [petloot](mods/petloot/) | 跟宠会替你捡指定的通货，可按角色分别配置，也有一个立即暂停的开关。 |
 | [phreciaascendancies](mods/phreciaascendancies/) | 先祖菲西亚的替换升华职业与菲西亚联赛（同时还需要神像模组）。 (a league's mod) |
 | [playerbots](mods/playerbots/) | 由服务端驱动的角色，会自己跑剧情、进城，也能加入队伍，让一个服看起来有人在玩。 (a league's mod) |

@@ -3,7 +3,7 @@
   "name": "游戏内浮层",
   "description": "由 LECE 1.5.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。",
   "author": "evrydayjunglist",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "compatibleClientVersions": [
     "0.7.3-beta"
   ],

@@ -39,3 +39,12 @@
 这个模组**不开**任何 socket。用 `LECE_CTL_PORT=<端口>` 启动客户端时，是 LECE 自己起一个带认证的 `127.0.0.1` JSON
 控制服务，并通过 `IOverlayService.RegisterControlAction` 把 `results`、`packets`、`drift`、`navigate` 与 `cmd`
 这些动作转给本模组。
+
+- 向 `/action/cmd` 发 POST，内容 `{"command":"/overlay"}`。进入队列的命令返回 `{"queued":true,"requestId":1,"command":"/overlay","via":"overlay_bridge"}`；
+  拿这个 ID 去 `/results`（最近 40 条）里对服务端的 `ok` 结果。`chat_fallback` 条目是 `"status":"sent"` 且 `"ok":null`，
+  因为聊天渠道本身不给回执。发送失败返回 `queued: false`。切换区域时连接可能在回复到达前就断开。
+- `/action/packets` 请求重新计数，并返回带 `receivedUtc` 与 `ageMs` 的最新缓存快照。异步回复需要再轮询一次。
+  首份快照之前 `available` 为 false、`ageMs` 为 null。
+- `/action/drift` 只在两处位置都静止 200 毫秒后才取样。解读最后一次取样前先看 `stationary`。切换区域，
+  或 POST `{"reset":true}`，都会重置历史与峰值。
+- 隐藏的抓包清单 HUD 默认关闭。在设置里或清单页开启。
