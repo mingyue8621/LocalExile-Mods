@@ -1,34 +1,33 @@
-# Deposit All
+# 一键存入
 
-Stand at your stash and type `/deposit`: everything in your main inventory that belongs in a special stash tab goes
-there in one go, the same as a Ctrl + click on each item. That covers currency, fragments (scarabs included), divination
-cards, essences, gems, flasks and the league tabs (Delve, Blight, Delirium, Ultimatum).
+站在仓库旁输入 `/deposit`：主背包里所有该进特殊仓库页的东西一次全存进去，等同逐件 Ctrl + 点击。覆盖通货、碎片
+（含圣甲虫）、命运卡、精华、宝石、药剂以及各赛季页（夺宝、凋灵、狂欢、最后通牒）。
 
-- Gear, and anything no chosen special tab holds, stays in your inventory.
-- Items on the keep list stay (by default Portal Scroll and Scroll of Wisdom, so you keep your scrolls).
-- A stack that doesn't fit stays, or the part of it that doesn't fit.
-- Items go to the first special tab of their kind. Affinity tags set on normal tabs in the tab settings are not used.
+- 装备，以及没有任何已选特殊页接收的物品，留在背包里。
+- 保留清单里的物品不动（默认是传送卷轴与智慧卷轴，免得把卷轴存光）。
+- 放不下的整叠留在背包；放不下的部分也留在背包。
+- 物品进入同类中的第一个特殊页。普通仓库页上设置的「亲和」标签不被采用。
 
-Enable it with Waypoint or `/mod_enable deposit`.
+用 Waypoint 启用，或 `/mod_enable deposit`。
 
-## Chat commands
+## 聊天命令
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| `/deposit` | At your stash: sends the items to their special tabs |
-| `/deposit keep` | Lists the items `/deposit` leaves in your inventory |
-| `/deposit keep add <item>` | Keeps this item too (exact name, e.g. `Orb of Transmutation`) |
-| `/deposit keep remove <item>` | Takes it off the keep list |
+| `/deposit` | 站在仓库旁：把物品送进各自的特殊页 |
+| `/deposit keep` | 列出 `/deposit` 会留在背包的物品 |
+| `/deposit keep add <物品>` | 追加保留（需精确名称，如 `Orb of Transmutation`） |
+| `/deposit keep remove <物品>` | 从保留清单移除 |
 
-## Settings
+## 设置
 
-Editable in Waypoint's Mods panel, or in `data/mods/deposit.json`:
+可在 Waypoint 的模组面板修改，或改 `data/mods/deposit.json`：
 
-| Setting | Default | What it does |
+| 设置 | 默认 | 作用 |
 |---|---|---|
-| Items to keep (`keep`) | Portal Scroll, Scroll of Wisdom | Exact item names or metadata ids that stay in your inventory |
-| Tabs to fill (`tabs`) | all | Which special tabs it fills: currency, fragments, cards, essences, gems, flasks, league |
+| 保留物品（`keep`） | 传送卷轴、智慧卷轴 | 留在背包的精确物品名或 metadata id |
+| 填充的仓库页（`tabs`） | 全部 | 填哪些特殊页：通货、碎片、卡片、精华、宝石、药剂、赛季 |
 
-## LocalExile versions
+## LocalExile 版本
 
-0.6.0-beta, 0.6.1-beta, 0.7.0-beta and 0.7.1-beta.
+0.6.0-beta、0.6.1-beta、0.7.0-beta、0.7.1-beta。

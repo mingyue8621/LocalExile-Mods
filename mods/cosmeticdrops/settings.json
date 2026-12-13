@@ -4,8 +4,8 @@
     "enabled": {
       "type": "bool",
       "default": true,
-      "label": "Cosmetics drop (off: every cosmetic owned, as before)",
-      "description": "Turning it off brings back everything you wore: the saves keep your picks."
+      "label": "外观要掉落（关：像以前一样全部拥有）",
+      "description": "关掉就把你穿过的全还给你：存档里保留你的选择。"
     },
     "mode": {
       "type": "choice",
@@ -15,79 +15,79 @@
         "target",
         "box"
       ],
-      "label": "How they unlock",
-      "description": "target: each unlocks from kills in its fitting source (boss, league, or map tileset). box: kills and strongboxes have a chance to unlock a random missing cosmetic. hybrid: both."
+      "label": "解锁方式",
+      "description": "target（定点）：每件外观从适合它的来源出（首领、联赛或地图地形组）。box（缓存）：击杀与保险箱有概率随机解锁一件还没有的外观。hybrid（混合）：两者都用。"
     },
     "target": {
       "type": "group",
-      "label": "Target farming",
-      "description": "Each cosmetic drops from one source that fits it: Sirus's from Sirus, a league's from its content, the rest from a map tileset. /cosmetics where <name> tells you where. Chances are 1 in X per kill; 0: never.",
+      "label": "定点刷取",
+      "description": "每件外观从一个适合它的来源掉：希鲁斯的从希鲁斯出，某联赛的从那个联赛的内容出，其余从某个地图地形组出。/cosmetics where <名字> 会告诉你具体在哪。概率是每次击杀 1 / X；0 表示永不。",
       "settings": {
         "pinnacle": {
           "type": "integer",
           "default": 4,
           "min": 0,
           "max": 1000000000,
-          "label": "Pinnacle and league bosses (the Shaper, Sirus, Kitava...): 1 in"
+          "label": "巅峰与联赛首领（塑界者、希鲁斯、奇塔弗……）：1 /"
         },
         "mapBoss": {
           "type": "integer",
           "default": 50,
           "min": 0,
           "max": 1000000000,
-          "label": "Map bosses and other unique monsters: 1 in"
+          "label": "地图首领与其他传奇怪物：1 /"
         },
         "rare": {
           "type": "integer",
           "default": 1500,
           "min": 0,
           "max": 1000000000,
-          "label": "Rare monsters: 1 in"
+          "label": "稀有小怪：1 /"
         },
         "magic": {
           "type": "integer",
           "default": 8000,
           "min": 0,
           "max": 1000000000,
-          "label": "Magic monsters: 1 in"
+          "label": "魔法小怪：1 /"
         },
         "normal": {
           "type": "integer",
           "default": 30000,
           "min": 0,
           "max": 1000000000,
-          "label": "Normal monsters: 1 in"
+          "label": "普通小怪：1 /"
         },
         "strongbox": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 1000000000,
-          "label": "Strongboxes: 1 in",
-          "description": "Strongbox cosmetics, else the tileset's."
+          "label": "保险箱：1 /",
+          "description": "保险箱专属的外观，没有就走地形组的。"
         },
         "leagueMonsters": {
           "type": "number",
           "default": 3.0,
           "min": 0.01,
           "max": 1000,
-          "label": "League monsters (Legion, Breach, Delirium...) drop this many times as often"
+          "label": "联赛怪物（军团、裂隙、迷乱……）的掉落概率乘以此倍数"
         },
         "onlyNew": {
           "type": "bool",
           "default": true,
-          "label": "Only cosmetics you don't own yet"
+          "label": "只掉你还没有的"
         },
         "fallbackUnbuilt": {
           "type": "bool",
           "default": true,
-          "label": "League content the server doesn't run yet drops its cosmetics in a fitting tileset",
-          "description": "Sanctum's in temples, Ultimatum's in dungeons, Ritual's in forests and so on."
+          "label": "服务端还没做的联赛内容，其外观从合适的地形组掉",
+          "description": "圣所的从神庙、终极挑战的从地牢、仪式的从森林，诸如此类。"
         },
         "tilesetForOtherMaps": {
           "type": "bool",
           "default": true,
-          "label": "A map no tileset names counts as one anyway (chosen by its name)"
+          "label": "没被任何地形组点名的地图也按名字归到一个地形组"
         },
         "sources": {
           "type": "map",
@@ -152,8 +152,8 @@
             "peaks"
           ],
           "default": {},
-          "label": "Per source: drop chance multiplier",
-          "description": "0 turns a source off, 2 doubles it. E.g. sirus: 2."
+          "label": "按来源：掉率倍数",
+          "description": "0 关闭某个来源，2 表示加倍。例如 sirus: 2。"
         },
         "moves": {
           "type": "map",
@@ -216,186 +216,186 @@
             ]
           },
           "default": {},
-          "label": "Move a cosmetic or a whole set to another source",
-          "description": "Key: a cosmetic's name or its set's (e.g. \"Kitava\"). Value: the source."
+          "label": "把某件外观或整套挪到别的来源",
+          "description": "键：外观名或它所属套装的名字（例如 \"Kitava\"）。值：来源。"
         }
       }
     },
     "box": {
       "type": "group",
-      "label": "Random unlocks on kill",
-      "description": "Any kill or strongbox can also unlock a random missing cosmetic or hideout (weighted by shop price). Chances are 1 in X; 0: never.",
+      "label": "击杀随机解锁",
+      "description": "任何击杀或保险箱也能随机解锁一件还没有的外观或藏身处（按商店价格加权）。概率是 1 / X；0 表示永不。",
       "settings": {
         "bosses": {
           "type": "integer",
           "default": 20,
           "min": 0,
           "max": 1000000000,
-          "label": "Bosses (unique monsters): 1 in"
+          "label": "首领（传奇怪物）：1 /"
         },
         "rare": {
           "type": "integer",
           "default": 800,
           "min": 0,
           "max": 1000000000,
-          "label": "Rare monsters: 1 in"
+          "label": "稀有小怪：1 /"
         },
         "magic": {
           "type": "integer",
           "default": 5000,
           "min": 0,
           "max": 1000000000,
-          "label": "Magic monsters: 1 in"
+          "label": "魔法小怪：1 /"
         },
         "normal": {
           "type": "integer",
           "default": 20000,
           "min": 0,
           "max": 1000000000,
-          "label": "Normal monsters: 1 in"
+          "label": "普通小怪：1 /"
         },
         "strongbox": {
           "type": "integer",
           "default": 10,
           "min": 0,
           "max": 1000000000,
-          "label": "Strongboxes: 1 in"
+          "label": "保险箱：1 /"
         },
         "onlyNew": {
           "type": "bool",
           "default": true,
-          "label": "Only cosmetics you don't own yet"
+          "label": "只掉你还没有的"
         },
         "hideouts": {
           "type": "bool",
           "default": true,
-          "label": "Random unlocks can give hideouts too"
+          "label": "随机解锁也能开出藏身处"
         },
         "priceWeights": {
           "type": "bool",
           "default": true,
-          "label": "Pricier cosmetics are rarer from caches",
-          "description": "By the shop's price: wings at 640 points are much rarer than a 50-point effect. Supporter-pack pieces count as expensive."
+          "label": "越贵的外观从缓存里出得越少",
+          "description": "按商店价格算：640 点的翅膀比 50 点的效果稀有得多。赞助包里的部件按昂贵算。"
         },
         "priceStrength": {
           "type": "number",
           "default": 1.0,
           "min": 0,
           "max": 5,
-          "label": "How much rarer (0: price doesn't matter, 2: far rarer)"
+          "label": "稀有多少（0：价格无关，2：稀有很多）"
         }
       }
     },
     "ownership": {
       "type": "group",
-      "label": "What is locked",
+      "label": "哪些东西被锁",
       "settings": {
         "boughtHideouts": {
           "type": "bool",
           "default": true,
-          "label": "Bought (shop) hideouts must drop"
+          "label": "商店买的藏身处也要靠掉落"
         },
         "foundHideouts": {
           "type": "bool",
           "default": true,
-          "label": "Hideouts found in maps must drop",
-          "description": "The default and campaign hideouts are always yours."
+          "label": "地图里找到的藏身处也要靠掉落",
+          "description": "默认藏身处与剧情藏身处永远属于你。"
         },
         "decorations": {
           "type": "bool",
           "default": true,
-          "label": "Shop hideout decorations must drop",
-          "description": "The masters' decorations are always yours."
+          "label": "商店的藏身处装饰也要靠掉落",
+          "description": "大师们的装饰永远属于你。"
         },
         "mysteryBoxes": {
           "type": "bool",
           "default": false,
-          "label": "Mystery boxes drop too",
-          "description": "Opening one goes through the offline shop: turn on \"Keep the offline shop's grants\" as well."
+          "label": "神秘宝箱也掉落",
+          "description": "开箱走的是离线商城：要同时把「保留离线商城发放的东西」打开。"
         },
         "upgradeScrolls": {
           "type": "bool",
           "default": false,
-          "label": "Upgrade scrolls drop too",
-          "description": "The shop's upgrade and convert scrolls (Pet Upgrade Scroll, Goddess Set Upgrade Scroll ...). Off: they never drop, from a source or a Cosmetic Cache."
+          "label": "升级卷轴也掉落",
+          "description": "商城的升级与转换卷轴（宠物升级卷轴、女神套装升级卷轴……）。关：它们永不掉落，无论来源还是外观缓存。"
         },
         "shopConsumables": {
           "type": "bool",
           "default": false,
-          "label": "Non-cosmetic shop consumables drop too",
-          "description": "Store-only items that do nothing in LocalExile (Stash Tabs, Tencent inventory expansions, Revive Coins, Salvage Fragments, Premium Messages, Passive Skill Refunds). Off: they never drop."
+          "label": "非外观类的商城消耗品也掉落",
+          "description": "只在商店卖、在 LocalExile 里没有作用的物品（仓库页、腾讯背包扩容、复活币、拆解碎片、高级留言、天赋退还点）。关：永不掉落。"
         },
         "fireworks": {
           "type": "bool",
           "default": true,
-          "label": "Firework consumables drop",
-          "description": "Off: firework consumables never drop from strongboxes, monsters, or random unlocks."
+          "label": "烟花消耗品掉落",
+          "description": "关：烟花消耗品不会从保险箱、怪物或随机解锁里掉。"
         },
         "consumableWeight": {
           "type": "number",
           "default": 0.1,
           "min": 0,
           "max": 5,
-          "label": "Consumable drop weight multiplier",
-          "description": "Scales how often Consumables (Fireworks, Skin Transfers, etc.) are picked compared to gear/skill/portal skins (0.1 = 10x rarer; 0 disables them)."
+          "label": "消耗品掉落权重倍数",
+          "description": "消耗品（烟花、皮肤转移等）相对于装备/技能/传送门皮肤的抽取频率倍数（0.1 = 稀有 10 倍；0 表示不掉）。"
         },
         "portraitWeight": {
           "type": "number",
           "default": 0.15,
           "min": 0,
           "max": 5,
-          "label": "Portrait & Portrait Frame drop weight multiplier",
-          "description": "Scales how often Portrait Frames (Social Frames) and Portraits are picked compared to gear/skill/portal skins (0.15 = ~7x rarer; 0 disables them)."
+          "label": "头像与头像框掉落权重倍数",
+          "description": "头像框（社交框）与头像相对于装备/技能/传送门皮肤的抽取频率倍数（0.15 ≈ 稀有 7 倍；0 表示不掉）。"
         },
         "expiredPets": {
           "type": "bool",
           "default": false,
-          "label": "Expired pets drop too",
-          "description": "The \"... Premium Expired Pet\" cosmetics. Off: they never drop, from a source or a Cosmetic Cache."
+          "label": "过期宠物也掉落",
+          "description": "「... Premium Expired Pet」这类外观。关：永不掉落，无论来源还是外观缓存。"
         },
         "keepShopGrants": {
           "type": "bool",
           "default": false,
-          "label": "Keep what the offline shop granted (and its mystery boxes gave)"
+          "label": "保留离线商城发放的东西（含它开出的神秘宝箱）"
         },
         "copies": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 127,
-          "label": "Copies of each unlocked cosmetic",
-          "description": "How many copies you receive when unlocking any cosmetic (up to 127), so you can wear the same effect across multiple skills, slots, or characters."
+          "label": "每件解锁外观的份数",
+          "description": "解锁任意外观时拿到几份（最多 127），这样同一个效果可以同时用在多个技能、部位或角色上。"
         },
         "petCopies": {
           "type": "integer",
           "default": 2,
           "min": 1,
           "max": 127,
-          "label": "Copies of each pet"
+          "label": "每个宠物的份数"
         },
         "weaponEffectCopies": {
           "type": "integer",
           "default": 2,
           "min": 1,
           "max": 127,
-          "label": "Copies of each weapon effect",
-          "description": "Copies granted for each weapon effect (up to 127)."
+          "label": "每个武器效果的份数",
+          "description": "每个武器效果给几份（最多 127）。"
         },
         "invisibleCopies": {
           "type": "integer",
           "default": 5,
           "min": 1,
           "max": 127,
-          "label": "Copies of each invisible effect (always owned)",
-          "description": "Invisible Buff Effect and Invisible Flask Effect, to hide buffs and flasks anywhere."
+          "label": "每个隐形效果的份数（永远拥有）",
+          "description": "隐形增益效果与隐形药剂效果，用来在任何地方藏起增益和药剂。"
         },
         "nonStackableCopies": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 127,
-          "label": "Copies of non-stackable / stat-tracking cosmetics",
-          "description": "Per-instance cosmetics that the game cannot stack in one slot (Toad Idols, Heart of the Grove, Tracking Scrolls, Mannequins, stat-tracking Map Devices & Rings). Defaults to 1 so they don't fill your tab with duplicate tiles."
+          "label": "不可堆叠 / 统计类外观的份数",
+          "description": "游戏没法在一个格子里堆叠的逐件外观（蟾蜍雕像、圣林之心、追踪卷轴、人偶、统计类地图装置与戒指）。默认 1，免得仓库页被重复格子塞满。"
         },
         "alwaysOwned": {
           "type": "list",
@@ -404,7 +404,7 @@
             "minLength": 1
           },
           "default": [],
-          "label": "Always owned (cosmetic names)"
+          "label": "永远拥有（外观名）"
         },
         "alwaysOwnedKinds": {
           "type": "list",
@@ -415,46 +415,46 @@
           "default": [
             "Account"
           ],
-          "label": "Always owned (kinds)",
-          "description": "Kinds such as Pet, Portal, Footprints, Hideout Item, Character Effect. Account: the hideout shop rows (the hideouts themselves are above)."
+          "label": "永远拥有（类别）",
+          "description": "形如 宠物、传送门、脚印、藏身处装饰、角色效果 这样的类别。Account：藏身处商店那一栏（藏身处本身在更上面）。"
         },
         "decorationsMin": {
           "type": "integer",
           "default": 1,
           "min": 1,
           "max": 127,
-          "label": "Hideout decorations per drop: at least"
+          "label": "每次掉落藏身处装饰：至少"
         },
         "decorationsMax": {
           "type": "integer",
           "default": 5,
           "min": 1,
           "max": 127,
-          "label": "Hideout decorations per drop: at most",
-          "description": "Defaults to 1-5 per drop (repeat drops stack up to 127)."
+          "label": "每次掉落藏身处装饰：最多",
+          "description": "默认每次 1-5 个（重复掉落最多叠到 127）。"
         }
       }
     },
     "notices": {
       "type": "group",
-      "label": "When you get one",
+      "label": "拿到的时候",
       "settings": {
         "chat": {
           "type": "bool",
           "default": true,
-          "label": "A chat line"
+          "label": "聊天栏提示一行"
         },
         "inGame": {
           "type": "bool",
           "default": true,
-          "label": "The game's own new-cosmetic notice"
+          "label": "用游戏自带的新外观提示"
         }
       }
     },
     "testCommands": {
       "type": "bool",
       "default": true,
-      "label": "Test commands (/cosmetics give, roll, lock)"
+      "label": "测试命令（/cosmetics give、roll、lock）"
     }
   }
 }

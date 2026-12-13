@@ -1,58 +1,62 @@
-# Expanded Currencies
+# 扩展通货
 
-A dynamic, mod-extensible virtual stash for unspecialized Path of Exile currencies (Ducats, Scouting Reports, Runes, Omens, Tattoos, Recombinators, Reflecting Mists, Heist enchanting orbs, and more) as well as custom currencies added by other mods.
+给那些没有专属仓库页的 Path of Exile 通货（杜卡特金币、侦查报告、符文、预兆、纹身、重组器、映照之雾、夺宝附魔宝珠
+等等），以及其他模组自造的通货，提供一个动态、可扩展的虚拟仓库。
 
-- Works standalone on stock LocalExile (`0.7.1-beta` and later) with **no dependencies on other mods**.
-- Persists per account and league inside `AccountStash.ModuleData("expandedcurrencies.counts")`.
-- Optional **LECE native UI** (`expandedcurrencies.Client.dll`) over `HostRuleset` (`0xA0`) with zero HTTP ports and zero polling, plus full **`/ec` chat fallback** when LECE is not installed.
+- 在原版 LocalExile（`0.7.1-beta` 及以后）上独立可用，**不依赖其他模组**。
+- 按账号与联赛保存在 `AccountStash.ModuleData("expandedcurrencies.counts")` 里。
+- 可选 **LECE 原生界面**（`expandedcurrencies.Client.dll`），走 `HostRuleset`（`0xA0`），不开任何 HTTP 端口、不做轮询；
+  没装 LECE 时有完整的 **`/ec` 聊天命令**兜底。
 
-## In-game UI (LECE)
+## 游戏内界面（LECE）
 
-Open your **Currency Stash** tab and click **Expanded** in the bottom-right corner (or bind the optional `Expanded Currencies: toggle panel` keybind in LECE):
+打开**通货仓库**页，点右下角的 **Expanded**（或者在 LECE 里绑可选的 `Expanded Currencies: toggle panel` 快捷键）：
 
-- **Search, Category & Held filters:** Filter across `All`, `Mod Orbs`, `Ducats`, `Special`, `Reports`, `Runes`, `Omens`, and `Tattoos`, toggle `Held: On/Off`, or search by name/description.
-- **Withdraw from panel:**
-  - `LMB`: Take 1
-  - `Shift+LMB`: Take 10
-  - `Ctrl+LMB`: Take 20
-  - `Ctrl+Shift+LMB`: Take up to 100 (capped at item stack size)
-- **Deposit into panel:**
-  - `RMB` on a slot: Deposit 1 stack from inventory / Wildwood backpack
-  - `Shift+RMB` on a slot: Deposit all stacks of that currency
-  - `Shift+RMB` on any registered currency in your inventory (while stash is open): Quick-deposit all stacks of that currency
-  - `Ctrl+LMB` / `Ctrl+RMB` in personal stash (when `quickStash` is enabled): Automatically routes registered currencies straight into Expanded Currencies
-  - **Deposit All** button: Deposits all matching currencies from your inventory and Wildwood backpack (respecting `keep`).
+- **搜索、类别与持有过滤：** 在 `All`、`Mod Orbs`、`Ducats`、`Special`、`Reports`、`Runes`、`Omens`、`Tattoos` 之间过滤，
+  切换 `Held: On/Off`，或者按名字/说明搜索。
+- **从面板取出：**
+  - `左键`：取 1 个
+  - `Shift+左键`：取 10 个
+  - `Ctrl+左键`：取 20 个
+  - `Ctrl+Shift+左键`：最多取 100 个（不超过该物品的堆叠上限）
+- **存进面板：**
+  - 在格子上 `右键`：从背包 / 荒野帆布包存 1 堆
+  - 在格子上 `Shift+右键`：把该通货的所有堆都存进去
+  - 仓库开着时，对背包里任意已登记通货 `Shift+右键`：快速存入该通货的所有堆
+  - 个人仓库里 `Ctrl+左键` / `Ctrl+右键`（`quickStash` 打开时）：已登记的通货直接送进扩展通货
+  - **全部存入**按钮：把背包与荒野帆布包里所有匹配的通货存进去（遵守 `keep`）。
 
-## Chat commands (`/ec`)
+## 聊天命令（`/ec`）
 
-Works with or without the LECE client plugin:
+有没有 LECE 客户端插件都能用：
 
-- `/ec` or `/ec status` — show stored kinds, total stored units, and catalog size
-- `/ec deposit` — deposit all matching expanded currencies from your inventory and Wildwood backpack (stash must be open)
-- `/ec list [filter]` — list stored currencies matching an optional name or category filter
-- `/ec take <name> [count|stack]` — withdraw currencies into your inventory (stash must be open)
-- `/ec catalog [filter]` — search all currencies supported by Expanded Currencies
+- `/ec` 或 `/ec status` —— 显示存了哪些种类、共多少件、目录条目数
+- `/ec deposit` —— 把背包与荒野帆布包里所有匹配的扩展通货存进去（仓库必须开着）
+- `/ec list [过滤]` —— 列出已存的通货，可按名字或类别过滤
+- `/ec take <名字> [数量|stack]` —— 把通货取回背包（仓库必须开着）
+- `/ec catalog [过滤]` —— 搜索扩展通货支持的全部通货
 
-## Settings
+## 设置
 
-- `quickStash` (default `true`): Route `Ctrl+LMB` / `Ctrl+RMB` of registered currencies in your personal stash straight into Expanded Currencies.
-- `keep` (default `[]`): Currency display names left in inventory during Deposit All.
+- `quickStash`（默认 `true`）：个人仓库里对已登记通货 `Ctrl+左键` / `Ctrl+右键`，直接送进扩展通货。
+- `keep`（默认 `[]`）：点「全部存入」时留在背包不存的通货显示名。
 
-## Registering custom currencies from other mods
+## 其他模组怎么登记自定义通货
 
-Any server mod can register custom currencies (regardless of load order) via `AppDomain.CurrentDomain` with no compile-time reference:
+任何服务端模组都能登记自定义通货（不管加载顺序），通过 `AppDomain.CurrentDomain` 就行，不需要编译期引用：
 
-- `"localexile.expandedcurrencies.mods"`: `ConcurrentDictionary<string, List<(string MetadataId, string DisplayName, string Category, string Description, int SortOrder)>>`
-- `"localexile.expandedcurrencies.register"`: `Action<string, string, string?, string?, string?, int>` (`modId, metadataId, displayName, category, description, sortOrder`)
-- `"localexile.expandedcurrencies.unregister"`: `Action<string>` (`modId`)
-- `"localexile.expandedcurrencies.tryDeposit"`: `Func<Player, InventoryItem, Task<bool>>` (soft hook for stash Deposit All mods)
+- `"localexile.expandedcurrencies.mods"`：`ConcurrentDictionary<string, List<(string MetadataId, string DisplayName, string Category, string Description, int SortOrder)>>`
+- `"localexile.expandedcurrencies.register"`：`Action<string, string, string?, string?, string?, int>`（`modId, metadataId, displayName, category, description, sortOrder`）
+- `"localexile.expandedcurrencies.unregister"`：`Action<string>`（`modId`）
+- `"localexile.expandedcurrencies.tryDeposit"`：`Func<Player, InventoryItem, Task<bool>>`（给仓库「全部存入」类模组用的软钩子）
 
-## Compatibility
+## 兼容性
 
-- LocalExile `0.7.1-beta` and later
-- Optional LECE client SDK `>=1.2.3 <2.0.0` (PoE `3.29.3d` / `3.29.3c`)
+- LocalExile `0.7.1-beta` 及以后
+- 可选 LECE 客户端 SDK `>=1.2.3 <2.0.0`（PoE `3.29.3d` / `3.29.3c`）
 
-## Differences in Official Standalone Version (`1.0.1`)
+## 官方独立版（`1.0.1`）的差异
 
-- Inventory Deposit All integration (`localexile.expandedcurrencies.tryDeposit`) is included.
-- The direct ground-item auto-stash hook (`localexile.expandedcurrencies.tryDepositItem`, used by EXile QoL auto-stash on `1.0.3`) is **not included** in this standalone official release (ground drops can still be deposited from inventory via `Ctrl+Click`, Deposit All, or `/ec deposit`).
+- 包含背包「全部存入」的集成（`localexile.expandedcurrencies.tryDeposit`）。
+- 直接对地面掉落自动入库的钩子（`localexile.expandedcurrencies.tryDepositItem`，EXile QoL 的 1.0.3 自动入库用它）在这个
+  官方独立版里**没有**（地面掉落仍然可以先捡进背包，再用 `Ctrl+点击`、全部存入或 `/ec deposit` 存进去）。

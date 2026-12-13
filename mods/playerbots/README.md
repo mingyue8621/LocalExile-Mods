@@ -1,96 +1,88 @@
-# Player bots
+# 玩家机器人
 
-Server-driven characters that make a server look lived in: bots are created over time, play through the campaign, visit
-the towns where players are, can join a player's party and fight beside them, and leave again. Path of Exile has no such
-thing, so it is a mod.
+由服务端驱动的角色，让一个服看起来有人在玩：机器人会随着时间被创建、自己跑剧情、去玩家所在的城镇、能加入玩家的
+队伍并肩作战，然后再离开。Path of Exile 本来没有这种东西，所以它是个模组。
 
-It was LocalExile's Custom module `PlayerBots`, and is the same code; what it saves now lives in `data/mods/playerbots/`.
+它原来就是 LocalExile 的 Custom 模块 `PlayerBots`，代码是同一份；现在它存的东西放在 `data/mods/playerbots/`。
 
-## Turning it on
+## 怎么打开
 
-It is a league's mod (`"leagues": "listed"`): it runs only in the leagues that list it, and no league lists it as it
-comes. After installing it, tick **Player bots** in a league's list in Waypoint's Leagues section, or add it in
-`data/league-modules.json` of your LocalExile:
+它是「按联赛启用」的模组（`"leagues": "listed"`）：只在列出了它的联赛里运行，而默认没有联赛列出它。装好之后，在
+启动器的「联赛」区给某个联赛勾上 **Player bots**，或者在你自己 LocalExile 的 `data/league-modules.json` 里加：
 
 ```json
 { "Standard": { "add": ["playerbots"] } }
 ```
 
-Then restart the servers: they read which leagues list a mod when they start.
+然后重启服务端：服务端只在启动时读「哪个联赛列出了哪个模组」。
 
-A league that listed the old module (`Custom/PlayerBots` or `PlayerBots`) lists this mod: the id is the same in any case.
-At the first start its settings move from `data/modules/PlayerBots.json` to `data/mods/playerbots.json`, and the bots'
-state is copied from `Modules/Custom/PlayerBots/state/bots.json` to `data/mods/playerbots/bots.json`, so the bots go on
-where they were.
+如果某个联赛列的是旧模块（`Custom/PlayerBots` 或 `PlayerBots`），它列的就是这个模组：两种情况 id 一样。第一次启动时，
+它的设置会从 `data/modules/PlayerBots.json` 搬到 `data/mods/playerbots.json`，机器人的状态会从
+`Modules/Custom/PlayerBots/state/bots.json` 拷到 `data/mods/playerbots/bots.json`，所以机器人还是从原来那儿继续。
 
-## Commands
+## 命令
 
-- `/botinvite <bot name>`: invite a bot you can see into your party (the party panel's invite box works too).
-- `/botleave`: the bots following you leave and go back to their quests.
+- `/botinvite <机器人名字>`：把你看得见的一个机器人邀请进队伍（队伍面板的邀请框也行）。
+- `/botleave`：跟着你的机器人离开，回去做自己的任务。
 
-## Settings
+## 设置
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `maxBots` | 100 | bots at most across the whole server |
-| `townBotsMode` | auto | `auto` (scaled from `maxBots`), `custom` (uses `townBots`), or `organic` (life cycle only, no backfill) |
-| `townBots` | 2 to 5 | visiting bots per town in `custom` mode (lower or boosted, at most 25 and `maxBots`) |
-| `persistenceMode` | cycling | `cycling` (retire after Epilogue) or `persistent` (level 1–100 world, endgame Karui Shores, SQLite recovery, no act warping) |
-| `firstSpawnSeconds` | 60 | how long after the Gateway starts the first bot is created |
-| `spawnIntervalSeconds` | 60 | how often a new bot is created, while there are fewer than the most |
-| `league` | Standard | the league of the bots' characters |
-| `questMinutes` | 2 to 6 | how long a quest takes, out of sight |
-| `townActivities` | 2 to 4 | how many places a staying visit goes to in town |
-| `idleSeconds` | 8 to 75 | how long a bot stands at each place in town |
-| `deathChancePerQuest` | 0.15 | a death makes the bot retry the quest |
-| `statusSeconds` | 10 | how often the status file and the state are rewritten |
+| `maxBots` | 100 | 全服最多多少个机器人 |
+| `townBotsMode` | auto | `auto`（按 `maxBots` 成比例分配）、`custom`（用 `townBots`），或 `organic`（只按生命周期，不补充） |
+| `townBots` | 2 到 5 | `custom` 模式下每个城镇的访客数（可调低也可提高，最多 25 且不超过 `maxBots`） |
+| `persistenceMode` | cycling | `cycling`（终章后退场）或 `persistent`（1–100 级世界、终局卡鲁海岸、SQLite 恢复、不跨章节瞬移） |
+| `firstSpawnSeconds` | 60 | 网关启动后多久创建第一个机器人 |
+| `spawnIntervalSeconds` | 60 | 数量还没到上限时，多久新建一个 |
+| `league` | Standard | 机器人角色所在的联赛 |
+| `questMinutes` | 2 到 6 | 一个任务在你看不见的地方要花多久 |
+| `townActivities` | 2 到 4 | 一次进城访问会去几个地方 |
+| `idleSeconds` | 8 到 75 | 机器人在城镇每个地方站多久 |
+| `deathChancePerQuest` | 0.15 | 死一次就让机器人重试这个任务 |
+| `statusSeconds` | 10 | 多久重写一次状态文件与状态 |
 
-## What a bot is
+## 机器人是什么
 
-- **An account and a character** in the save database: account `<name>_bot`, a random Russian or English character name,
-  a random class. Its progress (level, last town) is written to the character record.
-- **A visible body in towns and parties.** Whenever a player is in a town, visiting bots materialize there as real
-  server-driven players (LocalExile's `Program.DriveByServer`) wearing their equipped gear in town stance, walking
-  between stashes and NPCs, and despawning cleanly when they leave. Inviting a town bot promotes that live body straight
-  into a party follower on the ordinary combat pipeline; leaving or kicking walks it to the nearest exit before it
-  despawns.
-- **Gear**: real base items of the game data for its class and level (weapon by class, armour by the class's
-  attributes, a belt). Party builds include connected passives and compatible linked gems.
-- **The route**: `story-main.md` (the main story, 52 quests) and `story-side.md` (side quests, 30), act by act, main
-  quests first; the order is LocalExile's campaign driver's (`scripts/dev/campaign/order.py`). A quest is simulated out
-  of sight for `questMinutes`; the zone, kills, deaths and gear changes are logged.
-- **Town visits**: after a quest, a quick visit (out of its own portal by an NPC, hands the quest in, leaves by portal)
-  or a stay (by the stash and the guild stash, a few things to do). In `auto` or `custom` mode, human-occupied towns are
-  filled to their configured count (in `persistent` mode only while `maxBots` has room or bots of that act are on quests:
-  bots never change act, so once all of them reach endgame the other towns stay empty); in `organic` mode, towns fluctuate naturally from the bots' own quest and map cycles.
-- **The end**: in `cycling` mode (default), finishing all 82 quests deletes the character and its account so a new bot
-  follows. In `persistent` mode, characters keep their accounts and move into endgame mapping from Karui Shores up to
-  level 100, never get warped across acts, keep their main inventory/XP on upgrades, and are automatically recovered
-  from SQLite if `bots.json` is missing.
+- **存盘数据库里的一个账号和一个角色**：账号 `<名字>_bot`，一个随机俄文或英文角色名，一个随机职业。进度（等级、最后
+  所在城镇）写进角色记录。
+- **城镇与队伍里看得见的一具身体。** 只要有玩家在城镇，访客机器人就会以真正的服务端驱动玩家身份出现在那里
+  （LocalExile 的 `Program.DriveByServer`），穿着自己的装备摆城镇站姿，在仓库与 NPC 之间走动，离开时干净地消失。
+  把一个城镇机器人邀进队伍，这具活的身体就直接变成队伍跟随者，走普通的战斗管线；离队或被踢，它会先走到最近的出口
+  再消失。
+- **装备**：游戏数据里真实的底子，按职业与等级选（武器按职业，护甲按职业属性，一条腰带）。进队的机器人还会带上连好的
+  天赋与互相匹配的相连宝石。
+- **路线**：`story-main.md`（主线，52 个任务）与 `story-side.md`（支线，30 个），一章一章来，主线优先；顺序用的是
+  LocalExile 剧情驱动的那套（`scripts/dev/campaign/order.py`）。任务在你看不见的地方按 `questMinutes` 模拟；区域、击杀、
+  死亡与换装都会记日志。
+- **进城**：做完一个任务，可能是一次快访（从自己的传送门出来、交给 NPC、再走传送门离开），也可能是一次停留
+  （在仓库与公会仓库附近，做几件事）。`auto` 或 `custom` 模式下，有玩家在的城镇会补到配置的数量（`persistent` 模式下
+  只在 `maxBots` 还有空位、或者那个章节的机器人正在跑任务时才补：机器人从不换章节，所以它们全到了终局之后别的城镇
+  就是空的）；`organic` 模式下，城镇完全随机器人自己的任务与地图循环自然起落。
+- **结束**：`cycling` 模式（默认）下，做完全部 82 个任务就删掉角色与账号，好让新机器人接上。`persistent` 模式下，
+  角色保留账号，从卡鲁海岸进入终局刷图一路到 100 级，从不跨章节瞬移，升级时保留主背包与经验，`bots.json` 丢了还能
+  从 SQLite 自动恢复。
 
-A restart resumes every bot where it was. A bot account carries a mark in place of its password hash (`PlayerBots:`,
-which no real hash holds); in `cycling` mode a marked account the state file does not know is deleted, and no other account
-ever is, whatever its name. Keep `data/mods/playerbots/bots.json` with your saves: without it, the next start in `cycling`
-mode deletes the bots. Going back from `persistent` to `cycling` moves each bot's level into its town's range. A `bots.json`
-that cannot be read is left as it is, and the mod does not start.
+重启会让每个机器人从它原来那儿继续。机器人账号用一段标记代替密码哈希（`PlayerBots:`，真实的哈希里不会有这个）；
+`cycling` 模式下，带标记但状态文件里没有的账号会被删掉，别的账号不管叫什么都不会删。请把
+`data/mods/playerbots/bots.json` 和存档一起保管：没有它，`cycling` 模式下次启动就会把机器人删掉。从 `persistent`
+改回 `cycling` 时，每个机器人的等级会被挪进它所在城镇的区间。读不出来的 `bots.json` 会原样留着，模组不启动。
 
-## Files
+## 文件
 
-| Path | What |
+| 路径 | 是什么 |
 |---|---|
-| `data/mods/playerbots/logs/bots-<date>.log` | one line per event: `date time \| account \| character \| what` (errors too) |
-| `data/mods/playerbots/logs/status.txt` | every bot, its level, act and what it is doing, rewritten every `statusSeconds` |
-| `data/mods/playerbots/bots.json` | the bots' state for a restart |
+| `data/mods/playerbots/logs/bots-<日期>.log` | 每个事件一行：`日期 时间 \| 账号 \| 角色 \| 做了什么`（错误也记） |
+| `data/mods/playerbots/logs/status.txt` | 每个机器人、它的等级、章节与当前在做什么，每 `statusSeconds` 重写一次 |
+| `data/mods/playerbots/bots.json` | 机器人重启用的状态 |
 
-`tests/` holds the bots' tests from LocalExile; they need LocalExile's test project and do not run here yet.
+`tests/` 里是本地 Exile 带过来的机器人测试；它们需要 LocalExile 的测试工程，目前在这里还跑不起来。
 
-## Not done yet
+## 还没做的
 
-Party combat uses the ordinary player pipeline; offscreen quests, loot and crafting remain simulated. Trading, chat and
-advanced tactical or ascendancy builds remain open.
+队伍战斗走普通玩家管线；屏幕外的任务、掉落与制作仍然是模拟的。交易、聊天，以及更高级的战术或升华加点还没做。
 
-## LocalExile versions
+## LocalExile 版本
 
-Player Bots 1.3.1 supports LocalExile v0.7.0-beta through v0.7.3-beta. On v0.6.1-beta, use Player Bots 1.3.0.
-While a LocalExile still has the Custom module, that module runs and this mod waits
-("LocalExile has a module of that id").
+玩家机器人 1.3.1 支持 LocalExile v0.7.0-beta 到 v0.7.3-beta。在 v0.6.1-beta 上用 1.3.0。如果某个 LocalExile 还带着
+Custom 模块，那个模块会跑，这个模组会等着（「LocalExile has a module of that id」）。

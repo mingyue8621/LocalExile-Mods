@@ -6,7 +6,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Blighted的癫狂宝珠",
+      "label": "枯疫的癫狂宝珠",
       "description": "Blighted Delirium Orb"
     },
     "Skittering Delirium Orb": {
@@ -14,7 +14,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Skittering的癫狂宝珠",
+      "label": "蠕行的癫狂宝珠",
       "description": "Skittering Delirium Orb"
     },
     "Essence of Horror": {
@@ -558,7 +558,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "地平线s之宝珠",
+      "label": "地平线之宝珠",
       "description": "Orb of Horizons"
     },
     "Horizon Shard": {
@@ -2286,308 +2286,308 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Armour Recombinator"
+      "label": "护甲重组器"
     },
     "Burial Medallion": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Burial Medallion"
+      "label": "陪葬勋章"
     },
     "Eldritch Chaos Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Eldritch Chaos Orb"
+      "label": "异界混沌石"
     },
     "Eldritch Orb of Annulment": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Eldritch Orb of Annulment"
+      "label": "异界湮灭石"
     },
     "Flesh of Xesht": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Flesh of Xesht"
+      "label": "塞什特的血肉"
     },
     "Forbidden Tattoo of the Duelist": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Forbidden Tattoo of the Duelist"
+      "label": "决斗者之禁断纹身"
     },
     "Forbidden Tattoo of the Marauder": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Forbidden Tattoo of the Marauder"
+      "label": "野蛮人之禁断纹身"
     },
     "Forbidden Tattoo of the Ranger": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Forbidden Tattoo of the Ranger"
+      "label": "游侠之禁断纹身"
     },
     "Forbidden Tattoo of the Scion": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Forbidden Tattoo of the Scion"
+      "label": "贵族之禁断纹身"
     },
     "Forbidden Tattoo of the Shadow": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Forbidden Tattoo of the Shadow"
+      "label": "暗影之禁断纹身"
     },
     "Forbidden Tattoo of the Templar": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Forbidden Tattoo of the Templar"
+      "label": "圣堂武僧之禁断纹身"
     },
     "Forbidden Tattoo of the Witch": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Forbidden Tattoo of the Witch"
+      "label": "女巫之禁断纹身"
     },
     "Foulborn Regal Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Foulborn Regal Orb"
+      "label": "腐生富豪石"
     },
     "Gemcutter's Prism": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Gemcutter's Prism"
+      "label": "宝石匠的棱镜"
     },
     "Gemcutters Lens": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Gemcutters Lens"
+      "label": "宝石匠透镜"
     },
     "Honoured Tattoo of the Barbarian": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Barbarian"
+      "label": "野蛮人之荣誉纹身"
     },
     "Honoured Tattoo of the Berserker": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Berserker"
+      "label": "狂战士之荣誉纹身"
     },
     "Honoured Tattoo of the Dove": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Dove"
+      "label": "白鸽之荣誉纹身"
     },
     "Honoured Tattoo of the Flock": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Flock"
+      "label": "群兽之荣誉纹身"
     },
     "Honoured Tattoo of the Flood": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Flood"
+      "label": "洪水之荣誉纹身"
     },
     "Honoured Tattoo of the Hatungo": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Hatungo"
+      "label": "哈通戈之荣誉纹身"
     },
     "Honoured Tattoo of the Hunter": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Hunter"
+      "label": "猎手之荣誉纹身"
     },
     "Honoured Tattoo of the Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Makanga"
+      "label": "马坎加之荣誉纹身"
     },
     "Honoured Tattoo of the Mountain": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Mountain"
+      "label": "山峦之荣誉纹身"
     },
     "Honoured Tattoo of the Oak": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Oak"
+      "label": "橡树之荣誉纹身"
     },
     "Honoured Tattoo of the Pa": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Pa"
+      "label": "帕之荣誉纹身"
     },
     "Honoured Tattoo of the Pillager": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Pillager"
+      "label": "掠夺者之荣誉纹身"
     },
     "Honoured Tattoo of the Sky": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Sky"
+      "label": "天空之荣誉纹身"
     },
     "Honoured Tattoo of the Storm": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Storm"
+      "label": "风暴之荣誉纹身"
     },
     "Honoured Tattoo of the Tuatara": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Tuatara"
+      "label": "图阿塔拉之荣誉纹身"
     },
     "Honoured Tattoo of the Turtle": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Turtle"
+      "label": "巨龟之荣誉纹身"
     },
     "Honoured Tattoo of the Warlord": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Warlord"
+      "label": "督军之荣誉纹身"
     },
     "Honoured Tattoo of the Wise": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Honoured Tattoo of the Wise"
+      "label": "智者之荣誉纹身"
     },
     "Infused Engineer's Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Infused Engineer's Orb"
+      "label": "注能的工程师宝珠"
     },
     "Jewellery Recombinator": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Jewellery Recombinator"
+      "label": "首饰重组器"
     },
     "Journey Tattoo of Makanui": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Journey Tattoo of Makanui"
+      "label": "玛卡努伊之旅程纹身"
     },
     "Journey Tattoo of the Body": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Journey Tattoo of the Body"
+      "label": "躯体之旅程纹身"
     },
     "Journey Tattoo of the Mind": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Journey Tattoo of the Mind"
+      "label": "心灵之旅程纹身"
     },
     "Journey Tattoo of the Soul": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Journey Tattoo of the Soul"
+      "label": "灵魂之旅程纹身"
     },
     "Kalguuran Delirium Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Kalguuran Delirium Orb"
+      "label": "卡尔古尔迷乱宝珠"
     },
     "Karui Enshrouding Crystal": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Karui Enshrouding Crystal"
+      "label": "卡鲁蔽影水晶"
     },
     "Katakohi's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Katakohi's Ducat"
+      "label": "卡塔科希的金币"
     },
     "Kishara's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Kishara's Ducat"
+      "label": "基莎拉的金币"
     },
     "Lesser Black Scythe Artifact": {
       "type": "integer",
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Lesser Black Scythe Artifact",
+      "label": "次级黑镰神器",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Lesser Broken Circle Artifact": {
@@ -2595,7 +2595,7 @@
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Lesser Broken Circle Artifact",
+      "label": "次级破碎之环神器",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Lesser Eldritch Ember": {
@@ -2603,21 +2603,21 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lesser Eldritch Ember"
+      "label": "次级异界余烬"
     },
     "Lesser Eldritch Ichor": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lesser Eldritch Ichor"
+      "label": "次级异界脓液"
     },
     "Lesser Order Artifact": {
       "type": "integer",
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Lesser Order Artifact",
+      "label": "次级秩序神器",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Lesser Sun Artifact": {
@@ -2625,7 +2625,7 @@
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Lesser Sun Artifact",
+      "label": "次级太阳神器",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Life Rune": {
@@ -2633,574 +2633,574 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Life Rune"
+      "label": "生命符文"
     },
     "Lightless Astrolabe": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lightless Astrolabe"
+      "label": "无光星盘"
     },
     "Loyalty Tattoo of Ahuana": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Ahuana"
+      "label": "阿华纳之忠诚纹身"
     },
     "Loyalty Tattoo of Akoya": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Akoya"
+      "label": "阿科雅之忠诚纹身"
     },
     "Loyalty Tattoo of Ikiaho": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Ikiaho"
+      "label": "伊基亚霍之忠诚纹身"
     },
     "Loyalty Tattoo of Kahuturoa": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Kahuturoa"
+      "label": "卡胡图罗亚之忠诚纹身"
     },
     "Loyalty Tattoo of Kaom": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Kaom"
+      "label": "卡欧姆之忠诚纹身"
     },
     "Loyalty Tattoo of Kiloava": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Kiloava"
+      "label": "基洛瓦之忠诚纹身"
     },
     "Loyalty Tattoo of Maata": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Maata"
+      "label": "玛塔之忠诚纹身"
     },
     "Loyalty Tattoo of Rakiata": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Rakiata"
+      "label": "拉基亚塔之忠诚纹身"
     },
     "Loyalty Tattoo of Tawhanuku": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Tawhanuku"
+      "label": "塔瓦努库之忠诚纹身"
     },
     "Loyalty Tattoo of Utula": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Loyalty Tattoo of Utula"
+      "label": "乌图拉之忠诚纹身"
     },
     "Lycia's Invocation of Acrobatics": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Acrobatics"
+      "label": "莉西娅之「杂技」祈唤"
     },
     "Lycia's Invocation of Ancestral Bond": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Ancestral Bond"
+      "label": "莉西娅之「先祖之缚」祈唤"
     },
     "Lycia's Invocation of Arrow Dancing": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Arrow Dancing"
+      "label": "莉西娅之「箭舞」祈唤"
     },
     "Lycia's Invocation of Avatar of Fire": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Avatar of Fire"
+      "label": "莉西娅之「火焰化身」祈唤"
     },
     "Lycia's Invocation of Blood Magic": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Blood Magic"
+      "label": "莉西娅之「血魔法」祈唤"
     },
     "Lycia's Invocation of Call to Arms": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Call to Arms"
+      "label": "莉西娅之「备战」祈唤"
     },
     "Lycia's Invocation of Conduit": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Conduit"
+      "label": "莉西娅之「导管」祈唤"
     },
     "Lycia's Invocation of Crimson Dance": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Crimson Dance"
+      "label": "莉西娅之「猩红之舞」祈唤"
     },
     "Lycia's Invocation of Divine Shield": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Divine Shield"
+      "label": "莉西娅之「神圣之盾」祈唤"
     },
     "Lycia's Invocation of Eldritch Battery": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Eldritch Battery"
+      "label": "莉西娅之「异界电池」祈唤"
     },
     "Lycia's Invocation of Elemental Equilibrium": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Elemental Equilibrium"
+      "label": "莉西娅之「元素均衡」祈唤"
     },
     "Lycia's Invocation of Elemental Overload": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Elemental Overload"
+      "label": "莉西娅之「元素超载」祈唤"
     },
     "Lycia's Invocation of Eternal Youth": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Eternal Youth"
+      "label": "莉西娅之「永恒青春」祈唤"
     },
     "Lycia's Invocation of Ghost Dance": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Ghost Dance"
+      "label": "莉西娅之「幽灵之舞」祈唤"
     },
     "Lycia's Invocation of Ghost Reaver": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Ghost Reaver"
+      "label": "莉西娅之「幽灵掠夺者」祈唤"
     },
     "Lycia's Invocation of Glancing Blows": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Glancing Blows"
+      "label": "莉西娅之「擦身而过」祈唤"
     },
     "Lycia's Invocation of Hex Master": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Hex Master"
+      "label": "莉西娅之「咒术大师」祈唤"
     },
     "Lycia's Invocation of Imbalanced Guard": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Imbalanced Guard"
+      "label": "莉西娅之「失衡守卫」祈唤"
     },
     "Lycia's Invocation of Iron Grip": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Iron Grip"
+      "label": "莉西娅之「铁握」祈唤"
     },
     "Lycia's Invocation of Iron Reflexes": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Iron Reflexes"
+      "label": "莉西娅之「铁反射」祈唤"
     },
     "Lycia's Invocation of Iron Will": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Iron Will"
+      "label": "莉西娅之「钢铁意志」祈唤"
     },
     "Lycia's Invocation of Lethe Shade": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Lethe Shade"
+      "label": "莉西娅之「忘川之影」祈唤"
     },
     "Lycia's Invocation of Magebane": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Magebane"
+      "label": "莉西娅之「法师克星」祈唤"
     },
     "Lycia's Invocation of Mind over Matter": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Mind over Matter"
+      "label": "莉西娅之「意志胜于物质」祈唤"
     },
     "Lycia's Invocation of Minion Instability": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Minion Instability"
+      "label": "莉西娅之「召唤物不稳定」祈唤"
     },
     "Lycia's Invocation of Pain Attunement": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Pain Attunement"
+      "label": "莉西娅之「痛苦调谐」祈唤"
     },
     "Lycia's Invocation of Perfect Agony": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Perfect Agony"
+      "label": "莉西娅之「完美苦痛」祈唤"
     },
     "Lycia's Invocation of Point Blank": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Point Blank"
+      "label": "莉西娅之「近距离射击」祈唤"
     },
     "Lycia's Invocation of Precise Technique": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Precise Technique"
+      "label": "莉西娅之「精准技巧」祈唤"
     },
     "Lycia's Invocation of Resolute Technique": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Resolute Technique"
+      "label": "莉西娅之「坚定技巧」祈唤"
     },
     "Lycia's Invocation of Runebinder": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Runebinder"
+      "label": "莉西娅之「符文束缚者」祈唤"
     },
     "Lycia's Invocation of Solipsism": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Solipsism"
+      "label": "莉西娅之「唯我论」祈唤"
     },
     "Lycia's Invocation of Supreme Ego": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Supreme Ego"
+      "label": "莉西娅之「至高自我」祈唤"
     },
     "Lycia's Invocation of Unwavering Stance": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Unwavering Stance"
+      "label": "莉西娅之「坚定姿态」祈唤"
     },
     "Lycia's Invocation of Vaal Pact": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Vaal Pact"
+      "label": "莉西娅之「瓦尔契约」祈唤"
     },
     "Lycia's Invocation of Versatile Combatant": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Versatile Combatant"
+      "label": "莉西娅之「全能战士」祈唤"
     },
     "Lycia's Invocation of Wicked Ward": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Wicked Ward"
+      "label": "莉西娅之「邪恶守护」祈唤"
     },
     "Lycia's Invocation of Wind Dancer": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Wind Dancer"
+      "label": "莉西娅之「风之舞者」祈唤"
     },
     "Lycia's Invocation of Zealot's Oath": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of Zealot's Oath"
+      "label": "莉西娅之「狂信者之誓」祈唤"
     },
     "Lycia's Invocation of the Agnostic": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of the Agnostic"
+      "label": "莉西娅之「不可知论者」祈唤"
     },
     "Lycia's Invocation of the Impaler": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Lycia's Invocation of the Impaler"
+      "label": "莉西娅之「穿刺者」祈唤"
     },
     "Maraketh Enshrouding Crystal": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Maraketh Enshrouding Crystal"
+      "label": "玛拉克斯蔽影水晶"
     },
     "Maven's Chisel of Avarice": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Maven's Chisel of Avarice"
+      "label": "玛文的贪婪凿子"
     },
     "Maven's Chisel of Divination": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Maven's Chisel of Divination"
+      "label": "玛文的预言凿子"
     },
     "Maven's Chisel of Procurement": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Maven's Chisel of Procurement"
+      "label": "玛文的采购凿子"
     },
     "Maven's Chisel of Proliferation": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Maven's Chisel of Proliferation"
+      "label": "玛文的扩散凿子"
     },
     "Maven's Chisel of Scarabs": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Maven's Chisel of Scarabs"
+      "label": "玛文的圣甲虫凿子"
     },
     "Memory of Loneliness": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Memory of Loneliness"
+      "label": "孤独之记忆"
     },
     "Memory of Reverence": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Memory of Reverence"
+      "label": "崇敬之记忆"
     },
     "Memory of Trauma": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Memory of Trauma"
+      "label": "创伤之记忆"
     },
     "Merrick's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Merrick's Ducat"
+      "label": "梅里克的金币"
     },
     "Nameless Astrolabe": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Nameless Astrolabe"
+      "label": "无名星盘"
     },
     "Necromancy Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Necromancy Net"
+      "label": "通灵之网"
     },
     "Noxious Catalyst": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Noxious Catalyst"
+      "label": "剧毒催化剂"
     },
     "Obscured Delirium Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Obscured Delirium Orb"
+      "label": "幽隐迷乱宝珠"
     },
     "Oil Extractor": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Oil Extractor"
+      "label": "精油提取器"
     },
     "Operative's Scouting Report": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Operative's Scouting Report"
+      "label": "特工的侦查报告"
     },
     "Opulent Fossil": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Opulent Fossil"
+      "label": "富丽化石"
     },
     "Orb of Alteration": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Alteration"
+      "label": "改造石"
     },
     "Orb of Conflict": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Conflict"
+      "label": "冲突石"
     },
     "Orb of Dominance": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Dominance"
+      "label": "统御石"
     },
     "Orb of Intention": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Intention"
+      "label": "意图石"
     },
     "Orb of Regret": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Regret"
+      "label": "悔恨石"
     },
     "Orb of Remembrance": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Remembrance"
+      "label": "追忆石"
     },
     "Orb of Scouring": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Scouring"
+      "label": "重铸石"
     },
     "Orb of Unmaking": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Unmaking"
+      "label": "解构石"
     },
     "Orb of Unravelling": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Orb of Unravelling"
+      "label": "拆解石"
     },
     "Otherworldly Scouting Report": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Otherworldly Scouting Report"
+      "label": "异界侦查报告"
     },
     "Perandus Coin": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Perandus Coin"
+      "label": "佩兰德斯硬币"
     },
     "Primal Crystallised Lifeforce": {
       "type": "integer",
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Primal Crystallised Lifeforce",
+      "label": "原始结晶生命之力",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Primal Delirium Orb": {
@@ -3208,14 +3208,14 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Primal Delirium Orb"
+      "label": "原始迷乱宝珠"
     },
     "Primal Wisps": {
       "type": "integer",
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Primal Wisps",
+      "label": "原始鬼火",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Prime Regrading Lens": {
@@ -3223,105 +3223,105 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Prime Regrading Lens"
+      "label": "上等重铸透镜"
     },
     "Prime Sextant": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Prime Sextant"
+      "label": "上等六分仪"
     },
     "Prismatic Catalyst": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Prismatic Catalyst"
+      "label": "棱彩催化剂"
     },
     "Prismatic Fossil": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Prismatic Fossil"
+      "label": "棱彩化石"
     },
     "Prospecting Astrolabe": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Prospecting Astrolabe"
+      "label": "勘测星盘"
     },
     "Red Packet": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Red Packet"
+      "label": "红包"
     },
     "Redeemer's Exalted Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Redeemer's Exalted Orb"
+      "label": "救赎者崇高石"
     },
     "Reflective Oil": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Reflective Oil"
+      "label": "映照之油"
     },
     "Refracting Fog": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Refracting Fog"
+      "label": "折射之雾"
     },
     "Regal Implant": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Regal Implant"
+      "label": "富豪植入体"
     },
     "Reinforced Iron Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Reinforced Iron Net"
+      "label": "加固铁网"
     },
     "Reinforced Rope Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Reinforced Rope Net"
+      "label": "加固绳网"
     },
     "Reinforced Steel Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Reinforced Steel Net"
+      "label": "加固钢网"
     },
     "Remnant of Corruption": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Remnant of Corruption"
+      "label": "腐化残迹"
     },
     "Ritual Splinter": {
       "type": "integer",
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Ritual Splinter",
+      "label": "仪式破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Ritual Vessel": {
@@ -3329,21 +3329,21 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Ritual Vessel"
+      "label": "仪式容器"
     },
     "River Rune": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "River Rune"
+      "label": "河流符文"
     },
     "Rogue's Marker": {
       "type": "integer",
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Rogue's Marker",
+      "label": "盗贼印记",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Rotmother's Ducat": {
@@ -3351,315 +3351,315 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Rotmother's Ducat"
+      "label": "腐母的金币"
     },
     "Runegraft of Bellows": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Bellows"
+      "label": "风箱之符文移植"
     },
     "Runegraft of Blasphemy": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Blasphemy"
+      "label": "亵渎之符文移植"
     },
     "Runegraft of Connection": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Connection"
+      "label": "连接之符文移植"
     },
     "Runegraft of Consecration": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Consecration"
+      "label": "圣化之符文移植"
     },
     "Runegraft of Fury": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Fury"
+      "label": "狂怒之符文移植"
     },
     "Runegraft of Gemcraft": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Gemcraft"
+      "label": "宝石工艺之符文移植"
     },
     "Runegraft of Loyalty": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Loyalty"
+      "label": "忠诚之符文移植"
     },
     "Runegraft of Quaffing": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Quaffing"
+      "label": "畅饮之符文移植"
     },
     "Runegraft of Rallying": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Rallying"
+      "label": "集结之符文移植"
     },
     "Runegraft of Refraction": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Refraction"
+      "label": "折射之符文移植"
     },
     "Runegraft of Restitching": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Restitching"
+      "label": "缝合之符文移植"
     },
     "Runegraft of Resurgence": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Resurgence"
+      "label": "复苏之符文移植"
     },
     "Runegraft of Rotblood": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Rotblood"
+      "label": "腐血之符文移植"
     },
     "Runegraft of Stability": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Stability"
+      "label": "稳固之符文移植"
     },
     "Runegraft of Suffering": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Suffering"
+      "label": "苦难之符文移植"
     },
     "Runegraft of Time": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Time"
+      "label": "时间之符文移植"
     },
     "Runegraft of Treachery": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of Treachery"
+      "label": "背叛之符文移植"
     },
     "Runegraft of the Agile": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Agile"
+      "label": "灵巧之符文移植"
     },
     "Runegraft of the Angler": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Angler"
+      "label": "垂钓者之符文移植"
     },
     "Runegraft of the Bound": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Bound"
+      "label": "束缚之符文移植"
     },
     "Runegraft of the Combatant": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Combatant"
+      "label": "战士之符文移植"
     },
     "Runegraft of the Fortress": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Fortress"
+      "label": "堡垒之符文移植"
     },
     "Runegraft of the Gauche": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Gauche"
+      "label": "左手之符文移植"
     },
     "Runegraft of the Imbued": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Imbued"
+      "label": "注能之符文移植"
     },
     "Runegraft of the Jeweller": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Jeweller"
+      "label": "珠宝匠之符文移植"
     },
     "Runegraft of the Novamark": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Novamark"
+      "label": "新星印记之符文移植"
     },
     "Runegraft of the River": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the River"
+      "label": "河流之符文移植"
     },
     "Runegraft of the Sinistral": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Sinistral"
+      "label": "右手之符文移植"
     },
     "Runegraft of the Soulwick": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Soulwick"
+      "label": "魂芯之符文移植"
     },
     "Runegraft of the Spellbound": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Spellbound"
+      "label": "缚法之符文移植"
     },
     "Runegraft of the Warp": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Warp"
+      "label": "扭曲之符文移植"
     },
     "Runegraft of the Witchmark": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runegraft of the Witchmark"
+      "label": "女巫印记之符文移植"
     },
     "Runic Astrolabe": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Runic Astrolabe"
+      "label": "符文星盘"
     },
     "Sacred Crystallised Lifeforce": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Sacred Crystallised Lifeforce"
+      "label": "神圣结晶生命之力"
     },
     "Sacred Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Sacred Orb"
+      "label": "圣化宝珠"
     },
     "Scrap Metal": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Scrap Metal"
+      "label": "废金属"
     },
     "Secondary Regrading Lens": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Secondary Regrading Lens"
+      "label": "次级重铸透镜"
     },
     "Shaper's Exalted Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Shaper's Exalted Orb"
+      "label": "塑界者崇高石"
     },
     "Silver Coin": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Silver Coin"
+      "label": "银币"
     },
     "Simple Iron Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Simple Iron Net"
+      "label": "简易铁网"
     },
     "Simple Rope Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Simple Rope Net"
+      "label": "简易绳网"
     },
     "Simple Sextant": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Simple Sextant"
+      "label": "简易六分仪"
     },
     "Simple Steel Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Simple Steel Net"
+      "label": "简易钢网"
     },
     "Simulacrum Splinter": {
       "type": "integer",
       "default": 300,
       "min": 2,
       "max": 9999,
-      "label": "Simulacrum Splinter",
+      "label": "幻境破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Singular Delirium Orb": {
@@ -3667,28 +3667,28 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Singular Delirium Orb"
+      "label": "奇异迷乱宝珠"
     },
     "Singular Scouting Report": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Singular Scouting Report"
+      "label": "单一侦查报告"
     },
     "Specularity Scroll": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Specularity Scroll"
+      "label": "镜面卷轴"
     },
     "Splinter of Chayula": {
       "type": "integer",
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Splinter of Chayula",
+      "label": "查尤拉的破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Splinter of Esh": {
@@ -3696,7 +3696,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Splinter of Esh",
+      "label": "艾什的破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Splinter of Tul": {
@@ -3704,7 +3704,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Splinter of Tul",
+      "label": "图尔的破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Splinter of Uul-Netol": {
@@ -3712,7 +3712,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Splinter of Uul-Netol",
+      "label": "乌尔-尼托的破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Splinter of Xoph": {
@@ -3720,7 +3720,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Splinter of Xoph",
+      "label": "佐夫的破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Stacked Deck": {
@@ -3728,623 +3728,623 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Stacked Deck"
+      "label": "堆叠卡组"
     },
     "Strong Iron Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Strong Iron Net"
+      "label": "强化铁网"
     },
     "Strong Rope Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Strong Rope Net"
+      "label": "强化绳网"
     },
     "Strong Steel Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Strong Steel Net"
+      "label": "强化钢网"
     },
     "Surveyor's Compass": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Surveyor's Compass"
+      "label": "测量员罗盘"
     },
     "Tailoring Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tailoring Orb"
+      "label": "裁缝宝珠"
     },
     "Tainted Armourer's Scrap": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Armourer's Scrap"
+      "label": "腐化的护甲片"
     },
     "Tainted Blacksmith's Whetstone": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Blacksmith's Whetstone"
+      "label": "腐化的磨刀石"
     },
     "Tainted Blessing": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Blessing"
+      "label": "腐化的祝福"
     },
     "Tainted Catalyst": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Catalyst"
+      "label": "腐化的催化剂"
     },
     "Tainted Chaos Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Chaos Orb"
+      "label": "腐化的混沌石"
     },
     "Tainted Chromatic Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Chromatic Orb"
+      "label": "腐化的幻色石"
     },
     "Tainted Divine Teardrop": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Divine Teardrop"
+      "label": "腐化的神圣泪滴"
     },
     "Tainted Exalted Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Exalted Orb"
+      "label": "腐化的崇高石"
     },
     "Tainted Jeweller's Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Jeweller's Orb"
+      "label": "腐化的珠宝匠宝珠"
     },
     "Tainted Mythic Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Mythic Orb"
+      "label": "腐化的神话宝珠"
     },
     "Tainted Oil": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Oil"
+      "label": "腐化的油"
     },
     "Tainted Orb of Fusing": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tainted Orb of Fusing"
+      "label": "腐化的连接石"
     },
     "Tattoo of the Arohongui Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Arohongui Makanga"
+      "label": "阿罗洪吉马坎加之纹身"
     },
     "Tattoo of the Arohongui Moonwarden": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Arohongui Moonwarden"
+      "label": "阿罗洪吉月之守卫之纹身"
     },
     "Tattoo of the Arohongui Scout": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Arohongui Scout"
+      "label": "阿罗洪吉斥候之纹身"
     },
     "Tattoo of the Arohongui Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Arohongui Shaman"
+      "label": "阿罗洪吉萨满之纹身"
     },
     "Tattoo of the Arohongui Warmonger": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Arohongui Warmonger"
+      "label": "阿罗洪吉好战者之纹身"
     },
     "Tattoo of the Arohongui Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Arohongui Warrior"
+      "label": "阿罗洪吉战士之纹身"
     },
     "Tattoo of the Hinekora Deathwarden": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Hinekora Deathwarden"
+      "label": "希内科拉死亡守卫之纹身"
     },
     "Tattoo of the Hinekora Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Hinekora Makanga"
+      "label": "希内科拉马坎加之纹身"
     },
     "Tattoo of the Hinekora Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Hinekora Shaman"
+      "label": "希内科拉萨满之纹身"
     },
     "Tattoo of the Hinekora Storyteller": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Hinekora Storyteller"
+      "label": "希内科拉说书人之纹身"
     },
     "Tattoo of the Hinekora Warmonger": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Hinekora Warmonger"
+      "label": "希内科拉好战者之纹身"
     },
     "Tattoo of the Hinekora Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Hinekora Warrior"
+      "label": "希内科拉战士之纹身"
     },
     "Tattoo of the Kitava Blood Drinker": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Kitava Blood Drinker"
+      "label": "基塔瓦饮血者之纹身"
     },
     "Tattoo of the Kitava Heart Eater": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Kitava Heart Eater"
+      "label": "基塔瓦食心者之纹身"
     },
     "Tattoo of the Kitava Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Kitava Makanga"
+      "label": "基塔瓦马坎加之纹身"
     },
     "Tattoo of the Kitava Rebel": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Kitava Rebel"
+      "label": "基塔瓦反叛者之纹身"
     },
     "Tattoo of the Kitava Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Kitava Shaman"
+      "label": "基塔瓦萨满之纹身"
     },
     "Tattoo of the Kitava Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Kitava Warrior"
+      "label": "基塔瓦战士之纹身"
     },
     "Tattoo of the Ngamahu Firewalker": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ngamahu Firewalker"
+      "label": "恩加马胡踏火者之纹身"
     },
     "Tattoo of the Ngamahu Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ngamahu Makanga"
+      "label": "恩加马胡马坎加之纹身"
     },
     "Tattoo of the Ngamahu Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ngamahu Shaman"
+      "label": "恩加马胡萨满之纹身"
     },
     "Tattoo of the Ngamahu Warmonger": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ngamahu Warmonger"
+      "label": "恩加马胡好战者之纹身"
     },
     "Tattoo of the Ngamahu Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ngamahu Warrior"
+      "label": "恩加马胡战士之纹身"
     },
     "Tattoo of the Ngamahu Woodcarver": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ngamahu Woodcarver"
+      "label": "恩加马胡木雕匠之纹身"
     },
     "Tattoo of the Ramako Archer": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ramako Archer"
+      "label": "拉马科弓手之纹身"
     },
     "Tattoo of the Ramako Fleetfoot": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ramako Fleetfoot"
+      "label": "拉马科疾足之纹身"
     },
     "Tattoo of the Ramako Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ramako Makanga"
+      "label": "拉马科马坎加之纹身"
     },
     "Tattoo of the Ramako Scout": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ramako Scout"
+      "label": "拉马科斥候之纹身"
     },
     "Tattoo of the Ramako Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ramako Shaman"
+      "label": "拉马科萨满之纹身"
     },
     "Tattoo of the Ramako Sniper": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Ramako Sniper"
+      "label": "拉马科狙击手之纹身"
     },
     "Tattoo of the Rongokurai Brute": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Rongokurai Brute"
+      "label": "朗戈库莱蛮徒之纹身"
     },
     "Tattoo of the Rongokurai Goliath": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Rongokurai Goliath"
+      "label": "朗戈库莱巨人之纹身"
     },
     "Tattoo of the Rongokurai Guard": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Rongokurai Guard"
+      "label": "朗戈库莱守卫之纹身"
     },
     "Tattoo of the Rongokurai Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Rongokurai Makanga"
+      "label": "朗戈库莱马坎加之纹身"
     },
     "Tattoo of the Rongokurai Turtle": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Rongokurai Turtle"
+      "label": "朗戈库莱巨龟之纹身"
     },
     "Tattoo of the Rongokurai Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Rongokurai Warrior"
+      "label": "朗戈库莱战士之纹身"
     },
     "Tattoo of the Tasalio Bladedancer": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tasalio Bladedancer"
+      "label": "塔萨利奥刃舞者之纹身"
     },
     "Tattoo of the Tasalio Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tasalio Makanga"
+      "label": "塔萨利奥马坎加之纹身"
     },
     "Tattoo of the Tasalio Scout": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tasalio Scout"
+      "label": "塔萨利奥斥候之纹身"
     },
     "Tattoo of the Tasalio Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tasalio Shaman"
+      "label": "塔萨利奥萨满之纹身"
     },
     "Tattoo of the Tasalio Tideshifter": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tasalio Tideshifter"
+      "label": "塔萨利奥潮汐变换者之纹身"
     },
     "Tattoo of the Tasalio Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tasalio Warrior"
+      "label": "塔萨利奥战士之纹身"
     },
     "Tattoo of the Tawhoa Herbalist": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tawhoa Herbalist"
+      "label": "塔沃亚草药师之纹身"
     },
     "Tattoo of the Tawhoa Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tawhoa Makanga"
+      "label": "塔沃亚马坎加之纹身"
     },
     "Tattoo of the Tawhoa Naturalist": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tawhoa Naturalist"
+      "label": "塔沃亚自然学者之纹身"
     },
     "Tattoo of the Tawhoa Scout": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tawhoa Scout"
+      "label": "塔沃亚斥候之纹身"
     },
     "Tattoo of the Tawhoa Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tawhoa Shaman"
+      "label": "塔沃亚萨满之纹身"
     },
     "Tattoo of the Tawhoa Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tawhoa Warrior"
+      "label": "塔沃亚战士之纹身"
     },
     "Tattoo of the Tukohama Brawler": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tukohama Brawler"
+      "label": "图科哈马斗士之纹身"
     },
     "Tattoo of the Tukohama Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tukohama Makanga"
+      "label": "图科哈马马坎加之纹身"
     },
     "Tattoo of the Tukohama Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tukohama Shaman"
+      "label": "图科哈马萨满之纹身"
     },
     "Tattoo of the Tukohama Warcaller": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tukohama Warcaller"
+      "label": "图科哈马战吼者之纹身"
     },
     "Tattoo of the Tukohama Warmonger": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tukohama Warmonger"
+      "label": "图科哈马好战者之纹身"
     },
     "Tattoo of the Tukohama Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Tukohama Warrior"
+      "label": "图科哈马战士之纹身"
     },
     "Tattoo of the Valako Makanga": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Valako Makanga"
+      "label": "瓦拉科马坎加之纹身"
     },
     "Tattoo of the Valako Scout": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Valako Scout"
+      "label": "瓦拉科斥候之纹身"
     },
     "Tattoo of the Valako Shaman": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Valako Shaman"
+      "label": "瓦拉科萨满之纹身"
     },
     "Tattoo of the Valako Shieldbearer": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Valako Shieldbearer"
+      "label": "瓦拉科持盾者之纹身"
     },
     "Tattoo of the Valako Stormrider": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Valako Stormrider"
+      "label": "瓦拉科御风者之纹身"
     },
     "Tattoo of the Valako Warrior": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tattoo of the Valako Warrior"
+      "label": "瓦拉科战士之纹身"
     },
     "Telesia's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Telesia's Ducat"
+      "label": "特莱西亚的金币"
     },
     "Tempering Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tempering Orb"
+      "label": "淬炼宝珠"
     },
     "Thaumaturge's Delirium Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Thaumaturge's Delirium Orb"
+      "label": "奇术师迷乱宝珠"
     },
     "Thaumaturgical Net": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Thaumaturgical Net"
+      "label": "奇术之网"
     },
     "The Changeling's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "The Changeling's Ducat"
+      "label": "变形者的金币"
     },
     "The Genteel's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "The Genteel's Ducat"
+      "label": "雅士的金币"
     },
     "Time Rune": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Time Rune"
+      "label": "时间符文"
     },
     "Time-light Scroll": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Time-light Scroll"
+      "label": "时光卷轴"
     },
     "Timeless Astrolabe": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Timeless Astrolabe"
+      "label": "无时星盘"
     },
     "Timeless Delirium Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Timeless Delirium Orb"
+      "label": "无时迷乱宝珠"
     },
     "Timeless Eternal Empire Splinter": {
       "type": "integer",
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Timeless Eternal Empire Splinter",
+      "label": "无时的永恒帝国破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Timeless Karui Splinter": {
@@ -4352,7 +4352,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Timeless Karui Splinter",
+      "label": "无时的卡鲁破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Timeless Maraketh Splinter": {
@@ -4360,7 +4360,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Timeless Maraketh Splinter",
+      "label": "无时的玛拉克斯破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Timeless Templar Splinter": {
@@ -4368,7 +4368,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Timeless Templar Splinter",
+      "label": "无时的圣堂破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Timeless Vaal Splinter": {
@@ -4376,7 +4376,7 @@
       "default": 100,
       "min": 2,
       "max": 9999,
-      "label": "Timeless Vaal Splinter",
+      "label": "无时的瓦尔破片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Transforming Power Core": {
@@ -4384,14 +4384,14 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Transforming Power Core"
+      "label": "变形能量核心"
     },
     "Transmutation Shard": {
       "type": "integer",
       "default": 20,
       "min": 2,
       "max": 9999,
-      "label": "Transmutation Shard",
+      "label": "蜕变碎片",
       "description": "满堆会自动合成别的通货；抬高上限会同时抬高合成阈值。"
     },
     "Turbulent Catalyst": {
@@ -4399,140 +4399,140 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Turbulent Catalyst"
+      "label": "湍流催化剂"
     },
     "Tzamoto's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Tzamoto's Ducat"
+      "label": "察莫托的金币"
     },
     "Ukatoa's Ducat": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Ukatoa's Ducat"
+      "label": "乌卡托阿的金币"
     },
     "Unshaping Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Unshaping Orb"
+      "label": "反塑形宝珠"
     },
     "Unstable Catalyst": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Unstable Catalyst"
+      "label": "不稳定催化剂"
     },
     "Unstable Implant": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Unstable Implant"
+      "label": "不稳定植入体"
     },
     "Valdo's Puzzle Box": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Valdo's Puzzle Box"
+      "label": "瓦尔多的谜盒"
     },
     "Veiled Chaos Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Veiled Chaos Orb"
+      "label": "隐匿混沌石"
     },
     "Veiled Exalted Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Veiled Exalted Orb"
+      "label": "隐匿崇高石"
     },
     "Veiled Scarab": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Veiled Scarab"
+      "label": "隐匿圣甲虫"
     },
     "Vial of Awakening": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of Awakening"
+      "label": "觉醒之瓶"
     },
     "Vial of Consequence": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of Consequence"
+      "label": "后果之瓶"
     },
     "Vial of Dominance": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of Dominance"
+      "label": "统御之瓶"
     },
     "Vial of Fate": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of Fate"
+      "label": "命运之瓶"
     },
     "Vial of Sacrifice": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of Sacrifice"
+      "label": "牺牲之瓶"
     },
     "Vial of Summoning": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of Summoning"
+      "label": "召唤之瓶"
     },
     "Vial of Transcendence": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of Transcendence"
+      "label": "超越之瓶"
     },
     "Vial of the Ghost": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of the Ghost"
+      "label": "幽灵之瓶"
     },
     "Vial of the Ritual": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Vial of the Ritual"
+      "label": "仪式之瓶"
     },
     "Vivid Crystallised Lifeforce": {
       "type": "integer",
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Vivid Crystallised Lifeforce",
+      "label": "鲜活结晶生命之力",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Vivid Wisps": {
@@ -4540,7 +4540,7 @@
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Vivid Wisps",
+      "label": "鲜活鬼火",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Volatile Vaal Orb": {
@@ -4548,119 +4548,119 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Volatile Vaal Orb"
+      "label": "不稳定瓦尔宝珠"
     },
     "War Rune": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "War Rune"
+      "label": "战争符文"
     },
     "Weapon Recombinator": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weapon Recombinator"
+      "label": "武器重组器"
     },
     "Weeping Essence of Anger": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Anger"
+      "label": "哭泣的“愤怒”精华"
     },
     "Weeping Essence of Contempt": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Contempt"
+      "label": "哭泣的“轻蔑”精华"
     },
     "Weeping Essence of Doubt": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Doubt"
+      "label": "哭泣的“疑惑”精华"
     },
     "Weeping Essence of Fear": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Fear"
+      "label": "哭泣的“畏惧”精华"
     },
     "Weeping Essence of Greed": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Greed"
+      "label": "哭泣的“贪婪”精华"
     },
     "Weeping Essence of Hatred": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Hatred"
+      "label": "哭泣的“憎恨”精华"
     },
     "Weeping Essence of Rage": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Rage"
+      "label": "哭泣的“狂怒”精华"
     },
     "Weeping Essence of Sorrow": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Sorrow"
+      "label": "哭泣的“悲伤”精华"
     },
     "Weeping Essence of Suffering": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Suffering"
+      "label": "哭泣的“苦难”精华"
     },
     "Weeping Essence of Torment": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Torment"
+      "label": "哭泣的“折磨”精华"
     },
     "Weeping Essence of Woe": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Woe"
+      "label": "哭泣的“悲哀”精华"
     },
     "Weeping Essence of Wrath": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Weeping Essence of Wrath"
+      "label": "哭泣的“愤怒”精华"
     },
     "Whispering Delirium Orb": {
       "type": "integer",
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "Whispering Delirium Orb"
+      "label": "低语迷乱宝珠"
     },
     "Wild Crystallised Lifeforce": {
       "type": "integer",
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Wild Crystallised Lifeforce",
+      "label": "狂野结晶生命之力",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "Wild Wisps": {
@@ -4668,7 +4668,7 @@
       "default": 50000,
       "min": 2,
       "max": 50000,
-      "label": "Wild Wisps",
+      "label": "狂野鬼火",
       "description": "原本上限就高于 9999，保留原值。"
     },
     "[DNT - UNUSED] Arcane Orders Runegraft": {
@@ -4676,7 +4676,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "[未使用] Arcane Orders Runegraft",
+      "label": "[未使用] 奥秘指令符文移植",
       "description": "[DNT - UNUSED] Arcane Orders Runegraft"
     },
     "[DNT - UNUSED] Limiting Runegraft": {
@@ -4684,7 +4684,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "[未使用] Limiting Runegraft",
+      "label": "[未使用] 限制符文移植",
       "description": "[DNT - UNUSED] Limiting Runegraft"
     },
     "[DNT - UNUSED] Martial Orders Runegraft": {
@@ -4692,7 +4692,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "[未使用] Martial Orders Runegraft",
+      "label": "[未使用] 战斗指令符文移植",
       "description": "[DNT - UNUSED] Martial Orders Runegraft"
     },
     "[DNT - UNUSED] Test Runegraft": {
@@ -4700,7 +4700,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "[未使用] Test Runegraft",
+      "label": "[未使用] 测试符文移植",
       "description": "[DNT - UNUSED] Test Runegraft"
     },
     "[DNT] UNUSED": {
@@ -4708,7 +4708,7 @@
       "default": 9999,
       "min": 2,
       "max": 9999,
-      "label": "[未使用] UNUSED",
+      "label": "[未使用]",
       "description": "[DNT] UNUSED"
     }
   }

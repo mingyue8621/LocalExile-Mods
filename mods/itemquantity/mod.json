@@ -1,7 +1,7 @@
 {
   "id": "itemquantity",
-  "name": "Item Quantity",
-  "description": "10 times as many item drops from every kill.",
+  "name": "物品数量",
+  "description": "每次击杀掉落的物品数量乘以 10。",
   "author": "LocalExile",
   "version": "1.2.0",
   "compatibleClientVersions": [

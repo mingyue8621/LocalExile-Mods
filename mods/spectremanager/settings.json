@@ -4,10 +4,10 @@
     "scope": {
       "type": "choice", "default": "character",
       "options": [
-        { "value": "character", "label": "Each character" },
-        { "value": "account", "label": "All of the account's characters in the same league" }
+        { "value": "character", "label": "每个角色各一份" },
+        { "value": "account", "label": "同一联赛下账号的所有角色共用" }
       ],
-      "label": "Library", "description": "Whose spectres one library holds."
+      "label": "灵体库", "description": "这份灵体库归谁用。"
     }
   }
 }

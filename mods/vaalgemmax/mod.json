@@ -1,7 +1,7 @@
 {
   "id": "vaalgemmax",
-  "name": "Vaal Gem Max",
-  "description": "Applies customizable guaranteed outcomes (Max Level +1, 23% Quality, Vaal variant) when corrupting a Skill Gem with a Vaal Orb.",
+  "name": "瓦尔宝石满值",
+  "description": "用瓦尔宝珠腐化技能宝石时，按设置给出保证的结果（等级上限 +1、23% 品质、瓦尔版本）。",
   "author": "F.Becalli",
   "version": "1.0.1",
   "compatibleClientVersions": [

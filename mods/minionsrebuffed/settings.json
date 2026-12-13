@@ -4,19 +4,19 @@
     "enabled": {
       "type": "bool",
       "default": true,
-      "label": "Minions Rebuffed on",
+      "label": "开启召唤物强化",
       "applies": "now"
     },
     "spectres": {
       "type": "group",
-      "label": "Spectres",
-      "description": "Changes apply on reload. The game refreshes existing spectres when it recalculates their stats.",
+      "label": "灵体",
+      "description": "改动在重载后生效。游戏重算属性时会刷新已经存在的灵体。",
       "settings": {
         "oldLevel": {
           "type": "bool",
           "default": true,
-          "label": "Spectre level as before 3.19",
-          "description": "Approximate the old level curve. Gem level 20 raises level 76 spectres and gem level 25 raises level 83 spectres.",
+          "label": "按 3.19 之前的灵体等级曲线",
+          "description": "近似旧的等级曲线。宝石 20 级能把 76 级灵体拉起来，25 级能把 83 级灵体拉起来。",
           "applies": "now"
         },
         "extraLevels": {
@@ -24,8 +24,8 @@
           "default": 0,
           "min": -20,
           "max": 30,
-          "label": "Extra spectre levels",
-          "description": "Added after choosing the level curve and before applying the level cap.",
+          "label": "额外灵体等级",
+          "description": "在选定等级曲线之后、应用等级上限之前加上去。",
           "applies": "now"
         },
         "maxLevel": {
@@ -33,7 +33,7 @@
           "default": 100,
           "min": 1,
           "max": 100,
-          "label": "Highest spectre level",
+          "label": "灵体等级上限",
           "applies": "now"
         },
         "moreDamage": {
@@ -42,8 +42,8 @@
           "min": -90,
           "max": 1000,
           "unit": "%",
-          "label": "Spectres deal more damage",
-          "description": "A \"more\" multiplier on top of everything else.",
+          "label": "灵体伤害提高",
+          "description": "在其他所有加成之上再乘一个「更多」倍率。",
           "applies": "now"
         },
         "moreLife": {
@@ -52,49 +52,49 @@
           "min": -90,
           "max": 1000,
           "unit": "%",
-          "label": "Spectres have more life",
+          "label": "灵体生命提高",
           "applies": "now"
         },
         "anyCorpse": {
           "type": "bool",
           "default": true,
-          "label": "Any monster can be a spectre",
-          "description": "Allow supported corpses that normally cannot be raised. Turning this off disables /spectre and restores normal targeting rules.",
+          "label": "任何怪物都能当灵体",
+          "description": "允许把通常召不起来的受支持尸体召成灵体。关掉会禁用 /spectre 并恢复正常的选取规则。",
           "applies": "now"
         },
         "uniques": {
           "type": "bool",
           "default": true,
-          "label": "Unique monsters too",
-          "description": "Include unique monsters when unrestricted raising is enabled. Turning this off also excludes unique bosses.",
+          "label": "传奇怪物也可以",
+          "description": "开启无限制召唤时，把传奇怪物也包含进来。关掉同时也排除传奇首领。",
           "applies": "now"
         },
         "bosses": {
           "type": "bool",
           "default": true,
-          "label": "Map and pinnacle bosses too",
-          "description": "Include unique map, Atlas and pinnacle bosses when unique monsters are enabled. Some bosses may behave differently as spectres.",
+          "label": "地图与巅峰首领也可以",
+          "description": "开启传奇怪物时，把传奇地图、异界与巅峰首领也包含进来。有些首领变成灵体后行为可能不一样。",
           "applies": "now"
         },
         "commandIgnoresSpellEcho": {
           "type": "bool",
           "default": true,
-          "label": "Suppress Spell Echo for /spectre",
-          "description": "Suppress Spell Echo for /spectre only. Manual Raise Spectre casts keep their normal repeats.",
+          "label": "/spectre 忽略法术回响",
+          "description": "只对 /spectre 生效。手动施放唤醒灵体仍然照常重复。",
           "applies": "now"
         }
       }
     },
     "minions": {
       "type": "group",
-      "label": "Other minions",
-      "description": "Changes apply on reload. The game refreshes existing minions when it recalculates their stats.",
+      "label": "其他召唤物",
+      "description": "改动在重载后生效。游戏重算属性时会刷新已经存在的召唤物。",
       "settings": {
         "oldScaling": {
           "type": "bool",
           "default": true,
-          "label": "Minion damage and life as before 3.19",
-          "description": "Apply the damage and life multipliers below to other minions at every gem level.",
+          "label": "按 3.19 之前的召唤物伤害与生命",
+          "description": "在每个宝石等级都把下面的伤害与生命倍率套到其他召唤物上。",
           "applies": "now"
         },
         "moreDamage": {
@@ -103,8 +103,8 @@
           "min": 0,
           "max": 1000,
           "unit": "%",
-          "label": "More minion damage",
-          "description": "25% more makes up for 20% less. Animate Guardian, Animate Weapon, Blink Arrow and Mirror Arrow (including transfigured variants) are left out: 3.19 did not change their damage.",
+          "label": "召唤物伤害更多",
+          "description": "「25% 更多」正好补上「20% 更少」。守护者、幻化武器、闪现箭与镜像箭（含转化版本）不在此列：3.19 没有改它们的伤害。",
           "applies": "now"
         },
         "moreLife": {
@@ -113,40 +113,40 @@
           "min": 0,
           "max": 1000,
           "unit": "%",
-          "label": "More minion life",
+          "label": "召唤物生命更多",
           "applies": "now"
         }
       }
     },
     "supports": {
       "type": "group",
-      "label": "Support gems",
+      "label": "辅助宝石",
       "settings": {
         "oldMinionDamage": {
           "type": "bool",
           "default": true,
-          "label": "Minion Damage Support as before 3.15",
-          "description": "Scale regular Minion Damage Support from 25% to 49% more damage at gem levels 1 to 20. Awakened damage is unchanged.",
+          "label": "按 3.15 之前的召唤物伤害辅助",
+          "description": "把普通「召唤物伤害辅助」在宝石 1 到 20 级从 25% 更多提高到 49% 更多。觉醒版不变。",
           "applies": "now"
         },
         "noLifePenalty": {
           "type": "bool",
           "default": true,
-          "label": "No \"25% less maximum life\" on Minion Damage Supports",
-          "description": "3.15 added it (the Awakened one has it too).",
+          "label": "召唤物伤害辅助不带「25% 更少最大生命」",
+          "description": "3.15 加上了这条（觉醒版也有）。",
           "applies": "now"
         }
       }
     },
     "kills": {
       "type": "group",
-      "label": "Kills",
+      "label": "击杀",
       "settings": {
         "minionKillsAreYours": {
           "type": "bool",
           "default": true,
-          "label": "Minion kills count as your kills too",
-          "description": "A kill by your minion (or your totem, trap or mine) also counts as yours: your on-kill effects, charges on kill and other \"when you kill\" bonuses happen for it. It still counts as the minion's kill.",
+          "label": "召唤物的击杀也算你的击杀",
+          "description": "你的召唤物（或图腾、陷阱、地雷）造成的击杀也算你的：你的击杀时效果、击杀得球与其他「当你击杀时」的加成都会触发。它同时也仍然算作召唤物的击杀。",
           "applies": "now"
         }
       }

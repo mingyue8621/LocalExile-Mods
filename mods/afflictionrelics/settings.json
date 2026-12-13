@@ -4,53 +4,53 @@
     "enableTWWT": {
       "type": "bool", "default": true,
       "label": "That Which Was Taken",
-      "description": "The jewel drops from monsters like any jewel unique: four random Wildwood charm modifiers, limited to 1. Off: it is encounter-only again, as in the game data."
+      "description": "这颗珠宝会像其他珠宝传奇一样从怪物身上掉：随机四条荒野护符词缀，限 1 颗。关掉就回到游戏数据里的「只有遭遇战才出」。"
     },
     "twwtDropWeight": {
       "type": "number", "default": 0.0605, "min": 0.0001, "max": 1000,
-      "label": "That Which Was Taken drop weight",
-      "description": "Its weight among the jewel uniques once a jewel unique drops. 0.0605 is its tier in the game data (T3); 0.0109 is T2, 0.315 T4, 0.42 T5 (most common); above 1 for testing (100: nearly every jewel unique is this one). Does not change how many uniques drop.",
+      "label": "That Which Was Taken 掉落权重",
+      "description": "珠宝传奇掉落时它在这个池子里的权重。0.0605 是游戏数据里的 T3；0.0109 是 T2，0.315 是 T4，0.42 是 T5（最常见）；大于 1 用于测试（100 表示几乎每颗珠宝传奇都是它）。不影响传奇掉落的总数量。",
       "when": { "enableTWWT": true }
     },
     "twwtMinAreaLevel": {
       "type": "integer", "default": 0, "min": 0, "max": 100, "step": 1,
-      "label": "That Which Was Taken minimum area level",
-      "description": "0 keeps the game data's own floor (level 20). 68 requires area level 68 or higher. Its modifiers' tiers still follow the item level.",
+      "label": "That Which Was Taken 最低区域等级",
+      "description": "0 沿用游戏数据的下限（20 级）。68 表示要求区域等级 68 以上。它的词缀阶位仍按物品等级走。",
       "when": { "enableTWWT": true }
     },
     "twwtDropChance": {
       "type": "number", "default": 0.0002, "min": 0, "max": 1, "format": "percent",
-      "label": "That Which Was Taken extra drop chance",
-      "description": "Besides the jewel unique pool (the weight above, where it is very rare: jewel uniques themselves are), this chance of one from a kill (times its item quantity), chest or strongbox, from its minimum area level. 0.02% is about one in 5,000 kills, one in 500 with Item Quantity x10. 0: only the jewel unique pool.",
+      "label": "That Which Was Taken 额外掉率",
+      "description": "除了珠宝传奇池（就是上面的权重，它在那里非常稀有，珠宝传奇本身就稀有），还有这个概率从击杀（乘以物品数量）、箱子或保险箱里出，按其最低区域等级限制。0.02% 约 5000 次击杀一颗，物品数量 ×10 时约 500 次一颗。0：只走珠宝传奇池。",
       "when": { "enableTWWT": true }
     },
     "enableCharms": {
       "type": "bool", "default": true,
-      "label": "Wildwood charms",
-      "description": "Ursine, Lupine and Corvine Charms drop from monsters, chests and strongboxes: magic, one or two modifiers. They go in the Wildwood Primalist's Charm Sockets."
+      "label": "荒野护符",
+      "description": "Ursine、Lupine、Corvine 护符会从怪物、箱子与保险箱里掉：魔法品质，一到两条词缀。它们插在荒野原始主义者的护符插槽里。"
     },
     "charmDropRate": {
       "type": "number", "default": 0.002, "min": 0.00001, "max": 1, "format": "percent",
-      "label": "Charm drop chance",
-      "description": "The chance of a charm from one kill (times its item quantity, so Item Quantity raises it), chest or strongbox. 0.2% is about one charm in 500 kills. Each base rolls independently at one third of the rate.",
+      "label": "护符掉率",
+      "description": "一次击杀（乘以物品数量，所以物品数量会提高它）、箱子或保险箱掉出一枚护符的概率。0.2% 约 500 次击杀一枚。三种底子各自独立按三分之一的概率 roll。",
       "when": { "enableCharms": true }
     },
     "charmMinAreaLevel": {
       "type": "integer", "default": 0, "min": 0, "max": 100, "step": 1,
-      "label": "Charm minimum area level",
-      "description": "0: charms drop everywhere. 68 requires area level 68 or higher. A charm's modifier tiers follow its item level.",
+      "label": "护符最低区域等级",
+      "description": "0：护符到处都掉。68 表示要求区域等级 68 以上。护符的词缀阶位按它的物品等级走。",
       "when": { "enableCharms": true }
     },
     "charmTwoModifiers": {
       "type": "bool", "default": true,
-      "label": "Charms with up to two modifiers (mod addition)",
-      "description": "An addition by this mod's author, not Affliction's rule. On: a dropped charm is magic with one or two modifiers (one prefix and/or one suffix). Off: one modifier, as in Affliction and the server's own charm rule. Charms already found keep theirs.",
+      "label": "护符最多两条词缀（本模组追加）",
+      "description": "这是本模组作者加的，不是苦痛的规则。开：掉出的护符是魔法品质、一到两条词缀（一条前缀和/或一条后缀）。关：只有一条，与苦痛和服务端自带的护符规则一致。已经捡到的护符保留原样。",
       "when": { "enableCharms": true }
     },
     "excludeInertModifiers": {
       "type": "bool", "default": true,
-      "label": "Leave out modifiers that do nothing",
-      "description": "Nine charm modifiers have no effect on this server yet (six stats: Banner, Maim vs Blinded, Berserker rage and others). On: charms, That Which Was Taken and currency never roll them; items that already have one keep it. Off: the full original pool."
+      "label": "排除不生效的词缀",
+      "description": "有九条护符词缀在本服还没有效果（共六种属性：Banner、Maim vs Blinded、Berserker 怒气等）。开：护符、That Which Was Taken 与通货都不会 roll 到它们，已经带着的保留。关：完整原始词池。"
     }
   }
 }

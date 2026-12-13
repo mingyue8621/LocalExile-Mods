@@ -1,21 +1,18 @@
-# Loot Weights
+# 掉落权重
 
-One place to tune what monsters drop. Every setting is a factor on the server's own drops, so the defaults change
-nothing:
+在一个地方调整怪物掉落。所有设置都是对服务端原有掉落的倍率，因此默认值不改变任何东西：
 
-- **Item quantity, Item rarity, Gold, Map drop chance:** how many items a kill drops, how often equipment is magic, rare
-  or unique, how much gold, and how often a map drops.
-- **Item kinds:** how often each dropped item is currency, a gem, a flask or equipment, against the others. Currency ×2
-  with the rest at ×1 makes currency about twice as likely; 0 stops a kind dropping.
-- **Cards and scarabs in maps:** the base divination card and scarab chance every map kill rolls. A map's own
-  modifiers still add theirs.
-- **Single items:** a factor for one currency, divination card or scarab against the others of its kind. Chaos Orb ×10
-  makes a currency drop a Chaos Orb ten times as often as before; 0 stops an item dropping from kills, a boss's own drops included.
-  A factor goes up to 1,000,000 (a Mirror of Kalandra weighs 0.01 in a pool of about 4,000). Other item types are skipped with a line in the log; a factor above the limit makes the whole list fall back to empty, which the log also says.
+- **物品数量、物品稀有度、黄金、地图掉落率：** 一次击杀掉几件、装备成为魔法/稀有/传奇的频率、黄金多少、地图掉落频率。
+- **物品类别：** 每件掉落物是通货、宝石、药剂还是装备相对于其余类别的倍率。通货 ×2、其余 ×1，通货出现概率约翻倍；
+  设为 0 则该类不再掉落。
+- **地图中的卡片与圣甲虫：** 每次地图击杀所掷的基础命运卡与圣甲虫概率。地图自身的词缀仍会额外叠加。
+- **单项物品：** 让某一种通货、命运卡或圣甲虫相对同类其它物品的倍率。混沌石 ×10 使通货掉落中出混沌石的概率
+  变为原来的十倍；设为 0 则该物品不再从击杀掉落（含 Boss 自身掉落）。倍率上限 1,000,000（卡兰德的魔镜在约 4,000
+  的池子里权重为 0.01）。其它物品类型会跳过并在日志里留一行；倍率超过上限会让整张表回退为空，日志同样会说明。
 
-The factors stack with the league's rates, the `drop_multiplier_*` server settings and other mods (Item Quantity,
-Item Rarity). Enable it with Waypoint or `/mod_enable lootweights`; it starts disabled and adds no chat commands. Edit the
-settings in Waypoint, or in `data/mods/lootweights.json` in the server folder; a change reloads the mod.
+倍率与赛季速率、服务端的 `drop_multiplier_*` 设置以及其它模组（物品数量、物品稀有度）叠乘。用 Waypoint 启用，
+或 `/mod_enable lootweights`；它默认停用，且不添加聊天命令。设置可在 Waypoint 里改，或改服务端目录下的
+`data/mods/lootweights.json`；改动后模组会重新加载。
 
-Works with LocalExile 0.6.1-beta, 0.7.0-beta and 0.7.1-beta: it needs `DropRoll.Weights`
-([LocalExile #1235](https://github.com/LocalExile/LocalExile/pull/1235)).
+适用于 LocalExile 0.6.1-beta、0.7.0-beta、0.7.1-beta：需要 `DropRoll.Weights`
+（[LocalExile #1235](https://github.com/LocalExile/LocalExile/pull/1235)）。

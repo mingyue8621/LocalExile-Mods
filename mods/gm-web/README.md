@@ -1,71 +1,65 @@
-# GM Web Tool
+# GM 网页工具
 
-Serves [gm-commands](../gm-commands/)' commands as a browser page at http://127.0.0.1:6111/: pick a command and it
-runs in game, without typing it in the client's chat. One machine only — the page is served on 127.0.0.1, and a
-request body that is not a slash command is refused. A request from another site (another `Host` or `Origin`) is
-refused too, so a web page open in the browser cannot run commands in game.
+把 [gm-commands](../gm-commands/) 的命令做成一个网页，在 http://127.0.0.1:6111/ 上提供：点一条命令，它就在游戏里执行，
+不用在客户端聊天栏里打字。只限本机——页面只绑在 127.0.0.1，而且请求体不是斜杠命令的一律拒绝。来自别的站点的请求
+（`Host` 或 `Origin` 不同）也拒绝，所以浏览器里开着的网页没法在游戏里执行命令。
 
-- The tabs search everything the commands resolve, with a button per row: the areas `/goto` finds, the monsters
-  `/spawn_mob` can create, every base type and unique `/item` gives, every gem `/gem` takes with its level and quality
-  boxes, and every jewel the jewel commands make — `/unique_jewel`, `/radius_jewel`, `/timeless`, and the three
-  `/cluster_jewel` sizes, each row carrying the command that makes it. `GET /names` builds those tables from the
-  server's own catalogs, in English — nothing is read from the client.
-- The In-area TP tab lists the current area's targets — monsters, NPCs, exits, the waypoint, the captured objects —
-  the same candidates in-game `/tp list` shows, and one click teleports (`GET /tp`).
-- Quick buttons for the everyday commands (heal, kill, ascendancy points, waypoints…), and a command bar that runs
-  any slash command. The header shows who is in game (`GET /online`).
+- 页签里的搜索覆盖命令能解析的一切，每行一个按钮：`/goto` 能找到的区域、`/spawn_mob` 能造的怪物、`/item` 能给的每种
+  底子与传奇、`/gem` 能给的每种宝石（带等级与品质输入框），以及珠宝命令能造的每一种珠宝——`/unique_jewel`、
+  `/radius_jewel`、`/timeless`，以及 `/cluster_jewel` 的三种尺寸，每行都带着能造出它的那条命令。`GET /names` 用服务端
+  自己的目录表来建这些表，内容是英文——不从客户端读任何东西。
+- 「区域内传送」页签列出当前区域里的目标——怪物、NPC、出口、传送点、可交互物件——跟游戏里 `/tp list` 显示的是同一批，
+  点一下就传送（`GET /tp`）。
+- 常用命令的快捷按钮（治疗、击杀、升华点、传送点……），还有一个命令栏，能跑任意斜杠命令。页头显示谁在游戏里
+  （`GET /online`）。
 
-## How a picked command runs
+## 点一条命令是怎么跑的
 
-The way typing it in the client's chat does: on the online player's connection, through the same command table the
-chat path builds (`Program.Commands`), under the frames gate. Its reply goes to the in-game chat, so the result of
-a picked command is seen in game. With nobody in game `/run` answers 503.
+和在客户端聊天栏里打一样：走在线玩家的连接，用聊天那条路构建的同一张命令表（`Program.Commands`），并且受帧门控。
+它的回复进游戏内聊天栏，所以在游戏里能看到结果。没人在游戏里时 `/run` 回 503。
 
-## The fuse: a snapshot before a command
+## 保险丝：命令之前先快照
 
-A command that goes wrong — a `/roll` on the wrong item, a `/set_level` on the wrong character — is only undoable if
-the saves from before it still exist. So the first command of a window snapshots them first:
+一条命令出问题——在错的物品上 `/roll`、给错的角色 `/set_level`——只有在它之前的存档还在时才撤得回来。所以一轮里的
+第一条命令会先快照：
 
-- `data/characters.db` and `data/auth.db` are copied into `data/gm-backups/<yyyyMMdd-HHmmss-fffZ>/` (UTC) through
-  SQLite's own online backup API, so the copy is consistent while the server keeps writing. The server writes the
-  progress it holds in memory first, so the copy is of now and not of when the players entered their area. It is as
-  large as the databases. A `manifest.json` beside them records the stamp, when it was taken and the files it holds.
-- One snapshot serves every command for `fuseMinutes` (10 by default), so a run of twenty commands writes one folder
-  rather than twenty. The header shows which snapshot is in force and how long is left; clicking it takes one now.
-- `keep` older snapshots are kept (12 by default), the rest are removed. Nothing else is ever deleted: a
-  snapshot's folder renamed to something else is yours to keep.
-- A snapshot that fails does not stop the command: the failure is logged and the command runs, so a full disk cannot
-  lock the panel. `fuse` off in the settings turns the whole thing off; `POST /fuse` snapshots on demand either way.
+- 用 SQLite 自己的在线备份 API，把 `data/characters.db` 与 `data/auth.db` 拷进 `data/gm-backups/<yyyyMMdd-HHmmss-fffZ>/`
+  （UTC），所以服务端一边写，拷贝也是一致的。服务端会先把内存里的进度落盘，所以拷到的是「现在」，而不是玩家进区域
+  那会儿。大小与数据库一样。旁边有个 `manifest.json`，记着时间戳、拍的时间与包含的文件。
+- 一张快照为后面 `fuseMinutes`（默认 10）内的所有命令服务，所以连跑二十条命令只写一个文件夹而不是二十个。页头显示
+  当前生效的是哪张快照、还剩多久；点一下可以立刻拍一张。
+- 保留最旧的 `keep` 张（默认 12），其余删掉。别的什么都不删：把某张快照的文件夹改名成别的，那就是你自己的了。
+- 快照失败不会挡住命令：失败会记日志，命令照跑，所以磁盘满了也锁不住面板。设置里的 `fuse` 关掉就整个不启用；
+  `POST /fuse` 无论如何都能按需拍一张。
 
-To go back to a snapshot, stop every server (the Gateway and Auth both hold the files), delete `characters.db-wal`,
-`characters.db-shm`, `auth.db-wal` and `auth.db-shm` from `data/` where they exist, then copy `characters.db` and
-`auth.db` out of `data/gm-backups/<stamp>/` back into `data/`. Do not skip the delete: SQLite would replay an old `-wal`
-into the restored database and corrupt it. Snapshots are of the saves only — the client's own files are not touched.
+要回到某张快照：停掉所有服务端（网关和 Auth 都占着文件），把 `data/` 下存在的 `characters.db-wal`、`characters.db-shm`、
+`auth.db-wal`、`auth.db-shm` 删掉，再把 `data/gm-backups/<时间戳>/` 里的 `characters.db` 与 `auth.db` 拷回 `data/`。
+不要省掉删除那一步：SQLite 会把旧的 `-wal` 重放到恢复后的数据库里，把它弄坏。快照只含存档——客户端自己的文件不动。
 
-## Endpoints
+## 接口
 
-| Request | Answer |
+| 请求 | 答复 |
 |---|---|
-| `GET /` or `/index.html` | the page (`gm.html`) |
-| `GET /online` | the name of the character in game, or empty |
-| `GET /names` | the search tables: `{area, mob, item, gem, jewel}`, rows of `[cn, hans, en, id, command]`, a gem's also with its highest level |
-| `GET /tp` | the current area's teleport targets |
-| `GET /ping` | `{ok, version, port, mod, game, fuse:{on, strict, stamp, age, window, bytes, where}}` — `age` and `window` in seconds |
-| `POST /fuse` | takes a snapshot now: `{ok, stamp, bytes, seconds, where}` |
-| `POST /run` | runs the body as a slash command: `{ok, ran, fuse, fuseError, stamp, game}`, `fuse` one of `off`, `fresh`, `reused`, `failed` |
+| `GET /` 或 `/index.html` | 页面（`gm.html`） |
+| `GET /online` | 游戏里角色的名字，没有就空 |
+| `GET /names` | 搜索表：`{area, mob, item, gem, jewel}`，每行是 `[cn, hans, en, id, command]`，宝石那行还带它的最高等级 |
+| `GET /tp` | 当前区域的传送目标 |
+| `GET /ping` | `{ok, version, port, mod, game, fuse:{on, strict, stamp, age, window, bytes, where}}` —— `age` 与 `window` 按秒 |
+| `POST /fuse` | 现在就拍一张：`{ok, stamp, bytes, seconds, where}` |
+| `POST /run` | 把请求体当斜杠命令执行：`{ok, ran, fuse, fuseError, stamp, game}`，`fuse` 是 `off`、`fresh`、`reused`、`failed` 之一 |
 
-## Settings
+## 设置
 
-`settings.json`, editable from Waypoint's Mods page or by hand in `data/mods/gm-web.json`:
+`settings.json`，可以在启动器的模组页改，也可以手改 `data/mods/gm-web.json`：
 
-| Setting | Default | What it does |
+| 设置 | 默认 | 作用 |
 |---|---|---|
-| `port` | `6111` | the loopback port the page is served on; set another one to run a second page beside this one |
-| `fuse` | `true` | snapshot the saves before the first command of a window |
-| `fuseMinutes` | `10` | how long one snapshot serves the commands after it; `0` snapshots before every command |
-| `keep` | `12` | how many snapshots to keep, oldest removed beyond this |
+| `port` | `6111` | 页面绑的本机回环端口；换一个就能在这一个旁边再跑第二个页面 |
+| `fuse` | `true` | 一轮里的第一条命令之前先给存档拍快照 |
+| `fuseMinutes` | `10` | 一张快照为它后面的命令服务多久；`0` 表示每条命令前都拍 |
+| `keep` | `12` | 保留几张快照，超过就把最旧的删掉 |
 
-## The page
+## 页面
 
-`gm.html` ships with the mod. A `gm.html` in the LocalExile folder takes its place, so a server can carry its own
-page — another language, other buttons — without touching the mod.
+`gm.html` 跟模组一起发布。LocalExile 目录里放一个 `gm.html` 会顶替它，所以一个服可以带自己的页面——别的语言、别的
+按钮——不用动模组。

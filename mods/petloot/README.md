@@ -1,57 +1,51 @@
-# Pet Loot
+# 宠物拾取
 
-An opt-in mod: a worn cosmetic pet walks to nearby selected stackable items and picks them up. It is disabled on installation;
-enable it with `/mod_enable petloot` or Waypoint. `/petloot off` pauses pickup for this character, including after an
-area change or restart; `/petloot on` resumes it. Removing or disabling the mod leaves normal pets following the player.
+一个可选装的模组：穿着的宠物外观会走到附近被选中的可堆叠物品旁边把它们捡起来。装好后默认关闭；用
+`/mod_enable petloot` 或启动器打开。`/petloot off` 让这个角色暂停拾取（换区域、重启之后也仍然暂停）；
+`/petloot on` 恢复。卸载或禁用模组后，宠物就恢复成平常跟着玩家。
 
-1.2.5 works with LocalExile v0.6.0-beta, v0.6.1-beta, v0.7.0-beta and v0.7.1-beta (the same code as 1.2.3, which added direct pickup chaining). Versions 1.2.1-1.2.2 require at least
-v0.6.0-beta for `Player` and `GameEvents.AreaTick`; 1.1.0-1.2.0 required LocalExile v0.5.2-beta, the first release with the movement-speed hook
-([LocalExile PR #1045](https://github.com/LocalExile/LocalExile/pull/1045)); it does not load on v0.5.1-beta, where 1.0.5
-is the version to use. Pickup runs in leagues with both Game and Cosmetics.
+1.2.5 适用 LocalExile v0.6.0-beta、v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta（与 1.2.3 同一份代码，那一版加了连续直接拾取）。
+1.2.1-1.2.2 至少需要 v0.6.0-beta（`Player` 与 `GameEvents.AreaTick`）；1.1.0-1.2.0 需要 LocalExile v0.5.2-beta，那是第一个
+带移动速度钩子的版本（[LocalExile PR #1045](https://github.com/LocalExile/LocalExile/pull/1045)）；在 v0.5.1-beta 上它加载不了，
+那里该用 1.0.5。拾取在同时有 Game 与 Cosmetics 的联赛里生效。
 
-## Movement speed
+## 移动速度
 
-Worn pets move at **2x** their normal owner-relative speed by default, while following, collecting and returning.
-Set the multiplier in Waypoint or with `/petloot speed 2` (0.25–10); `/petloot speed 1` restores normal speed.
-The multiplier belongs to the character's saved profile, and existing profiles without a speed value start at 2x.
-`/petloot off` pauses collection while keeping this movement setting. Disabling or removing the mod restores ordinary
-pet speed on the next player tick, including a walk already in progress. Other entities and the player's speed are unchanged.
+穿着的宠物默认以主人相对速度的 **2 倍**移动，跟随、拾取与返回都是。倍率可以在启动器里设，或用
+`/petloot speed 2`（0.25–10）；`/petloot speed 1` 恢复原速。倍率属于角色的保存配置，本来没有速度值的旧配置按 2 倍算。
+`/petloot off` 只暂停拾取，这个速度设置仍然保留。禁用或卸载模组后，玩家的下一个 tick 就恢复普通宠物速度，正在
+走的那一段也会恢复。其他实体和玩家自己的速度不受影响。
 
-## Filters
+## 过滤
 
-Defaults: gold and every currency item, within 60 cells. Turning `allCurrency` off leaves only the 20-item common preset,
-which includes Chaos, Divine, Exalted and Annulment Orbs, Mirrors, Alteration, Alchemy, Augmentation, Chance, Transmutation,
-Fusing, Chromatic, Jeweller's, Regret, Scouring, Regal, Blessed and Vaal Orbs, Gemcutter's Prisms and Glassblower's Baubles.
-Cards and map fragments are left down unless enabled by category or explicitly allowed. Waypoint can enable divination cards
-and map fragments independently. Existing profiles keep the common-currency preset and saved overrides. Equipment, gems,
-quest items and hand-dropped items are never taken.
+默认：金币与所有通货类物品，范围 60 格。把 `allCurrency` 关掉就只剩 20 项常用预设，含混沌石、神圣石、崇高石与湮灭石、
+镜子、改造石、点金石、增幅石、机会石、蜕变石、连接石、幻色石、珠宝匠宝珠、悔恨石、重铸石、富豪石、祝福石与瓦尔宝珠、
+宝石匠的棱镜、玻璃匠的饰品。命运卡与地图碎片默认不捡，除非按类别打开或显式允许。启动器可以单独打开命运卡与地图碎片。
+已有配置会保留常用通货预设与存下的覆盖规则。装备、宝石、任务物品与玩家自己丢下的物品永不被捡。
 
-An explicit rule overrides the preset: `0` blocks an item; a positive number is its minimum ground-stack size. Exact
-metadata ids take precedence over display names; names are matched case-insensitively, without substring matching.
-Use `/petloot nearby` for names and stable metadata ids. Rules are rechecked before pickup; changing a rule cancels the
-current target. A blocked path times out without taking a remote item; a full inventory leaves the stack on the ground.
-Gold disabled here means **pet pickup** disabled: the game's ordinary nearby gold pickup is unchanged.
+一条显式规则会盖过预设：`0` 表示屏蔽这件物品；正整数是它在地面上的最少堆叠数。精确的 metadata id 优先于显示名；
+名字按不区分大小写匹配，不做子串匹配。用 `/petloot nearby` 查名字与稳定的 metadata id。拾取前会重新检查规则；
+改规则会取消当前目标。路被挡住会超时放弃，不会去捡远处的物品；背包满了就把那堆留在地上。
+这里关掉金币指的是**宠物拾取**关掉：游戏原本的走近拾金币不受影响。
 
-## Commands
+## 命令
 
-- `/petloot` or `/petloot list`: current settings, overrides and help.
-- `/petloot on`, `/petloot off`, `/petloot toggle`: resume or pause this character.
-- `/petloot block Orb of Transmutation`: exclude that item.
-- `/petloot allow Chaos Orb 5`: take only ground stacks of at least five Chaos Orbs.
-- `/petloot allow Stacked Deck`: opt into another stackable item, minimum one.
-- `/petloot remove Chaos Orb`: remove its override and use the preset again.
-- `/petloot common on|off`: common-currency preset.
-- `/petloot gold on|off`: pet gold pickup.
-- `/petloot range 40`: collection radius, 5–100 cells.
-- `/petloot speed 2`: pet movement multiplier, 0.25–10 (default 2).
-- `/petloot nearby`: up to twelve nearby names, stack sizes and metadata ids.
-- `/petloot reset`: discard this character's overrides and use server defaults.
+- `/petloot` 或 `/petloot list`：当前设置、覆盖规则与帮助。
+- `/petloot on`、`/petloot off`、`/petloot toggle`：恢复或暂停这个角色的拾取。
+- `/petloot block Orb of Transmutation`：排除这件物品。
+- `/petloot allow Chaos Orb 5`：只捡地面上至少五个一堆的混沌石。
+- `/petloot allow Stacked Deck`：额外允许一种可堆叠物品，最少 1 个。
+- `/petloot remove Chaos Orb`：删掉它的覆盖规则，回到预设。
+- `/petloot common on|off`：常用通货预设。
+- `/petloot gold on|off`：宠物拾金币。
+- `/petloot range 40`：拾取半径，5–100 格。
+- `/petloot speed 2`：宠物移动倍率，0.25–10（默认 2）。
+- `/petloot nearby`：附近最多十二个物品的名字、堆叠数与 metadata id。
+- `/petloot reset`：丢掉这个角色的覆盖规则，回到服务器默认值。
 
-Waypoint edits the defaults and rules declared in `settings.json`. User changes are saved by LocalExile in
-`data/mods/petloot.json`, so updating this mod preserves them. Chat commands save separate profiles keyed by account,
-league and character; another player's choices are unaffected. A character's first command snapshots the current
-defaults. Reset that profile to follow future default changes again. Keep this user's settings file private.
+启动器改的是 `settings.json` 里声明的默认值与规则。玩家的改动由 LocalExile 存在 `data/mods/petloot.json`，所以升级
+这个模组不会丢掉它们。聊天命令按账号、联赛与角色分开保存配置；别人的选择不受影响。角色第一次用命令时会把当时的
+默认值拍一份快照。想继续跟随以后的默认值改动，就重置那份配置。这个用户设置文件请自己保管好，不要外传。
 
-The server checks the pet and the item again when collecting. The same pet then goes straight to the closest eligible drop
-from its current position, within the character's pickup radius. If another player picks up the target first, the pet can
-switch to another drop. Once no eligible drop remains, it returns to ordinary pet following.
+拾取时服务端会再检查一次宠物与物品。同一只宠物会从当前位置直接去最近的合格掉落，范围是角色的拾取半径。如果目标
+先被别人捡走，宠物可以换一个掉落。没有合格掉落了，它就回到普通跟随状态。

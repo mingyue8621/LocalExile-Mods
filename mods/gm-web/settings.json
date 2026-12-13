@@ -6,31 +6,31 @@
       "default": 6111,
       "min": 1024,
       "max": 65535,
-      "label": "Port",
-      "description": "The page is served on this loopback port. Set another one to run a second page beside this one."
+      "label": "端口",
+      "description": "页面在这个本机回环端口上提供。要在这一个旁边再跑第二个页面，就换个端口。"
     },
     "fuse": {
       "type": "bool",
       "default": true,
-      "label": "Snapshot before a command",
-      "description": "Take a snapshot of the saves before the first command of a window is run. POST /fuse snapshots on demand either way."
+      "label": "命令前先快照",
+      "description": "一轮里的第一条命令执行前，先给存档拍一张快照。POST /fuse 无论如何都能随时按需快照。"
     },
     "fuseMinutes": {
       "type": "integer",
       "default": 10,
       "min": 0,
       "max": 1440,
-      "label": "Reuse a snapshot for",
+      "label": "快照复用时长",
       "unit": "minutes",
-      "description": "How long one snapshot serves the commands that follow it, so a run of twenty commands writes one folder instead of twenty. 0 snapshots before every command."
+      "description": "一张快照可以为它后面的命令服务多久，这样连跑二十条命令只写一个文件夹，而不是二十个。0 表示每条命令前都拍一次。"
     },
     "keep": {
       "type": "integer",
       "default": 12,
       "min": 1,
       "max": 200,
-      "label": "Snapshots to keep",
-      "description": "Older snapshots are removed beyond this many. Each one is as large as the databases."
+      "label": "保留几份快照",
+      "description": "超过这个数量就把旧的快照删掉。每份和数据库一样大。"
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "id": "globalchat",
-  "name": "Global Chat",
-  "description": "Talk to other LocalExile players: global, trade and whisper chat go through the LocalExile global chat server.",
+  "name": "全球聊天",
+  "description": "和其他 LocalExile 玩家说话：全局、交易与私聊都走 LocalExile 的聊天服务器。",
   "author": "JetStream",
   "version": "1.2.0",
   "compatibleClientVersions": [

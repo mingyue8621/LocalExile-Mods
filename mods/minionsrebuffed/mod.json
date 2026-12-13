@@ -1,7 +1,7 @@
 {
   "id": "minionsrebuffed",
-  "name": "Minions Rebuffed",
-  "description": "Boosts minion stats and Raise Spectre levels, restores Minion Damage Support bonuses, grants on-kill effects for owned kills and adds /spectre for normally restricted corpses.",
+  "name": "召唤物强化",
+  "description": "提高召唤物属性与唤醒灵体等级，恢复「召唤物伤害辅助」的加成，把召唤物的击杀也算作你的击杀，并为通常召不起来的尸体加上 /spectre。",
   "author": "marshmellion",
   "version": "1.0.1",
   "compatibleClientVersions": [

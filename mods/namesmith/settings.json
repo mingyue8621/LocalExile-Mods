@@ -4,12 +4,12 @@
     "rename": {
       "type": "group",
       "label": "/rename",
-      "description": "Name the item on your cursor yourself.",
+      "description": "自己给鼠标上的物品起名。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Players can rename items",
+          "label": "玩家可以改物品名",
           "applies": "now"
         },
         "maxLength": {
@@ -17,8 +17,8 @@
           "default": 40,
           "min": 1,
           "max": 120,
-          "label": "Longest name",
-          "description": "In characters.",
+          "label": "名字最长",
+          "description": "按字符数算。",
           "applies": "now"
         },
         "rarities": {
@@ -31,30 +31,30 @@
           "options": [
             {
               "value": "normal",
-              "label": "Normal"
+              "label": "普通"
             },
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             },
             {
               "value": "unique",
-              "label": "Unique"
+              "label": "传奇"
             }
           ],
-          "label": "Items that can be renamed",
-          "description": "The game shows a custom name on rare and unique items; on normal and magic ones it may not show. Unique is off by default because core LocalExile uses CustomName on certain uniques/relics for mercenary and anoint checks.",
+          "label": "可以改名的物品",
+          "description": "游戏会在稀有与传奇物品上显示自定义名；普通与魔法物品可能不显示。传奇默认关闭，因为 LocalExile 核心会用 CustomName 判断某些传奇/遗物的佣兵与涂膏条件。",
           "applies": "now"
         },
         "markup": {
           "type": "bool",
           "default": false,
-          "label": "Allow < > { }",
-          "description": "The game's text markup characters. Off: they are taken out of a name.",
+          "label": "允许 < > { }",
+          "description": "游戏的文本标记字符。关：会从名字里剔掉。",
           "advanced": true,
           "applies": "now"
         }
@@ -62,13 +62,13 @@
     },
     "items": {
       "type": "group",
-      "label": "Rare item names",
-      "description": "A rare item that drops gets a generated name in place of the game's two-word one.",
+      "label": "稀有物品名",
+      "description": "掉落的稀有物品会拿到一个生成的名字，替换游戏原本的两段式名字。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Name rare drops",
+          "label": "给稀有掉落起名",
           "applies": "now"
         },
         "chance": {
@@ -78,8 +78,8 @@
           "max": 100,
           "step": 1,
           "format": "percent",
-          "label": "Chance",
-          "description": "How many rare drops get a generated name; the rest keep the game's.",
+          "label": "概率",
+          "description": "有多少稀有掉落会拿到生成的名字，其余保留游戏原本的。",
           "applies": "now"
         },
         "kinds": {
@@ -108,95 +108,95 @@
           "options": [
             {
               "value": "sword",
-              "label": "Sword"
+              "label": "剑"
             },
             {
               "value": "axe",
-              "label": "Axe"
+              "label": "斧"
             },
             {
               "value": "mace",
-              "label": "Mace"
+              "label": "锤"
             },
             {
               "value": "sceptre",
-              "label": "Sceptre"
+              "label": "权杖"
             },
             {
               "value": "bow",
-              "label": "Bow"
+              "label": "弓"
             },
             {
               "value": "staff",
-              "label": "Staff"
+              "label": "长杖"
             },
             {
               "value": "wand",
-              "label": "Wand"
+              "label": "短杖"
             },
             {
               "value": "dagger",
-              "label": "Dagger"
+              "label": "匕首"
             },
             {
               "value": "claw",
-              "label": "Claw"
+              "label": "爪"
             },
             {
               "value": "shield",
-              "label": "Shield"
+              "label": "盾"
             },
             {
               "value": "helmet",
-              "label": "Helmet"
+              "label": "头盔"
             },
             {
               "value": "gloves",
-              "label": "Gloves"
+              "label": "手套"
             },
             {
               "value": "boots",
-              "label": "Boots"
+              "label": "鞋子"
             },
             {
               "value": "body",
-              "label": "Body"
+              "label": "胸甲"
             },
             {
               "value": "ring",
-              "label": "Ring"
+              "label": "戒指"
             },
             {
               "value": "amulet",
-              "label": "Amulet"
+              "label": "项链"
             },
             {
               "value": "belt",
-              "label": "Belt"
+              "label": "腰带"
             },
             {
               "value": "quiver",
-              "label": "Quiver"
+              "label": "箭袋"
             },
             {
               "value": "jewel",
-              "label": "Jewel"
+              "label": "珠宝"
             }
           ],
-          "label": "Kinds of item",
+          "label": "物品类别",
           "applies": "now"
         }
       }
     },
     "monsters": {
       "type": "group",
-      "label": "Rare monster names",
-      "description": "Assign thematic generated names to monsters on spawn via GameEvents.MonsterName.",
+      "label": "稀有怪物名",
+      "description": "怪物生成时通过 GameEvents.MonsterName 给它一个有主题的生成名字。",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Name monsters",
+          "label": "给怪物起名",
           "applies": "now"
         },
         "chance": {
@@ -206,7 +206,7 @@
           "max": 100,
           "step": 1,
           "format": "percent",
-          "label": "Chance",
+          "label": "概率",
           "applies": "now"
         },
         "rarities": {
@@ -217,36 +217,36 @@
           "options": [
             {
               "value": "normal",
-              "label": "Normal"
+              "label": "普通"
             },
             {
               "value": "magic",
-              "label": "Magic"
+              "label": "魔法"
             },
             {
               "value": "rare",
-              "label": "Rare"
+              "label": "稀有"
             },
             {
               "value": "unique",
-              "label": "Unique"
+              "label": "传奇"
             }
           ],
-          "label": "Monsters that get a name",
-          "description": "Rare by default. Unique: bosses lose their own names, so leave it off unless you want that.",
+          "label": "会拿到名字的怪物",
+          "description": "默认只有稀有。传奇：首领会被换掉自己的名字，除非你就想这样，否则别开。",
           "applies": "now"
         },
         "friendly": {
           "type": "bool",
           "default": false,
-          "label": "Your minions too",
+          "label": "你的召唤物也起名",
           "applies": "now"
         },
         "named": {
           "type": "bool",
           "default": false,
-          "label": "Replace names the game gave",
-          "description": "Monsters a quest or encounter named itself keep their name unless this is on.",
+          "label": "替换游戏已经给的名字",
+          "description": "任务或遭遇战自己命名过的怪物会保留原名，除非打开这项。",
           "advanced": true,
           "applies": "now"
         }

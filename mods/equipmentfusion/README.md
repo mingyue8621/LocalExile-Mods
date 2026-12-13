@@ -1,48 +1,45 @@
-# Equipment Fusion
+# 装备融合
 
-![Equipment Fusion](icon.png)
+![装备融合](icon.png)
 
-Author: **JJ ouyang**.
+作者：**JJ ouyang**。
 
-When enabled, equipment with a native skin transfer automatically gains the donor's numerical attributes and local
-defences. Each item retains its own modifiers, quality, sockets and gems. Use the game's skin-transfer picker and
-reclaim action; the GM tool only installs the mod, changes its switch and shows its actual load status.
+启用后，带有原生外观转移的装备会自动获得供体（donor）的数值属性与本地防御。每件物品仍保留自身的词缀、品质、
+插槽与宝石。使用游戏自带的外观转移选择器与取回操作；GM 工具只负责安装本模组、切换开关并显示其实际加载状态。
 
-Choose the single **Skin Transfer**, rather than a similarly named pack, in the native microtransaction stash.
-The 3.29 client requires the donor's sockets to be empty before its picker accepts the donor; remove its gems first.
-The mod does not bypass that client restriction. Saved donors containing gems still retain them on reclaim, and those
-gems never supply stats, requirements or skills while the item is a donor.
+在原生微交易仓库中选择单独的 **Skin Transfer**，而不要选名字相近的包。3.29 客户端要求供体的插槽为空才会接受该
+供体；请先取下它的宝石。本模组不会绕过这条客户端限制。含宝石的供体在被取回时仍会带宝石，而只要该物品处于供体
+状态，那些宝石就绝不提供属性、需求或技能。
 
-## Scope
+## 作用范围
 
-- Body armour, helmets, gloves, boots, belts, amulets and rings contribute. Both weapon hands and the stored weapon sets
-  are excluded, including shields and quivers.
-- Global numerical modifiers use the server's existing item-stat rules and requirement qualification. Local armour,
-  evasion, energy shield and ward are calculated on each item before the completed values are combined.
-- Donor socketed gems, granted skills and triggered skills never enter the player's skill-source collections. Numeric
-  trigger controls are removed from the calculation view. Ordinary numerical modifiers in the same row are retained.
-- Reclaim returns the original donor with all of its properties and gems. Disabling or uninstalling the mod removes
-  its extra contribution on the next equipment/stat refresh. Native binding, storage and reclaim remain available.
-- Existing skin transfers start contributing when the mod is enabled. No additional selection or mod chat command is needed.
+- 胸甲、头盔、手套、鞋子、腰带、项链、戒指参与计算。两把武器、备用武器组均不参与，盾牌与箭袋同样排除。
+- 全局数值词缀沿用服务端既有的物品属性规则与需求判定。本地护甲、闪避、能量护盾与护盾结界按每件物品先算出，
+  再合并成品数值。
+- 供体镶嵌的宝石、其授予技能与触发技能绝不会进入玩家的技能来源集合。数值型触发控制项会从计算视图中移除；
+  同一行内的普通数值词缀仍保留。
+- 取回会返回原始供体及其全部属性与宝石。停用或卸载模组后，在下次装备/属性刷新时其额外贡献即消失；原生绑定、
+  存放与取回继续可用。
+- 已存在的外观转移在模组启用时立即开始贡献，无需重新选择，也没有额外的模组聊天命令。
 
-## Required server update
+## 需要的服务端更新
 
-Requires LocalExile's native skin-transfer implementation and the general `GameEvents.ItemStatSources` interface,
-merged in [LocalExile #1155](https://github.com/LocalExile/LocalExile/pull/1155), and `Player` (0.6.0-beta). Works with
-LocalExile 0.6.0-beta, 0.6.1-beta, 0.7.0-beta and 0.7.1-beta.
+需要 LocalExile 的原生外观转移实现与通用 `GameEvents.ItemStatSources` 接口，已在
+[LocalExile #1155](https://github.com/LocalExile/LocalExile/pull/1155) 合并，以及 `Player`（0.6.0-beta）。兼容
+LocalExile 0.6.0-beta、0.6.1-beta、0.7.0-beta、0.7.1-beta。
 
-Build with `dotnet build mods/equipmentfusion/equipmentfusion.csproj -p:LocalExileRoot=<matching-checkout>`.
-Install the output in `Mods/Binaries/equipmentfusion/` of that matching server. It starts disabled.
+构建：`dotnet build mods/equipmentfusion/equipmentfusion.csproj -p:LocalExileRoot=<对应版本的检出目录>`。
+把产物安装到同版本服务端的 `Mods/Binaries/equipmentfusion/`。它默认停用。
 
-## Controls
+## 操作方式
 
-No added commands or tunable settings. Use Waypoint or the GM tool, or the official `/mod`, `/mod_enable equipmentfusion`,
-`/mod_disable equipmentfusion` and `/mod_reload equipmentfusion` commands. Native actions remain the way to bind and reclaim.
+没有新增命令，也没有可调设置。用 Waypoint 或 GM 工具，或用官方 `/mod`、`/mod_enable equipmentfusion`、
+`/mod_disable equipmentfusion`、`/mod_reload equipmentfusion` 命令。绑定与取回仍走游戏原生操作。
 
-## Icon
+## 图标
 
-Reuses the original 256 by 256 Equipment Fusion artwork, made from the author's game screenshots and gameplay description.
+沿用原版 256×256 的装备融合美术图，取材自作者的实机截图与玩法说明。
 
-## Validation
+## 验证
 
-See the accompanying change description for the tested server revision, automated checks and native-client acceptance.
+已测试的服务端版本、自动化检查与原生客户端验收情况，见随附的变更说明。

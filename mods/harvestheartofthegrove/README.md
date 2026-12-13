@@ -1,35 +1,32 @@
-# Heart of the Grove
+# 林谷之心
 
-The Heart of the Grove from Path of Exile 3.13 (3.14 removed it): on rare occasions a map's Sacred Grove has no crops,
-and Oshabi's encounter instead, a soul tree at the grove's centre. The rewards are Oshabi's 3.29 ones, not 3.13's, and
-there is no Groveseed Altar (bloodlines are 3.29).
+来自流放之路 3.13 的「林谷之心」（3.14 移除了它）：极少数情况下，地图的圣林里没有作物，取而代之的是奥沙比的遭遇战——
+林谷中心的一棵灵魂之树。奖励采用奥沙比 3.29 的版本，而非 3.13 的；也没有林谷种子祭坛（血统为 3.29 版本）。
 
-It was LocalExile's Legacy module `HarvestHeartOfTheGrove`, and is the same code. Path of Exile 3.29 has no Heart of the
-Grove, so it lives here now. The 3.29 Atlas passive of the same name and Oshabi through the Sacred Blossom are part of
-LocalExile and do not need this mod.
+它原是 LocalExile 的 Legacy 模块 `HarvestHeartOfTheGrove`，代码一致。流放之路 3.29 没有「林谷之心」，所以它现在住在这里。
+同名的 3.29 舆图天赋，以及经由「圣洁之花」触发的奥沙比，都是 LocalExile 自带内容，不需要本模组。
 
-## Turning it on
+## 开启方式
 
-It is a league's mod (`"leagues": "listed"`): it runs only in the leagues that list it, and no league lists it as it
-comes. After installing it, tick **Heart of the Grove** in a league's list in Waypoint's Leagues section, or add it in
-`data/league-modules.json` of your LocalExile:
+它是赛季模组（`"leagues": "listed"`）：只在列出它的赛季中运行，而默认没有任何赛季列出它。安装后，在 Waypoint
+的「联赛」区勾选某个赛季列表里的 **林谷之心**，或在你 LocalExile 的 `data/league-modules.json` 里加：
 
 ```json
 { "Standard": { "add": ["harvestheartofthegrove"] } }
 ```
 
-Then restart the servers: they read which leagues list a mod when they start.
+然后重启服务端：服务端在启动时读取各赛季列出的模组。
 
-A league that listed the old module (`Legacy/Content/HarvestHeartOfTheGrove` or `HarvestHeartOfTheGrove`) lists this mod:
-the id is the same in any case. The setting below moves with it, from `data/modules/HarvestHeartOfTheGrove.json` to
-`data/mods/harvestheartofthegrove.json`, at the first start.
+原先列过旧模块（`Legacy/Content/HarvestHeartOfTheGrove` 或 `HarvestHeartOfTheGrove`）的赛季会自动列出本模组：id 在任何情况下
+都相同。下方设置也会随之迁移，从 `data/modules/HarvestHeartOfTheGrove.json` 移到 `data/mods/harvestheartofthegrove.json`，
+在首次启动时完成。
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `chancePercent` | 2 | chance in percent that a map's Sacred Grove is the Heart of the Grove, before `map_harvest_chance_for_oshabi_+%` (3.13 called it very rare and published no rate) |
+| `chancePercent` | 2 | 地图的圣林成为「林谷之心」的百分比概率，在 `map_harvest_chance_for_oshabi_+%` 之前结算（3.13 称其「极为罕见」但未公布概率） |
 
-## LocalExile versions
+## LocalExile 版本
 
-Needs a LocalExile with league mods ([LocalExile #1588](https://github.com/LocalExile/LocalExile/pull/1588)): works with
-LocalExile v0.6.1-beta, v0.7.0-beta and v0.7.1-beta. While a LocalExile still has the Legacy module, that module runs and this mod waits
-("LocalExile has a module of that id").
+需要支持赛季模组的 LocalExile（[LocalExile #1588](https://github.com/LocalExile/LocalExile/pull/1588)）：兼容
+LocalExile v0.6.1-beta、v0.7.0-beta、v0.7.1-beta。若某个 LocalExile 仍带 Legacy 模块，则该模块运行、本模组等待
+（日志：「LocalExile has a module of that id」）。

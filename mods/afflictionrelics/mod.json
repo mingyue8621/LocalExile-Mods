@@ -1,7 +1,7 @@
 {
   "id": "afflictionrelics",
-  "name": "Affliction Relics",
-  "description": "Brings back Affliction's That Which Was Taken and Wildwood charms as natural drops (charm sockets come with the Wildwood Primalist).",
+  "name": "苦痛遗物",
+  "description": "把苦痛（Affliction）赛季的「That Which Was Taken」与荒野护符（Wildwood charm）恢复成自然掉落（护符插槽随荒野原始主义者一同提供）。",
   "author": "Gerden",
   "version": "1.0.3",
   "compatibleClientVersions": [

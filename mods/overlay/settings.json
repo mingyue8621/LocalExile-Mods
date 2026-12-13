@@ -4,36 +4,36 @@
     "allowGmActions": {
       "type": "bool",
       "default": true,
-      "label": "Allow console and help commands",
-      "description": "Overlay UI toggle for running slash commands from Console/Help and triggering Save now or packet counter resets. This does not restrict built-in server chat commands.",
+      "label": "允许控制台与帮助命令",
+      "description": "浮层界面上的开关，用于从控制台/帮助里执行斜杠命令、立即存档或重置封包计数。它不限制服务端内置的聊天命令。",
       "applies": "now"
     },
     "allowWorldTravel": {
       "type": "bool",
       "default": true,
-      "label": "Allow world travel and quest actions",
-      "description": "Overlay UI toggle for World / Travel area jumps, waypoint grants, and quest flags. This is not server-wide access control.",
+      "label": "允许传送与任务操作",
+      "description": "浮层界面上的开关，用于世界/传送的区域跳转、给传送点、任务标记。这不是服务端级别的权限控制。",
       "applies": "now"
     },
     "allowCharacterEdits": {
       "type": "bool",
       "default": true,
-      "label": "Allow character edits",
-      "description": "Overlay UI toggle for Character tab level, gold, passive refund points, and stat refresh controls. This is not server-wide access control.",
+      "label": "允许改角色",
+      "description": "浮层界面上的开关，用于角色页的等级、金币、天赋退还点与属性刷新。这不是服务端级别的权限控制。",
       "applies": "now"
     },
     "allowMinimapTeleport": {
       "type": "bool",
       "default": true,
-      "label": "Allow minimap teleport",
-      "description": "Overlay UI toggle for right-click teleporting on the walkable minimap. This is not server-wide access control.",
+      "label": "允许小地图传送",
+      "description": "浮层界面上的开关，用于在可行走小地图上右键传送。这不是服务端级别的权限控制。",
       "applies": "now"
     },
     "allowPacketCounters": {
       "type": "bool",
       "default": true,
-      "label": "Collect packet opcode counters",
-      "description": "Counts outgoing server-to-client opcodes while at least one overlay client is connected.",
+      "label": "收集封包操作码计数",
+      "description": "只要还有一个浮层客户端连着，就统计服务端发给客户端的操作码。",
       "applies": "now"
     },
     "syncIntervalMs": {
@@ -43,15 +43,15 @@
       "max": 5000,
       "step": 50,
       "unit": "ms",
-      "label": "Sync tick interval",
-      "description": "How often the server sends authoritative position and character sync ticks to connected overlay clients.",
+      "label": "同步节拍间隔",
+      "description": "服务端多久给连着的浮层客户端发一次权威坐标与角色同步。",
       "applies": "now"
     },
     "allowedAccounts": {
       "type": "text",
       "default": "",
-      "label": "Allowed accounts (optional CSV)",
-      "description": "Comma-separated account names allowed to use privileged overlay controls and cross-player snapshots (overlay UI filter only; does not restrict server chat). Leave blank to allow every account on a solo local server.",
+      "label": "允许的账号（可选，逗号分隔）",
+      "description": "允许使用特权浮层控件与跨玩家快照的账号名，逗号分隔（只是浮层界面的过滤，不限制服务端聊天）。留空表示单机本服允许所有账号。",
       "applies": "now"
     }
   }

@@ -1,11 +1,11 @@
-# Item Quantity
+# 物品数量
 
-More items from every kill, multiplied on top of the league's and other mods' quantity.
+每次击杀掉更多物品，倍数叠在联赛与其他模组的数量加成之上。
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `multiplier` | 10 | how many times as many items every kill drops (1 to 100) |
+| `multiplier` | 10 | 每次击杀掉落物品数量的倍数（1 到 100） |
 
-Off by default: `/mod_enable itemquantity` in game, or Waypoint's Mods section.
+默认关闭：游戏里用 `/mod_enable itemquantity`，或者在启动器的模组页打开。
 
-Works with: 1.1.8 works with LocalExile v0.4.3-beta, v0.5.0-beta, v0.5.1-beta, v0.5.2-beta, v0.6.0-beta, v0.6.1-beta, v0.7.0-beta and v0.7.1-beta (the same code as 1.1.2); 1.1.1 with v0.4.2-beta; 1.1.0 with v0.4.1-beta, the first with the one hook system (`GameEvents`). Its 1.0.x versions work with v0.2.0-beta to v0.4.0-beta; not v0.1.0-beta.
+兼容：1.1.8 适用 LocalExile v0.4.3-beta、v0.5.0-beta、v0.5.1-beta、v0.5.2-beta、v0.6.0-beta、v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta（与 1.1.2 同一份代码）；1.1.1 适用 v0.4.2-beta；1.1.0 适用 v0.4.1-beta，是第一个用单钩子系统（`GameEvents`）的版本。它的 1.0.x 版本适用 v0.2.0-beta 到 v0.4.0-beta；不适用 v0.1.0-beta。

@@ -4,20 +4,20 @@
     "magic": {
       "type": "bool",
       "default": true,
-      "label": "Magic items",
-      "description": "Magic items drop identified."
+      "label": "魔法物品",
+      "description": "魔法物品掉落时已鉴定。"
     },
     "rare": {
       "type": "bool",
       "default": true,
-      "label": "Rare items",
-      "description": "Rare items drop identified."
+      "label": "稀有物品",
+      "description": "稀有物品掉落时已鉴定。"
     },
     "unique": {
       "type": "bool",
       "default": true,
-      "label": "Unique items",
-      "description": "Unique items drop identified."
+      "label": "传奇物品",
+      "description": "传奇物品掉落时已鉴定。"
     }
   }
 }

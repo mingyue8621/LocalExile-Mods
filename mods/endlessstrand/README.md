@@ -1,35 +1,33 @@
-# Endless Strand
+# 无尽长滩
 
-A custom league for LocalExile: no campaign, one map (the Strand) from level 1 to 100. Every boss takes you one Depth
-deeper; deeper Strands hit harder and drop more. Picks (a boon for you, a curse for the monsters) stack until you die,
-every 5th pick is a Pact that brings a league mechanic (Breach, Ritual, Delirium...) into every Strand, the Strand Forge
-trades currency for one-Strand boosts, Endless runs chain zone after zone for a bank you lose on death, and Prestige
-starts you over at level 1 for a tree of permanent bonuses.
+给 LocalExile 做的一个自定义联赛：没有剧情，从 1 级到 100 级就一张图（长滩）。每个首领都把你往下带一层
+深度；越深的长滩打人越疼、掉得越多。每次选择（对你是个恩惠，对怪物是个诅咒）都会叠加，直到你死；每第 5 次
+选择是一个契约，把一种联赛机制（裂隙、仪式、迷乱……）带进每一张长滩；长滩熔炉用通货换单局加成；无尽跑
+一区接一区地连，攒一个死了就失去的存款；转世让你从 1 级重来，换一棵永久加成的天赋树。
 
-It brings its own league, **Endless Strand** (own characters and stash). Make a new character there.
+它自带一个联赛，**无尽长滩**（自己的角色与仓库）。去那里新建角色。
 
-## Needs
-- LocalExile **0.7.4-beta** with the `InstancePacks` hook and the league rules `GemVendorsFollowLevel`, `QuestRewardsAtAnyNpc`,
-  `AscendancyChoiceInHideout` (LocalExile pull request #2181), and the Smuggler's Cache fix (#2182).
-- LocalExile-ClientExtender (LECE) **1.6.0 or newer** for the windows (HUD, picks, Forge, Prestige, Endless, help).
-  Waypoint builds the client part with the mod. Without it the league still runs but you won't see them.
+## 需求
+- LocalExile **0.7.4-beta**，要带 `InstancePacks` 钩子，以及联赛规则 `GemVendorsFollowLevel`、`QuestRewardsAtAnyNpc`、
+  `AscendancyChoiceInHideout`（LocalExile 拉取请求 #2181），还有走私者宝箱的修复（#2182）。
+- LocalExile-ClientExtender（LECE）**1.6.0 或更新**，才有那些窗口（HUD、选择、熔炉、转世、无尽、帮助）。
+  启动器在构建模组时会一并构建客户端部分。没有它联赛照样跑，只是你看不到这些窗口。
 
-## Install
-1. Install Endless Strand from Waypoint's Browse panel.
-2. Restart all servers after installing, enabling or disabling the mod. The servers read league definitions at startup.
-3. Create a character in the Endless Strand league. A help window opens once per client plugin load; it stays on the `?` square.
+## 安装
+1. 在启动器的「浏览」页安装无尽长滩。
+2. 安装、启用或禁用模组后，重启所有服务端。服务端只在启动时读联赛定义。
+3. 在无尽长滩联赛里新建角色。每次客户端插件加载会弹出一次帮助窗口；之后它留在 `?` 那个格子里。
 
-## Commands
-`/strand` (status), `/strand next`, `/strand reroll`, `/strand endless`, `/strand endless stop`, `/forge`, `/pact`,
-`/rogue`. Developer commands are disabled. Developer builds also require a loopback connection for these commands.
+## 命令
+`/strand`（状态）、`/strand next`、`/strand reroll`、`/strand endless`、`/strand endless stop`、`/forge`、`/pact`、
+`/rogue`。开发者命令是关掉的。开发者构建里，这些命令还要求回环连接。
 
-## Saves
-Progress lives in `data/mods/endlessstrand/endlessstrand*.txt`. Records are keyed by character name and ID.
-Older name-only records are kept but no longer applied automatically, so a reused name cannot inherit someone else’s progress.
-Renaming a character starts a new progress record.
+## 存档
+进度在 `data/mods/endlessstrand/endlessstrand*.txt`。记录按角色名与 ID 一起索引。只有名字的旧记录会保留，
+但不再自动套用，这样重复用同一个名字不会继承别人的进度。改名会开一份新的进度记录。
 
-Remove passive jewels before retiring. Prestige moves equipped gear to a Life tab. The Forge spends from private
-personal stash tabs in your hideout. Empty Life and Endless Haul tabs remain yours to manage.
+退役前先把天赋珠宝取下来。转世会把身上的装备挪到「Life」页。熔炉从你藏身处的私人物品仓库页里花钱。
+空的 Life 与 Endless Haul 页仍然由你自己管。
 
-## Bugs and feedback
-Post in the Endless Strand forum thread with `logs/live-gateway.log`, your Depth, level and what you were doing.
+## 问题与反馈
+到无尽长滩的论坛帖里反馈，附上 `logs/live-gateway.log`、你的深度、等级，以及当时在做什么。

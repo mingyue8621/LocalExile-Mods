@@ -1,54 +1,50 @@
-# State Control
+# 状态控制
 
-> **Needs:** LocalExile 0.7.0-beta or newer (LocalExile #1170, #1172, `SetLevelAsync`, and `SetQuestFlagsAsync`).  
-> **Works with:** Works on its own.
+> **需要：** LocalExile 0.7.0-beta 或更新版本（LocalExile #1170、#1172，`SetLevelAsync` 与 `SetQuestFlagsAsync`）。  
+> **依赖：** 可独立运行。
 
-Chat commands for testing and practice: keep a character and the stash as they are, change anything, and put them back.
-Also: fill the stash's special tabs with everything they hold, add and remove tabs of any kind, empty the stash, and make
-a level 100 character of every ascendancy. (It was called Save States; the states it kept then still load.)
+用于测试与练习的聊天命令：保持角色与仓库原样，随便改动，再原样放回。此外还可以：把仓库各特殊页按上限填满、增删任意
+类型的页、清空仓库，以及为每个升华生成一个 100 级角色。（原名 Save States，那时保存的状态现在仍可读取。）
 
-Every command starts with `/scon`, State Control's own short prefix, so it does not clash with LocalExile's built-in `/state` or another mod's commands. A save has a name: one
-word of letters, digits, `_` and `-`. Without a name the save is called `default`. Saving under a name that is taken
-replaces that save.
+所有命令都以 `/scon`（状态控制的专属短前缀）开头，因此不会与 LocalExile 内置的 `/state` 或其它模组的命令冲突。存档有名字：
+一个由字母、数字、`_`、`-` 组成的词。不给名字时存档名为 `default`。用已存在的名字保存会覆盖该存档。
 
-| Command | Does |
+| 命令 | 作用 |
 |---|---|
-| `/scon save_character [name]` | Keeps the character you are playing as it is now under that name: level and experience, passives, every item it carries or wears, quests, waypoints. |
-| `/scon load_character [name]` | Puts the character saved under that name back as it was. If it is the one you are playing you return to the character selection; one that is in game on another client is left alone. |
-| `/scon saveall_characters [name]` | Keeps every character of the account as it is now, as one set under that name. |
-| `/scon loadall_characters [name]` | Puts every character of that set back. You return to the character selection if yours is among them. |
-| `/scon save_stash [name]` | Keeps every tab of this league's stash as it is now under that name. |
-| `/scon load_stash [name]` | Puts the stash saved under that name back. |
-| `/scon level <1-100>` | Sets this character's level. Its passive points follow: going up gives them, going down takes back the last passives allocated beyond the new total. |
-| `/scon pantheon` | Unlocks every Pantheon god with all its upgrades. |
-| `/scon rename_character <new name>` | Renames the character you play (3 to 23 letters, digits, `_` or `-`). You return to character selection, where it has its new name. Other mods' notes kept under the old name (Body Auras' picks) do not follow. |
-| `/scon undo_stash` | Puts the stash back as it was before the last `load_stash`, `clear_stash`, `remove_tab` or `organise_stash`. |
-| `/scon list` | The names of what is saved: characters, sets of characters and stashes. |
-| `/scon delete character \| set \| stash <name>` | Forgets one save. |
-| `/scon clear_stash confirm` | Empties every tab of this league's stash. The tabs themselves and the gold stay. |
-| `/scon fill_stash [amount]` | Fills each special tab with what it holds: `amount` (the `fillAmount` setting without it) in each slot of the Currency, Fragment, Essence, Divination, Delve, Blight and Delirium tabs, and one of each flask in its tab. Uniques go into the unique tab as they roll, and into two unique tabs it adds, `Unique worst rolls` and `Unique best rolls`, with every value at its worst or its best: the best is the highest number, or the lowest where less is better (damage taken, costs, requirements), as gm-commands' `/item_max` has it. Gems go into eight gem tabs it adds, named for what is in them: `Red gems`, `Red gems 20/20` (level 20, 20% quality), and the same for green, blue and white. What is already there stays. The Map, Breach and Ultimatum tabs are left alone: LocalExile does not show items in them yet. |
-| `/scon add_tab <type> [count] [name]` | Adds stash tabs of any kind to this league's stash: `normal`, `premium`, `quad`, `currency`, `map`, `fragment`, `essence`, `divination`, `unique`, `delve`, `blight`, `ultimatum`, `delirium`, `flask`, `gem`, `breach`; 1 to 50 at a time, named `name` (or the kind) with a number when there are several. `/scon add_tab list` shows the kinds. Folders are made in the stash itself: a tab's settings, Folder, Create New Folder. |
-| `/scon organise_stash confirm` | A clean stash in nine folders: Dump (3 quads), Armour, Weapons, Jewellery, Uniques (`Unique Copies` quad for spares), Currency & Crafting, Mapping, Gems, Flasks & Cards, and Projects (3 quads, 4 premium tabs). Every tab is named and coloured by its folder (folders have no colour of their own) and special tabs get their native stash affinities (pair with `stashqol`'s configurable custom affinities if desired for gear tabs). Special tabs are kept with what is in them; the items of your normal, premium and quad tabs go into the Dump tabs. `fresh` (`/scon organise_stash fresh confirm`) removes everything first, items too. `/scon undo_stash` puts the old stash back. `organize_stash` works too. |
-| `/scon remove_tab <name>` | Removes the tabs of that name, with what is in them. A Map or Unique tab's pages go with it; a folder's tabs move out of it. `/scon undo_stash` puts them back. |
-| `/scon remove_tab all confirm` | Removes every tab of this league's stash, with what is in them, and leaves one empty premium tab named `Stash`. `/scon undo_stash` puts them back. |
-| `/scon make_characters [campaign]` | Makes one level 100 character of each ascendancy on the account (21, so the account needs that many free places), named `<Ascendancy>_100`, with its class's start items, the passive points of the campaign's quests and all eight ascendancy points to spend. With `campaign` they stand at the end of the story instead: the quest flags of the game's own epilogue start state, every waypoint, in Karui Shores. |
+| `/scon save_character [name]` | 把当前角色的现状存为该名字：等级与经验、天赋、随身与身穿的每件物品、任务、传送点。 |
+| `/scon load_character [name]` | 把该名字下的角色还原成当时的样子。若正是你当前所玩的角色，你会回到角色选择界面；若该角色正在其它客户端上游戏，则不动它。 |
+| `/scon saveall_characters [name]` | 把账号下所有角色的现状作为一整套存为该名字。 |
+| `/scon loadall_characters [name]` | 把该整套中的所有角色还原。若其中包含你的角色，你会回到角色选择界面。 |
+| `/scon save_stash [name]` | 把本赛段仓库的每一页按现状存为该名字。 |
+| `/scon load_stash [name]` | 把该名字下的仓库还原。 |
+| `/scon level <1-100>` | 设置本角色等级。天赋点随之变化：升级即给点，降级会收回超出新总点数的最后分配的那些天赋。 |
+| `/scon pantheon` | 解锁全部万神殿之神及其所有升级。 |
+| `/scon rename_character <新名字>` | 重命名你所玩的角色（3–23 个字母、数字、`_` 或 `-`）。你会回到角色选择界面，角色已用新名字。其它模组以旧名字保存的记录（如「身体光环」的选择）不会跟随。 |
+| `/scon undo_stash` | 把仓库还原到上一次 `load_stash`、`clear_stash`、`remove_tab` 或 `organise_stash` 之前的状态。 |
+| `/scon list` | 列出已保存的存档名：角色、角色套装、仓库。 |
+| `/scon delete character \| set \| stash <name>` | 删除一个存档。 |
+| `/scon clear_stash confirm` | 清空本赛段仓库的每一页。页本身与金币保留。 |
+| `/scon fill_stash [amount]` | 按各页的上限填满：把 `amount`（不写则用 `fillAmount` 设置）放入通货、碎片、精华、命运、夺宝、凋灵、狂欢各页的每个格子，并在药剂页放入每种药剂一瓶。传奇按掷出结果进入传奇页，同时进入它新增的两个传奇页 `Unique worst rolls` 与 `Unique best rolls`，其中每个数值取最低或最高：最高即数值最大，越低越好的项（承受伤害、消耗、需求）则取最小，与 gm-commands 的 `/item_max` 一致。宝石进入它新增的八个宝石页，按内容命名：`Red gems`、`Red gems 20/20`（20 级、20% 品质），绿、蓝、白同理。已存在的东西保留。地图、裂隙、最后通牒三页不动：LocalExile 目前还不能在其中显示物品。 |
+| `/scon add_tab <type> [count] [name]` | 给本赛段仓库添加任意类型的页：`normal`、`premium`、`quad`、`currency`、`map`、`fragment`、`essence`、`divination`、`unique`、`delve`、`blight`、`ultimatum`、`delirium`、`flask`、`gem`、`breach`；一次 1–50 个，以 `name`（或类型名）命名，多个时带编号。`/scon add_tab list` 列出所有类型。文件夹在仓库内创建：页的设置 → 文件夹 → 新建文件夹。 |
+| `/scon organise_stash confirm` | 整理成九个文件夹的清爽仓库：暂存（3 个四分页）、护甲、武器、首饰、传奇（`Unique Copies` 四分页放重复件）、通货与制作、地图、宝石、药剂与卡片、工程（3 个四分页 + 4 个高级页）。每页按所属文件夹命名与上色（文件夹本身没有颜色），特殊页获得其原生仓库亲和（装备页可再配合 `stashqol` 的可配置自定义亲和）。特殊页连同其中物品保留；普通页、高级页与四分页中的物品移入暂存页。加 `fresh`（`/scon organise_stash fresh confirm`）会先清空一切，物品也清。`/scon undo_stash` 可还原旧仓库。写作 `organize_stash` 亦可。 |
+| `/scon remove_tab <name>` | 删除该名字的页及其中的物品。地图页或传奇页的分页随之删除；文件夹的页会移出该文件夹。`/scon undo_stash` 可还原。 |
+| `/scon remove_tab all confirm` | 删除本赛段仓库的所有页及其中的物品，只留一个名为 `Stash` 的空高级页。`/scon undo_stash` 可还原。 |
+| `/scon make_characters [campaign]` | 在账号下为每个升华生成一个 100 级角色（共 21 个，因此账号需要这么多空位），命名为 `<升华名>_100`，带本职业起始物品、剧情任务给予的天赋点，以及可自由分配的 8 点升华点。加 `campaign` 则它们站在剧情终点：游戏本体尾声初始状态的任务标记、全部传送点、位于卡鲁海岸。 |
 
-A state is kept in the save database, beside the saves, so it lasts across restarts. A loaded stash puts back only its
-tabs and their items: the league's gold, its quest flags (the trials every character shares) and other mods' data stay as
-they are now. The stash's change shows at once. What was saved before saves had names loads as `default`.
+状态保存在存档数据库中与存档并列，因此可跨重启保留。载入仓库只还原其页与页内物品：赛段金币、任务标记（所有角色共享
+的试炼）以及其它模组的数据都保持现状。仓库的变化会立刻显现。在存档有名字之前保存的内容以 `default` 载入。
 
-**Loading the character you play.** A character in game cannot be written over: its connection saves once more when it
-ends. Loading it therefore ends the connection, and the state goes in after that last save, at LocalExile's
-`CharacterAtRest` event, before you select the character again. When that last save fails, or the connection takes more
-than two minutes to end, the character is left as it is and the log says so: load it again.
+**载入你正在玩的角色。** 游戏中的角色无法被直接覆盖：其连接在结束时还会再存一次。因此载入它会先结束连接，并在那次
+最后保存之后、LocalExile 的 `CharacterAtRest` 事件处写入状态，然后你再重新选择该角色。若最后那次保存失败，或连接
+超过两分钟仍未结束，角色会保持原样，日志会说明：请再载入一次。
 
-## Settings
+## 设置
 
-| Setting | Default | Does |
+| 设置 | 默认 | 作用 |
 |---|---|---|
-| `fillAmount` | 1000 | How many of each item `/scon fill_stash` puts in a slot. |
-| `questPassivePoints` | 24 | The passive points `/scon make_characters` gives for the campaign's quests (22 from quests, 2 for killing the bandits). |
+| `fillAmount` | 1000 | `/scon fill_stash` 在每个格子放入的物品数量。 |
+| `questPassivePoints` | 24 | `/scon make_characters` 为剧情任务给予的天赋点（任务 22 点 + 击杀盗贼 2 点）。 |
 
-Works with LocalExile 0.7.0-beta and later (the player and stat-id core, `SetLevelAsync`, and `SetQuestFlagsAsync`). It uses the `CharacterAtRest` event
-([#1172](https://github.com/LocalExile/LocalExile/pull/1172)) and stash tab removal
-([#1170](https://github.com/LocalExile/LocalExile/pull/1170)), both in LocalExile's main.
+兼容 LocalExile 0.7.0-beta 及更新版本（玩家与属性 id 核心、`SetLevelAsync`、`SetQuestFlagsAsync`）。它使用
+`CharacterAtRest` 事件（[#1172](https://github.com/LocalExile/LocalExile/pull/1172)）与仓库页删除
+（[#1170](https://github.com/LocalExile/LocalExile/pull/1170)），二者均已合入 LocalExile 主干。

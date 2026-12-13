@@ -1,7 +1,7 @@
 {
   "id": "endlessstrand",
-  "name": "Endless Strand",
-  "description": "A league with no campaign: one map from level 1 to 100, picks that stack until you die, Pacts, a Forge, Endless runs and Prestige.",
+  "name": "无尽长滩",
+  "description": "没有剧情的联赛：从 1 级到 100 级就一张图，每次选择都叠加到你死为止，另有契约、熔炉、无尽跑与转世。",
   "author": "EveryDayEngineering",
   "version": "0.1.5",
   "compatibleClientVersions": [

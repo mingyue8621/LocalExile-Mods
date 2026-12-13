@@ -3,13 +3,13 @@
   "settings": {
     "host": {
       "type": "text", "default": "localexile-chat.duckdns.org", "minLength": 1,
-      "label": "Address",
-      "description": "The IP or host name of the chat server."
+      "label": "地址",
+      "description": "聊天服务器的 IP 或主机名。"
     },
     "port": {
       "type": "integer", "default": 6113, "min": 1, "max": 65535,
-      "label": "Port",
-      "description": "The port of the chat server."
+      "label": "端口",
+      "description": "聊天服务器的端口。"
     }
   }
 }

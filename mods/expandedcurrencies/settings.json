@@ -4,8 +4,8 @@
     "quickStash": {
       "type": "bool",
       "default": true,
-      "label": "Quick-stash routing",
-      "description": "Route Ctrl+Click and Ctrl+Shift+Click of registered currencies in your personal stash straight into Expanded Currencies."
+      "label": "快速入库",
+      "description": "个人仓库里 Ctrl+点击、Ctrl+Shift+点击已登记的通货时，直接送进扩展通货页。"
     },
     "keep": {
       "type": "list",
@@ -15,8 +15,8 @@
         "minLength": 1,
         "maxLength": 120
       },
-      "label": "Keep in inventory",
-      "description": "Currency display names left in your inventory during Expanded Currencies Deposit All."
+      "label": "留在背包",
+      "description": "点扩展通货的「全部存入」时，这些通货（按显示名）留在背包不存。"
     }
   }
 }

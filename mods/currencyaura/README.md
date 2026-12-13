@@ -1,56 +1,52 @@
-# Currency Aura
+# 通货光环
 
-Auto-loots currency around you while you play, the same way gold is picked up: walk near it and it goes into your
-inventory. That covers all stackable currency (orbs, scrolls, essences, fossils, oils, catalysts, splinters, Stacked
-Decks, Lifeforce ...) and, if you want them, divination cards, scarabs and the other fragments: Sacrifice and Mortal
-fragments, Shaper, Elder and Uber Elder fragments, Yriel's Key, crests, Timeless emblems, Simulacrum, Breachstones,
-Maven and other invitations, Reliquary Keys, Allflame Embers and Echoes.
+游玩时自动拾取身边的通货，和捡金币一样：走近它就进背包。覆盖所有可堆叠通货（宝珠、卷轴、精华、化石、油、
+催化剂、裂片、叠放牌堆、生命之力……），以及——如果你需要——命运卡、圣甲虫和其余碎片：献祭与凡躯碎片、塑界者、
+古神与终极古神碎片、伊瑞尔的钥匙、纹章、无量徽记、幻影、裂隙石、征服者与其它邀请函、圣物钥匙、全焰余烬与回响。
 
-- Gear, flasks, gems and maps are never picked up.
-- A stack is picked up only when all of it fits in your inventory, and an item that doesn't stack (a Breachstone, an
-  emblem, a key ...) only into a free cell; with a full inventory it stays on the ground.
-- Items left behind when you leave an area are picked up when you come back to it.
-- **Pickup delay** (on by default, 2 seconds): drops land and show their label and beam first, so you still see the big
-  ones, and go into your inventory after the delay. The timer starts when an item drops within about a screen of you
-  (60 cells), or when you first come that close to it. Turn it off to pick up at once.
-- In a party, items the loot allocation gives to another player are left for them.
-- Only your own or shared drops; items you dropped yourself stay where you put them.
+- 装备、药剂、宝石与地图永不被拾取。
+- 只有整叠都放得下时才会拾取；不可堆叠的物品（裂隙石、徽记、钥匙……）只放进空格；背包满时留在原地。
+- 离开区域时遗留的物品，回到该区域时会再被拾取。
+- **拾取延迟**（默认开启，2 秒）：掉落物先落地、显示名称与光柱，所以大件你依然看得见，延迟后才收进背包。计时从
+  物品落在你约一屏（60 格）内开始，或从你第一次走近它开始。关掉即立刻拾取。
+- 组队时，掉落分配判给其他玩家的物品会留给他们。
+- 只拾取你自己或共享的掉落；你自己丢下的物品会留在原处。
 
-Enable it with Waypoint or `/mod_enable currencyaura`.
+用 Waypoint 启用，或 `/mod_enable currencyaura`。
 
-## Chat commands
+## 聊天命令
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| `/currencyaura` | Shows the current settings |
-| `/currencyaura on` / `off` | Turns auto-loot on or off |
-| `/currencyaura radius <5-100>` | Sets the pickup radius in cells |
-| `/currencyaura delay on` / `off` | Pickup delay on or off |
-| `/currencyaura delay <seconds>` | Sets the delay (0.5 to 15 seconds) and turns it on |
-| `/currencyaura cards on` / `off` | Divination cards on or off |
-| `/currencyaura scarabs on` / `off` | Scarabs on or off |
-| `/currencyaura fragments on` / `off` | The other fragments and keys on or off |
-| `/currencyaura skip <item>` | Never picks up this item (exact name, e.g. `Scroll Fragment`) |
-| `/currencyaura unskip <item>` | Removes it from the never-pick-up list |
+| `/currencyaura` | 显示当前设置 |
+| `/currencyaura on` / `off` | 开/关自动拾取 |
+| `/currencyaura radius <5-100>` | 设置拾取半径（格） |
+| `/currencyaura delay on` / `off` | 开/关拾取延迟 |
+| `/currencyaura delay <秒>` | 设置延迟（0.5–15 秒）并开启 |
+| `/currencyaura cards on` / `off` | 开/关命运卡 |
+| `/currencyaura scarabs on` / `off` | 开/关圣甲虫 |
+| `/currencyaura fragments on` / `off` | 开/关其余碎片与钥匙 |
+| `/currencyaura skip <物品>` | 永不拾取该物品（精确名称，如 `Scroll Fragment`） |
+| `/currencyaura unskip <物品>` | 从永不拾取清单中移除 |
 
-The commands save the settings.
+命令会保存设置。
 
-## Settings
+## 设置
 
-Editable in Waypoint's Mods panel, or in `data/mods/currencyaura.json`:
+可在 Waypoint 的模组面板修改，或改 `data/mods/currencyaura.json`：
 
-| Setting | Default | What it does |
+| 设置 | 默认 | 作用 |
 |---|---|---|
-| Auto-loot on (`enabled`) | on | Picks up currency near you |
-| Pickup radius (`radius`) | 25 cells | 5 to 100; gold's own auto-loot reaches 15 |
-| Let me see drops first (`delay`) | on | Waits before picking an item up, so you see it drop first |
-| Pickup delay (`delaySeconds`) | 2 s | 0.5 to 15 seconds after the drop; shown while the delay is on |
-| Divination cards (`cards`) | on | Also picks up divination cards |
-| Scarabs (`scarabs`) | on | Also picks up scarabs |
-| Fragments and keys (`fragments`) | on | Also picks up the other fragments, Breachstones, emblems, invitations, keys, Allflame Embers and Echoes |
-| Never pick up (`skip`) | empty | Exact item names or metadata ids left on the ground |
+| 自动拾取（`enabled`） | 开 | 拾取身边的通货 |
+| 拾取半径（`radius`） | 25 格 | 5–100；金币自带的自动拾取范围是 15 |
+| 先让我看清掉落（`delay`） | 开 | 拾取前先等待，以便看清掉落过程 |
+| 拾取延迟（`delaySeconds`） | 2 秒 | 掉落后 0.5–15 秒；延迟开启时生效 |
+| 命运卡（`cards`） | 开 | 一并拾取命运卡 |
+| 圣甲虫（`scarabs`） | 开 | 一并拾取圣甲虫 |
+| 碎片与钥匙（`fragments`） | 开 | 一并拾取其余碎片、裂隙石、徽记、邀请函、钥匙、全焰余烬与回响 |
+| 永不拾取（`skip`） | 空 | 留在原地的精确物品名或 metadata id |
 
-## LocalExile versions
+## LocalExile 版本
 
-0.7.3-beta. Version 1.2.0 uses the party loot allocation (`InstanceGround.AllocatedToOther`) added in 0.7.3-beta;
-version 1.0.2 works with 0.6.0-beta to 0.7.1-beta.
+0.7.3-beta。1.2.0 版使用 0.7.3-beta 新增的组队掉落分配（`InstanceGround.AllocatedToOther`）；1.0.2 版兼容
+0.6.0-beta 至 0.7.1-beta。

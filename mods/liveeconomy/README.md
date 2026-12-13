@@ -1,41 +1,41 @@
-# Live Economy
+# 实时经济
 
-Faustus's Currency Exchange as a live market, at the prices of the official Path of Exile leagues. While this mod is on, it gets new
-prices once an hour from the LocalExile rates server. With no server in its settings, it gets them from GGG itself. Turn it off and the
-exchange keeps the last prices it got, until they are too old to trade at.
+把浮士德的通货兑换做成实时市场，价格取自官方的 Path of Exile 联赛。这个模组开着的时候，它每小时从 LocalExile 的
+汇率服务器取一次新价格。设置里不填服务器，它就直接从 GGG 取。关掉后，兑换处保留最后拿到的价格，直到那些价格旧到
+不能再交易为止。
 
-If the server cannot be reached, the last prices stay and the mod tries again five minutes later.
+服务器连不上时，最后一版价格留着，模组五分钟后重试。
 
-## Settings
+## 设置
 
-| Setting | Default | What it is |
+| 设置 | 默认 | 是什么 |
 |---|---|---|
-| Order slots | 20 | how many orders a player can have |
-| Prices in Standard | Standard | the official league the Standard league here trades at |
-| Prices in other leagues | Current league | the official league every other league here trades at, Hardcore among them |
-| Spread | ×1 | multiplies how far from the official price Faustus trades: 1% for the busiest items, up to 10% for the rarest |
-| Share of the market | 10% | how much of an item's official hourly trade Faustus offers in an hour; 0: no limit |
-| Patient orders | 100% | how much of the way from the buying price to the selling price an order fills with time; 50% leaves no profit from the spread; 0: none |
-| Patient order speed | ×1 | how much faster such orders fill: by default at most 5 minutes for the busiest items, 12 hours for the rarest |
-| Trading while away | 168 hours | how many hours away an order catches up on; 0: only the current hour |
-| Gold fee | ×1 | multiplies the gold an order pays |
-| Oldest rates | 7 days | rates older than this are not traded at |
-| Faustus speaks | on | he says a line when an order is placed or filled |
-| Server address | `localexile-chat.duckdns.org` | the rates server; empty: this mod gets the rates from GGG itself |
-| Server port | 6114 | its port; 0: the same |
-| History without a server | 168 hours | with no server, how many hours of GGG's digests to keep (advanced) |
+| 挂单数量 | 20 | 一名玩家能挂多少单 |
+| 标准联赛的价格 | 标准 | 本服的标准联赛按官方哪个联赛的价格交易 |
+| 其他联赛的价格 | 当前联赛 | 本服其他所有联赛（包括专家）按官方哪个联赛的价格交易 |
+| 价差 | ×1 | 浮士德成交价离官方价的倍数：最热闹的物品 1%，最稀有的到 10% |
+| 市场份额 | 10% | 浮士德每小时提供某件物品官方每小时成交量的多少；0：不限量 |
+| 耐心挂单 | 100% | 挂单随时间从买入价往卖出价走多少；50% 就赚不到价差；0：完全不走 |
+| 耐心挂单速度 | ×1 | 这类挂单成交快多少倍：默认最热闹的最多 5 分钟，最稀有的 12 小时 |
+| 离线期间的交易 | 168 小时 | 挂单补算多少小时的离线时间；0：只算当前小时 |
+| 金币费用 | ×1 | 挂单支付金币的倍数 |
+| 最旧汇率 | 7 天 | 比这更旧的汇率不参与交易 |
+| 浮士德说话 | 开 | 挂单或成交时他会说一句 |
+| 服务器地址 | `localexile-chat.duckdns.org` | 汇率服务器；留空：这个模组直接从 GGG 取 |
+| 服务器端口 | 6114 | 它的端口；0：同上 |
+| 不用服务器时的历史 | 168 小时 | 没有服务器时，保留 GGG 多少小时的摘要（高级） |
 
-The mod writes the current league's name into its own `settings.json`, for the label "Current league (Allflame)" in an editor.
+模组会把当前联赛的名字写进自己的 `settings.json`，这样在编辑器里「当前联赛（Allflame）」这个标签能显示名字。
 
-## Without a server
+## 不用服务器时
 
-With the address empty, the mod reads GGG's public digest (`https://web.poecdn.com/api/currency-exchange/<hour>`) from your machine: about 150 MB and 4 minutes the
-first time, then about 1 MB an hour. It keeps them in `data/liveeconomy/`, and the Gateway uses up to about 230 MB more memory while it reads them.
+地址留空时，模组从你自己的机器上读 GGG 的公开摘要（`https://web.poecdn.com/api/currency-exchange/<hour>`）：第一次约 150 MB、
+四分钟，之后每小时约 1 MB。它把这些存在 `data/liveeconomy/`，读的时候网关会多用最多约 230 MB 内存。
 
-## Chat commands
+## 聊天命令
 
-None. LocalExile's `/exchange` opens the window.
+无。用 LocalExile 的 `/exchange` 打开窗口。
 
-## LocalExile versions
+## LocalExile 版本
 
-1.1.8 works with LocalExile v0.4.3-beta, v0.5.0-beta, v0.5.1-beta, v0.5.2-beta, v0.6.0-beta, v0.6.1-beta, v0.7.0-beta and v0.7.1-beta (the same code as 1.1.2); 1.1.1 with v0.4.2-beta; 1.1.0 with v0.4.1-beta, the first with the one hook system (`GameEvents`). Its 1.0.x versions work with v0.2.1-beta to v0.4.0-beta. Needs a LocalExile with the Currency Exchange module (`ExchangeRateStore.Use`, `ExchangeRateStore.Publish`).
+1.1.8 适用 LocalExile v0.4.3-beta、v0.5.0-beta、v0.5.1-beta、v0.5.2-beta、v0.6.0-beta、v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta（与 1.1.2 同一份代码）；1.1.1 适用 v0.4.2-beta；1.1.0 适用 v0.4.1-beta，是第一个用单钩子系统（`GameEvents`）的版本。它的 1.0.x 版本适用 v0.2.1-beta 到 v0.4.0-beta。需要带通货兑换模块（`ExchangeRateStore.Use`、`ExchangeRateStore.Publish`）的 LocalExile。

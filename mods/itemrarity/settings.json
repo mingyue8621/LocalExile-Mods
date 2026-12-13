@@ -3,18 +3,18 @@
   "settings": {
     "magic": {
       "type": "number", "default": 10, "min": 1, "max": 100, "format": "multiplier",
-      "label": "Magic rarity",
-      "description": "How many times the chance of magic equipment from every kill."
+      "label": "魔法装备倍率",
+      "description": "每次击杀掉出魔法装备的概率倍数。"
     },
     "rare": {
       "type": "number", "default": 10, "min": 1, "max": 100, "format": "multiplier",
-      "label": "Rare rarity",
-      "description": "How many times the chance of rare equipment from every kill."
+      "label": "稀有装备倍率",
+      "description": "每次击杀掉出稀有装备的概率倍数。"
     },
     "unique": {
       "type": "number", "default": 10, "min": 1, "max": 100, "format": "multiplier",
-      "label": "Unique rarity",
-      "description": "How many times the chance of unique equipment from every kill."
+      "label": "传奇装备倍率",
+      "description": "每次击杀掉出传奇装备的概率倍数。"
     }
   }
 }

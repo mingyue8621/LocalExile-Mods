@@ -1,204 +1,183 @@
-# Forbidden Crafting
+# 禁断制作
 
-Crafting currencies for LocalExile 0.7.4-beta, built on Exciting Items' effects, Siphon Orb's transfer and the
-Necropolis league's haunted modifiers, the Settlers league's runesmithing enchantments and the Scourge league's modifiers:
+为 LocalExile 0.7.4-beta 做的制作通货，建立在「惊喜物品」的效果、虹吸宝珠的转移、亡者之城联赛的不散之魂词缀、
+拓荒联赛的符文锻造附魔与灾祸联赛的词缀之上：
 
-- **Forbidden Orb of Siphoning** (Siphon Orb by mrnamwen, as Forbidden Crafting's own orb, beside siphon-orb) moves an
-  explicit prefix or suffix from one magic or rare item to another through a **Charged Forbidden Orb of Siphoning**.
-- **Orb of Empowerment** empowers a random explicit modifier of a magic, rare or unique item.
-- **Orb of Awakening** adds a unique item's modifier as an extra implicit.
-- **Orb of Implicit Siphoning** moves an extra implicit to another item through a **Charged Orb of Implicit Siphoning**.
-- **Necropolis Orb** adds a random haunted modifier, like an Exalted Orb.
-- **Rune Orb** enchants a weapon with a random runesmithing enchantment.
-- **Scourge Orb** adds a random beneficial Scourge modifier to an item, in its own Scourge layer.
-- **Orb of Unique Siphoning** takes an explicit modifier out of a unique item into a **Charged Orb of Unique Siphoning**,
-  which adds it to a magic or rare item.
+- **禁断虹吸宝珠**（mrnamwen 的虹吸宝珠，作为禁断制作自带的宝珠，与 siphon-orb 并存）通过一颗**充能的禁断虹吸宝珠**，
+  把一条明文前缀或后缀从一件魔法/稀有物品挪到另一件。
+- **强化宝珠** 强化一件魔法、稀有或传奇物品上的一条随机明文词缀。
+- **觉醒宝珠** 把一条传奇物品的词缀加为额外的固定词缀。
+- **固定词缀虹吸宝珠** 通过一颗**充能的固定词缀虹吸宝珠**，把一条额外固定词缀挪到另一件物品上。
+- **亡者之城宝珠** 加一条随机的不散之魂词缀，像崇高石那样。
+- **符文宝珠** 给武器附上一条随机的符文锻造附魔。
+- **灾祸宝珠** 给物品加一条随机的有益灾祸词缀，放在它专属的灾祸层里。
+- **传奇虹吸宝珠** 从一件传奇物品里取走一条明文词缀装进**充能的传奇虹吸宝珠**，宝珠再把它加到一件魔法或稀有物品上。
 
-Siphoning requires items in your backpack or an open private personal stash tab. Items offered in trade are locked.
+虹吸要求物品在你的背包里，或者在一个打开的个人仓库页里。挂在交易里的物品是锁着的。
 
-## Forbidden Orb of Siphoning
+## 禁断虹吸宝珠
 
-Siphon Orb's transfer (`siphon-orb`, by mrnamwen) as Forbidden Crafting's own orbs. They are separate items, so
-Forbidden Crafting installs beside siphon-orb: each mod's orbs work on their own, and a Charged Orb works only with
-its own mod.
+虹吸宝珠的转移（`siphon-orb`，作者 mrnamwen）作为禁断制作自带的宝珠。它们是各自独立的物品，所以禁断制作能跟
+siphon-orb 并装：两个模组的宝珠各干各的，充能宝珠只跟自己那个模组的宝珠配套。
 
-1. **Forbidden Orb of Siphoning** on an identified, uncorrupted, unmirrored magic or rare item: choose one of its
-   explicit prefixes or suffixes (fractured ones are locked). It leaves the item into a **Charged Forbidden Orb of
-   Siphoning**.
-2. **Charged Forbidden Orb of Siphoning** on another magic or rare item: choose the explicit it replaces. Locked rows
-   say why: fractured, a modifier of the same group already there, the same modifier already there, or the
-   prefix/suffix caps (magic 1/1, rare 3/3, jewels 2/2; a prefix may replace a suffix while the caps allow it,
-   `siphonCrossSlot`).
-3. The modifier keeps its exact values, so an empowered one stays empowered (`siphonExactValues`).
+1. 对一件已鉴定、未腐化、非镜像的魔法或稀有物品使用**禁断虹吸宝珠**：选它的一条明文前缀或后缀（破碎的锁着）。
+   它离开那件物品，装进一颗**充能的禁断虹吸宝珠**。
+2. 对另一件魔法或稀有物品使用**充能的禁断虹吸宝珠**：选它要替换的那条明文。锁着的行会说明原因：破碎、同组的词缀
+   已经有了、同一条词缀已经有了，或者前缀/后缀上限（魔法 1/1、稀有 3/3、珠宝 2/2；在上限允许时前缀可以替换后缀，
+   见 `siphonCrossSlot`）。
+3. 词缀保留精确数值，所以被强化过的仍然是强化过的（`siphonExactValues`）。
 
-Modifiers the Orb of Unique Siphoning implanted are left to that orb: the Forbidden Orb of Siphoning neither takes nor
-replaces them. A choice is carried out only if the modifier is still on the item as it was. The window is the shared
-Forbidden Crafting picker; the chat fallback is `/fc pick N` and `/fc cancel`. Drops follow Siphon Orb: a weight in
-the currency pool (25), from area level 45, with its sources and monster rarities. With siphon-orb installed too, both
-mods' orbs drop: lower `siphonDropWeight` (or turn `siphonDrops` off) to keep the total as before.
-`docs/SIPHON_ORIGIN.md` says what came from the original and what was changed.
+传奇虹吸宝珠植入的词缀归那颗宝珠管：禁断虹吸宝珠既不取走也不替换它们。只有词缀还跟原来一样挂在物品上时，选择才
+会执行。窗口是禁断制作共用的选择器；聊天兜底是 `/fc pick N` 与 `/fc cancel`。掉落沿用虹吸宝珠：通货池里的权重（25），
+从区域等级 45 起，带自己的来源与怪物稀有度。如果也装了 siphon-orb，两个模组的宝珠都会掉：把 `siphonDropWeight`
+调低（或者关掉 `siphonDrops`），总量就跟以前一样。`docs/SIPHON_ORIGIN.md` 写了哪些来自原版、哪些改过。
 
-## Orb of Empowerment (0.2.0)
+## 强化宝珠（0.2.0）
 
-Right click the orb, then left click a magic, rare or unique item (not worn): one random explicit modifier gets every
-value times 1 + a percent from `empowermentPercent`, as Exciting Items' empowered modifier (its rounding, and its rule
-that a value which picks something, a fixed switch or a downside is never scaled). The new values are the modifier's
-own: they stay through relogs and restarts and move with the modifier through Siphon Orb.
-Since 0.5.8 a fixed +1 that counts something is scaled too, where Exciting Items leaves it: gem levels, additional
-projectiles, chains, pierces, curses, totems, traps, mines and minions allowed, and maximum charges (a negative one,
-such as -1 maximum Endurance Charges, stays out as a downside).
-Since 0.5.9 a granted skill's or support's shown level ("Grants Level 10 Enduring Cry Skill", "Socketed Gems are
-Supported by Level X") is never chosen: the game takes the level from the skill's data, so it would change nothing.
+右键宝珠，再左键一件魔法、稀有或传奇物品（不要穿着的）：一条随机明文词缀的每条数值都乘以 1 + `empowermentPercent`
+区间里取的百分比，效果与「惊喜物品」的强化词缀一致（同样的取整，同样不缩放「选定某个东西」的数值、固定开关或负面
+效果）。新数值属于词缀本身：重登、重启都在，用虹吸宝珠搬走也跟着走。
+从 0.5.8 起，计数类的固定 +1 也会被缩放，「惊喜物品」在那里是不缩放的：宝石等级、额外投射物、连锁、穿透、诅咒、
+图腾、陷阱、地雷与允许的召唤物数量，以及最大充能（负数那种，比如 -1 最大耐力球，作为负面效果不参与）。
+从 0.5.9 起，被授予技能或辅助的显示等级（「Grants Level 10 Enduring Cry Skill」、「Socketed Gems are Supported by
+Level X」）永远不会被选中：游戏是从技能数据里取等级的，改了也没用。
 
-- An item takes at most `empowermentMaxPerItem` empowered modifiers. A modifier counts as empowered when this orb did
-  it (kept in the item's data) or when a value is past what the modifier can roll (Exciting Items' drops).
-- No modifier is ever empowered twice. With `empowermentReroll` on, an item at the limit has one of this orb's
-  modifiers rerolled from its values before, never stacking.
-- Nothing is spent when the item cannot take it (no modifier to empower, at the limit, corrupted, unidentified, a
-  rarity that is off); the chat says why.
+- 一件物品最多带 `empowermentMaxPerItem` 条被强化的词缀。一条词缀算「被强化」，要么是这颗宝珠做的（记在物品数据里），
+  要么是某条数值超过了词缀自己能 roll 的上限（「惊喜物品」的掉落就是这样）。
+- 同一条词缀永远不会被强化两次。开着 `empowermentReroll` 时，到上限的物品会把它自己强化过的某一条按原数值重 roll，
+  绝不叠加。
+- 物品吃不下时不消耗任何东西（没有可强化的词缀、到了上限、已腐化、未鉴定、稀有度不在范围内）；聊天栏会说原因。
 
-## Orb of Awakening (0.3.0)
+## 觉醒宝珠（0.3.0）
 
-Right click the orb, then left click a magic, rare or unique piece of gear or jewel: it gets one unique item's
-modifier as an extra implicit. The pool is Exciting Items' (every unique's modifiers, built from the game's data), with
-its placement modes (`awakeningMode`: wild, thematic, sanity) and its weights (a modifier of a rarer unique comes up
-less often, by the live drop weights, NoMoreT0's included). A mechanical modifier works where LocalExile counts it
-from the modifier rather than the item: Mageblood's does on this release.
+右键宝珠，再左键一件魔法、稀有或传奇的装备或珠宝：它会拿到一条传奇物品的词缀作为额外固定词缀。词池是「惊喜物品」的
+（每件传奇的词缀，从游戏数据构建），带它的放置模式（`awakeningMode`：wild、thematic、sanity）与权重（越稀有的传奇
+词缀出现越少，按实时掉落权重算，含 NoMoreT0 的）。机械类词缀在 LocalExile 从词缀而不是从物品读它的地方才起作用：
+在这个发布版上法师之血的就是这种情况。
 
-- Explicits, the base's and the unique's own implicits, enchants and Crucible are never touched.
-- An item takes at most `awakeningMaxImplicits` extra implicits (Exciting Items' count too). At the limit the orb
-  replaces one of them, or refuses (`awakeningAtLimit`).
-- Like Exciting Items, a modifier only kinds of item the orb does not take have (a flask's) may land on any gear, where
-  it may do nothing.
-- Nothing is spent when the item cannot take it; the chat says why.
+- 明文、底子与传奇自带的固定词缀、附魔与熔炉树永远不会被动。
+- 一件物品最多带 `awakeningMaxImplicits` 条额外固定词缀（「惊喜物品」算的也计入）。到上限时宝珠会替换其中一条，或者
+  拒绝（`awakeningAtLimit`）。
+- 跟「惊喜物品」一样，只存在于宝珠不接受的物品类别上的词缀（比如药剂的）也可能落到任意装备上，在那里可能什么都不做。
+- 物品吃不下时不消耗任何东西；聊天栏会说原因。
 
-## Orb of Implicit Siphoning (0.4.0; picker window 0.5.0; icons 0.5.15)
+## 固定词缀虹吸宝珠（0.4.0；选择窗口 0.5.0；图标 0.5.15）
 
-1. Right click the orb, then left click an item (inventory or stash, not worn). The chat lists its extra implicits
-   (those Exciting Items or an Orb of Awakening added, or one moved here); `/fc pick <number>` siphons one, with its
-   values exactly, into a **Charged Orb of Implicit Siphoning** in the inventory. `/fc cancel` stops; nothing is spent.
-2. Right click the Charged Orb, then left click another item: the modifier becomes an extra implicit there. An item at
-   its limit (`implicitSiphoningMaxImplicits`) asks which extra implicit to replace (`/fc pick`).
+1. 右键宝珠，再左键一件物品（背包或仓库里，不要穿着的）。聊天栏会列出它的额外固定词缀（「惊喜物品」或觉醒宝珠加的，
+   或者挪到这里来的）；`/fc pick <编号>` 把其中一条连同精确数值吸进背包里一颗**充能的固定词缀虹吸宝珠**。`/fc cancel`
+   停下；不消耗任何东西。
+2. 右键充能宝珠，再左键另一件物品：那条词缀在那里变成额外固定词缀。物品到了上限（`implicitSiphoningMaxImplicits`）
+   时会问要替换哪一条额外固定词缀（`/fc pick`）。
 
-- No slot restriction: Mageblood's implicit goes on a rare Stygian Vise, a Headhunter or a ring. A modifier bound to a
-  kind of item gets a warning on another (it may do nothing there), never a refusal.
-- The orb, the item and the Charged Orb change in one save transaction. A pick finds the orb and the item again and
-  checks the chosen implicit is still there as it was; anything moved or changed means nothing is spent.
-- A waiting choice ends on leaving the area or the game. A Charged Orb keeps its modifier through relogs and restarts.
-- With the client half installed, the choice opens a picker window (Siphon Orb 1.1.1's, for implicits); the chat's
-  numbered list and `/fc pick` stay the fallback. The window closes on leaving an area and is forgotten on a disconnect.
-- `implicitSiphoningCoreImplicits` (off): easy mode, the orb also takes an item's own implicits. A target's own
-  implicits are never replaced.
+- 没有部位限制：法师之血的固定词缀可以上到稀有冥河腰带、猎首或戒指上。绑定某类物品的词缀落到别的类别上只会给个警告
+  （在那里可能不起作用），不会拒绝。
+- 宝珠、物品与充能宝珠在一次存档事务里一起改。选择时会重新找到宝珠与物品，并检查选中的固定词缀是否还跟原来一样；
+  被移动或改动过就不消耗任何东西。
+- 没做完的选择在离开区域或退出游戏时作废。充能宝珠的词缀重登、重启都在。
+- 装了客户端部分时会开一个选择窗口（虹吸宝珠 1.1.1 那个，改成管固定词缀）；聊天栏的编号列表与 `/fc pick` 仍然是兜底。
+  窗口在离开区域时关闭，断线时忘掉。
+- `implicitSiphoningCoreImplicits`（默认关）：简单模式，宝珠也能取物品自带的固定词缀。目标物品自带的固定词缀永远不会
+  被替换。
 
-A script mod with a client half (a `.datpatch.json`, item files, icons and `forbiddencrafting.Client.dll`, the picker
-window, built from `Client/` against LECE's client SDK): install it with Waypoint
-(**Mods → Install from folder…**) so the client gets the new items, then restart the game. Its datpatch is merged after
-Siphon Orb's, so Siphon Orb's appended rows keep their places.
+带客户端部分的脚本模组（一个 `.datpatch.json`、物品文件、图标与 `forbiddencrafting.Client.dll`，就是那个选择窗口，
+从 `Client/` 按 LECE 的客户端 SDK 构建）：用启动器安装（**模组 → 从文件夹安装…**），这样客户端才拿得到新物品，然后
+重启游戏。它的 datpatch 合在虹吸宝珠的后面，所以虹吸宝珠追加的行位置不变。
 
-## Necropolis Orb (0.5.2; icon 0.5.3)
+## 亡者之城宝珠（0.5.2；图标 0.5.3）
 
-Right click the orb, then left click a magic or rare helmet, body armour, gloves or boots with a free prefix or suffix
-(a magic item holds one of each, a rare the server's own limit): it gets one more explicit modifier, one of the
-Necropolis league's 51 haunted modifiers. The pool is read from the game's data (item modifiers with a spawn weight on a
-`necropolis_*` tag), with their own values, levels (not above the item level), families (never twice) and weights for
-each of the four kinds of item. Nothing else on the item changes.
+右键宝珠，再左键一件有空前缀或后缀的魔法/稀有 头盔、胸甲、手套或鞋子（魔法物品各有 1 个，稀有按服务端自己的上限）：
+它会多一条明文词缀，是亡者之城联赛 51 条不散之魂词缀之一。词池从游戏数据读（带 `necropolis_*` 标签的、有生成权重的
+物品词缀），带它们各自的数值、等级（不超过物品等级）、词缀族（绝不重复）以及四种物品类别各自的权重。物品上别的
+东西都不变。
 
-The modifiers the server does not run yet are left out by `necropolisExcluded` (all resistances, gem socket colour,
-the three "resistance cannot be penetrated", Arcane Surge on spending mana, accuracy per Dexterity) and so, until they
-are checked, are avoid ignite and avoid shock. The modifier is an ordinary explicit, so Orb of Empowerment and Siphon
-Orb take it like any other.
+服务端还没跑的那些词缀由 `necropolisExcluded` 排除（全抗、宝石孔色、三条「抗性不可穿透」、花费魔力时的奥术涌动、
+每点敏捷的命中），在核对之前「避免点燃」与「避免感电」也排除。这条词缀是普通的明文，所以强化宝珠与虹吸宝珠都能像对待
+其他词缀一样处理它。
 
-## Rune Orb (0.5.4; icon 0.5.5)
+## 符文宝珠（0.5.4；图标 0.5.5）
 
-Right click the orb, then left click a magic, rare or unique weapon: it gets one of the Settlers league's runesmithing
-enchantments (the game's `Village*` item modifiers) as an enchant, every one alike, with its own values. A second use
-replaces the enchant this orb gave; other enchants, the explicits, implicits, sockets and the Crucible tree stay.
-`runeMode` Classic keeps the league's rule that the two-handed variants and their one-handed counterparts go on their
-own kind of weapon; NoLimit puts any of them on any weapon. `runeExcluded` leaves out the enchantments the server does
-not run yet and the unverified ones (48 by default; 114 remain).
+右键宝珠，再左键一件魔法、稀有或传奇武器：它会拿到一条拓荒联赛的符文锻造附魔（游戏数据里的 `Village*` 物品词缀）
+作为附魔，每条等概率，带自己的数值。再用一次会替换掉这颗宝珠给的那条附魔；别的附魔、明文、固定词缀、孔位与熔炉树
+都不动。`runeMode` 选 Classic 就保留联赛规则：双手版本与对应的单手版本只上对应武器；NoLimit 则任何一条都能上任何武器。
+`runeExcluded` 排除服务端还没跑的附魔与未验证的那些（默认 48 条；剩 114 条）。
 
-## Scourge Orb (0.5.6; icon 0.5.7)
+## 灾祸宝珠（0.5.6；图标 0.5.7）
 
-Right click the orb, then left click a magic, rare or unique item: it gets one of the Scourge league's beneficial
-modifiers (the game's `HellscapeUpside*` item modifiers) in the item's own Scourge list, which the client shows as
-orange lines among the explicits. Its values are the league's own. The item is not corrupted, and its explicits,
-implicits, enchants, sockets and Crucible tree stay. The league's tiers follow the item level: tier 1 from 1, tier 2
-from 45, tiers 3 and 4 from 68.
+右键宝珠，再左键一件魔法、稀有或传奇物品：它会拿到一条灾祸联赛的有益词缀（游戏数据里的 `HellscapeUpside*` 物品词缀），
+放在物品自己的灾祸列表里，客户端会把它显示成明文之间的橙色行。数值是联赛自己的。物品不会被腐化，明文、固定词缀、
+附魔、孔位与熔炉树都不动。联赛的阶位按物品等级走：1 级起 T1，45 级起 T2，68 级起 T3 与 T4。
 
-- `scourgeMode` Classic rolls the league's modifiers for the item's kind by the league's weights. NoLimit rolls any of
-  them, by its own weight, on any equipment where it does something: a modifier with a local stat stays on the kind of
-  item it was made for (weapon, armour, shield …).
-- `scourgeMaxMods` (1-3) Scourge modifiers on one item; at the limit `scourgeAtLimit` rerolls one of them (or refuses).
-  No two of them share a modifier family.
-- `scourgeExcluded` leaves out the modifiers the server does not run yet and the unverified ones (90 by default; 826 remain).
-- With `empowermentScourge` the Orb of Empowerment may choose a Scourge modifier too.
+- `scourgeMode` 选 Classic 就按联赛权重 roll 该物品类别对应的联赛词缀。NoLimit 则按它自己的权重，roll 任意一条到任何
+  它能起作用的装备上：带本地数值的词缀仍留在它被制作出来的那类物品上（武器、护甲、盾……）。
+- `scourgeMaxMods`（1-3）一件物品上的灾祸词缀数；到上限时 `scourgeAtLimit` 重 roll 其中一条（或拒绝）。任意两条都不会
+  属于同一个词缀族。
+- `scourgeExcluded` 排除服务端还没跑的词缀与未验证的那些（默认 90 条；剩 826 条）。
+- 开了 `empowermentScourge`，强化宝珠也可以选一条灾祸词缀。
 
-## Orb of Unique Siphoning (0.5.10; auras and partly working modifiers left out 0.5.11, item auras and icons 0.5.12; picker window on a unique item 0.5.20; item names in it 0.5.21)
+## 传奇虹吸宝珠（0.5.10；0.5.11 排除光环与只部分生效的词缀，0.5.12 物品光环与图标；0.5.20 传奇怪物上的选择窗口；0.5.21 窗口里的物品名）
 
-Right click the orb, then left click an identified unique item (not corrupted or mirrored): choose one of its explicit
-modifiers in the picker window (or in chat). The modifier leaves the unique and goes, whole (every stat of it, its
-values as they are, an empowered one too), into a Charged Orb of Unique Siphoning. Right click the Charged Orb, then
-left click a magic or rare item: the modifier becomes one of its explicits, after the ones it has.
+右键宝珠，再左键一件已鉴定、未腐化、非镜像的传奇物品：在选择窗口（或聊天栏）里选它的一条明文词缀。那条词缀离开
+传奇，整条（它每一条属性、它现在的数值，强化过的也一样）进到一颗充能的传奇虹吸宝珠里。右键充能宝珠，再左键一件
+魔法或稀有物品：那条词缀成为它的一条明文，排在原有词缀之后。
 
-- A unique's modifier is neither a prefix nor a suffix: it takes no affix place, so a rare keeps its 3 + 3 affixes.
-  `uniqueSiphoningMaxMods` (1-3) unique modifiers fit on one item; at the limit `uniqueSiphoningAtLimit` lets you
-  choose the one it replaces (or refuses). Two modifiers of one modifier group never meet on an item.
-- `uniqueSiphoningMode` Classic: a modifier goes only on the kind of item it comes from: a weapon's on any weapon, a
-  belt's on belts and so on. NoLimit: on any equipment, except a modifier that works only on its own item (a local
-  stat, gems in its sockets, a slot like The Squire's off-hand), which keeps to its kind.
-- `uniqueSiphoningItems` the kinds of item that can take one.
-- `uniqueSiphoningExcluded` leaves out the modifiers the server does not run and the technical ones (sockets, indexes,
-  passive trees), the nearby auras and the partly working ones: 416 by default (0.5.12: the items' own auras too). Unique jewels, flasks and other items that are not equipment cannot be siphoned.
-- A moved modifier is an explicit like any other: Orb of Empowerment can empower it, and Siphon Orb can move it on
-  between magic and rare items.
+- 传奇的词缀既不是前缀也不是后缀：它不占词缀位，所以稀有物品仍然保留 3 + 3 条词缀。`uniqueSiphoningMaxMods`（1-3）
+  一件物品能带几条传奇词缀；到上限时 `uniqueSiphoningAtLimit` 让你选它要替换的那一条（或者拒绝）。同一词缀族的两条
+  永远不会在同一件物品上碰头。
+- `uniqueSiphoningMode` 选 Classic：词缀只能上到它来源的那类物品：武器的上任何武器，腰带的只上腰带，诸如此类。NoLimit：
+  任何装备都行，但只在自己物品上才起作用的词缀（本地数值、孔里的宝石、像侍从之盾的副手那样的槽位）仍限本类。
+- `uniqueSiphoningItems` 能接收它的物品类别。
+- `uniqueSiphoningExcluded` 排除服务端没跑的词缀、技术性的词缀（孔位、索引、天赋树）、附近光环，以及只部分生效的那些：
+  默认 416 条（0.5.12 起物品自带的光环也排除）。传奇珠宝、药剂和其他不是装备的物品不能被虹吸。
+- 搬过来的词缀就是普通明文：强化宝珠可以强化它，虹吸宝珠也能在魔法与稀有物品之间继续搬它。
 
-## Commands
+## 命令
 
-- `/fc pick <number>`, `/fc cancel`: answer an Orb of Implicit or Unique Siphoning's choice.
-- `/fc give <empowerment|awakening|siphoning|necropolis|rune|scourge|unique|siphon|all> [count]`: test currency in the inventory (`siphon`: Forbidden Orb of Siphoning, `siphoning`: Orb of Implicit Siphoning); only on a loopback connection while `allowGiveCommand` is on.
+- `/fc pick <编号>`、`/fc cancel`：回答固定词缀或传奇虹吸宝珠的选择。
+- `/fc give <empowerment|awakening|siphoning|necropolis|rune|scourge|unique|siphon|all> [数量]`：把测试通货放进背包
+  （`siphon` 是禁断虹吸宝珠，`siphoning` 是固定词缀虹吸宝珠）；只在回环连接、且 `allowGiveCommand` 开着时可用。
 
-## Settings
+## 设置
 
-| Setting | Default | Meaning |
+| 设置 | 默认 | 含义 |
 |---|---|---|
-| `enableEmpowerment`, `enableAwakening`, `enableImplicitSiphoning` | `true` | each currency drops and works |
-| `empowermentDropChance` | `0.0004` | chance per kill (times its item quantity), chest or strongbox: about 1 in 2,500 kills, 1 in 250 at ten times the item quantity |
-| `awakeningDropChance`, `implicitSiphoningDropChance` | `0.0004` | as above |
-| `*MinAreaLevel` | `1` | the lowest area level it drops in |
-| `empowermentPercent` | `200`-`1000` | how much stronger, picked in this range per use |
-| `empowermentMaxPerItem` | `1` | empowered modifiers an item can have |
-| `empowermentReroll` | `false` | at the limit, reroll one of the orb's modifiers instead of refusing |
-| `empowermentRarities` | magic, rare, unique | the items it works on |
-| `empowermentScourge` | `true` | the orb may also empower a Scourge modifier |
-| `awakeningMode` | `wild` | which unique modifiers fit an item (Exciting Items' modes) |
-| `awakeningRarityWeights` | `true` | rarer uniques' modifiers come up less often |
-| `awakeningMaxImplicits` | `1` | extra implicits an item can have (1-3) |
-| `awakeningAtLimit` | `replace` | at the limit: replace one, or refuse |
-| `awakeningRarities`, `awakeningItems` | all; gear and jewels | the items it works on |
-| `implicitSiphoningMaxImplicits` | `1` | extra implicits an item can have before the Charged Orb replaces one (1-3) |
-| `implicitSiphoningCoreImplicits` | `false` | easy mode: siphon an item's own implicits too |
-| `enableUniqueSiphoning` | `true` | Orb of Unique Siphoning drops and works |
-| `uniqueSiphoningDropChance`, `uniqueSiphoningMinAreaLevel` | `0.0004`, `1` | as the other orbs |
-| `uniqueSiphoningMode` | `classic` | Classic: on the modifier's own kind of item; NoLimit: anywhere, bound modifiers on their kind |
-| `uniqueSiphoningMaxMods`, `uniqueSiphoningAtLimit` | `1`, `replace` | unique modifiers on one item (1-3); at the limit choose one to replace, or refuse |
-| `uniqueSiphoningItems` | all equipment | the kinds of item that can take one |
-| `uniqueSiphoningExcluded` | 416 modifiers | never taken or implanted |
-| `enableSiphon` | `true` | Forbidden Orb of Siphoning drops and works |
-| `siphonDrops` | `true` | Forbidden Orbs of Siphoning drop |
-| `siphonDropWeight` | `25` | weight in the currency drop pool |
-| `siphonMinAreaLevel` / `siphonMaxAreaLevel` | `45` / `0` | area levels it drops in (0: no maximum) |
-| `siphonSources` | all five | monster kills, containers, strongboxes, boss bonus, map currency |
-| `siphonMonsterRarity` | all five | normal, magic, rare, unique, boss |
-| `siphonCrossSlot` | `true` | a stored prefix may replace a suffix (and back) within the caps |
-| `siphonExactValues` | `true` | exact values; off, rolled again in the modifier's range |
-| `allowGiveCommand` | `false` | `/fc give` works (a test tool; gm-commands gives items too) |
+| `enableEmpowerment`、`enableAwakening`、`enableImplicitSiphoning` | `true` | 各自的通货会掉也会用 |
+| `empowermentDropChance` | `0.0004` | 每次击杀（乘物品数量）、箱子或保险箱的概率：约 2500 次击杀一颗，物品数量 ×10 时 250 次一颗 |
+| `awakeningDropChance`、`implicitSiphoningDropChance` | `0.0004` | 同上 |
+| `*MinAreaLevel` | `1` | 能在多低的区域等级掉 |
+| `empowermentPercent` | `200`-`1000` | 强化多少，每次使用时在这个区间里取 |
+| `empowermentMaxPerItem` | `1` | 一件物品能带几条被强化的词缀 |
+| `empowermentReroll` | `false` | 到上限时重 roll 宝珠强化过的某一条，而不是拒绝 |
+| `empowermentRarities` | 魔法、稀有、传奇 | 它作用的物品 |
+| `empowermentScourge` | `true` | 宝珠也可以强化灾祸词缀 |
+| `awakeningMode` | `wild` | 哪些传奇词缀适合某件物品（「惊喜物品」的模式） |
+| `awakeningRarityWeights` | `true` | 越稀有的传奇词缀出现越少 |
+| `awakeningMaxImplicits` | `1` | 一件物品能带几条额外固定词缀（1-3） |
+| `awakeningAtLimit` | `replace` | 到上限时：替换一条，或者拒绝 |
+| `awakeningRarities`、`awakeningItems` | 全部；装备与珠宝 | 它作用的物品 |
+| `implicitSiphoningMaxImplicits` | `1` | 充能宝珠开始替换之前，一件物品能带几条额外固定词缀（1-3） |
+| `implicitSiphoningCoreImplicits` | `false` | 简单模式：也能虹吸物品自带的固定词缀 |
+| `enableUniqueSiphoning` | `true` | 传奇虹吸宝珠会掉也会用 |
+| `uniqueSiphoningDropChance`、`uniqueSiphoningMinAreaLevel` | `0.0004`、`1` | 与其他宝珠一样 |
+| `uniqueSiphoningMode` | `classic` | Classic：只上词缀所属的物品类别；NoLimit：任何地方，绑定词缀仍限本类 |
+| `uniqueSiphoningMaxMods`、`uniqueSiphoningAtLimit` | `1`、`replace` | 一件物品上的传奇词缀数（1-3）；到上限时选一条替换，或拒绝 |
+| `uniqueSiphoningItems` | 全部装备 | 能接收它的物品类别 |
+| `uniqueSiphoningExcluded` | 416 条词缀 | 永远不取走也不植入 |
+| `enableSiphon` | `true` | 禁断虹吸宝珠会掉也会用 |
+| `siphonDrops` | `true` | 禁断虹吸宝珠会掉 |
+| `siphonDropWeight` | `25` | 通货掉落池里的权重 |
+| `siphonMinAreaLevel` / `siphonMaxAreaLevel` | `45` / `0` | 掉落允许的区域等级（0：没有上限） |
+| `siphonSources` | 全部五项 | 怪物击杀、容器、保险箱、首领额外、地图通货 |
+| `siphonMonsterRarity` | 全部五项 | 普通、魔法、稀有、传奇、首领 |
+| `siphonCrossSlot` | `true` | 存下的前缀可以在上限内替换后缀（反过来也行） |
+| `siphonExactValues` | `true` | 保留精确数值；关掉则按词缀区间重 roll |
+| `allowGiveCommand` | `false` | `/fc give` 可用（测试工具；gm-commands 也能给物品） |
 
-Icons (see `docs/PROVENANCE.md`): since 0.5.15 every orb, Orbs of Siphoning and of Implicit Siphoning included, has its
-own icon, and since 0.5.17 the mod has its own image in Waypoint (`icon.png`), each generated with ChatGPT on Gerden's account and free to use; the mod holds no art of the game or of another mod.
+图标（见 `docs/PROVENANCE.md`）：从 0.5.15 起每颗宝珠（含虹吸宝珠与固定词缀虹吸宝珠）都有自己的图标，从 0.5.17 起模组在
+启动器里有自己的图（`icon.png`），每一个都是用 Gerden 的账号让 ChatGPT 生成的，可自由使用；模组里不含游戏或其他模组的
+美术资源。
 
-## License
+## 许可
 
-Apache License 2.0 (`LICENSE`). Built on two official LocalExile mods, both Apache-2.0: Orb of Siphoning by mrnamwen
-(the Orb of Siphoning, the picker window, the siphoning sessions) and Exciting Items by marshmellion (the Orbs of
-Empowerment and Awakening). Where every file and icon comes from: `docs/PROVENANCE.md`; see also `NOTICE`,
-`THIRD_PARTY_NOTICES.md` and `docs/SIPHON_ORIGIN.md`. The icons generated for Forbidden Crafting are free to use.
+Apache License 2.0（`LICENSE`）。建立在两个官方 LocalExile 模组之上，都是 Apache-2.0：mrnamwen 的虹吸宝珠（虹吸宝珠、
+选择窗口、虹吸会话）与 marshmellion 的惊喜物品（强化宝珠与觉醒宝珠）。每个文件与图标的来源见 `docs/PROVENANCE.md`；
+另见 `NOTICE`、`THIRD_PARTY_NOTICES.md` 与 `docs/SIPHON_ORIGIN.md`。为禁断制作生成的图标可自由使用。

@@ -1,54 +1,46 @@
-# Affliction Relics
+# 苦痛遗物
 
-Brings back two pieces of the Affliction league (3.23) as natural drops, through LocalExile's own mod API (no server
-change):
+把苦痛联赛（3.23）的两样东西以自然掉落的形式还回来，用 LocalExile 自己的模组 API 实现（不改服务端）：
 
-- **That Which Was Taken** (Crimson Jewel): four random Wildwood charm modifiers, one per group, tiers up to its item
-  level (the server's own roll), limited to 1. The server already gives it with The Light of Meaning from the King in
-  the Mists; this mod makes it also drop like any jewel unique, with its own weight.
-- **Wildwood charms** (Ursine, Lupine, Corvine): drop from kills, chests and strongboxes, always magic, with modifiers
-  from their attribute's pool, tiers up to their item level. By default they get one or two modifiers (one prefix
-  and/or one suffix): **an addition by this mod's author, not Affliction's rule**, which the `charmTwoModifiers`
-  setting turns off for one modifier, as in Affliction. They go in the
-  Wildwood Primalist's three Charm Sockets, which LocalExile already supports; `/wildwood` makes a character a
-  Primalist without the league's quests.
+- **That Which Was Taken**（深红珠宝）：随机四条荒野护符词缀，每组取一条，阶位到它的物品等级为止（用服务端自己的 roll），
+  限 1 颗。服务端本来就会让它从迷雾之王的「意义之光」里出；这个模组让它也能像其他珠宝传奇一样掉落，带自己的权重。
+- **荒野护符**（Ursine、Lupine、Corvine）：从击杀、箱子与保险箱里掉，永远是魔法品质，词缀来自它对应属性的词池，
+  阶位到它的物品等级为止。默认会带一到两条词缀（一条前缀和/或一条后缀）：**这是本模组作者加的，不是苦痛的规则**，
+  `charmTwoModifiers` 关掉就变成一条，与苦痛一致。它们插在荒野原始主义者的三个护符插槽里，LocalExile 本来就支持；
+  `/wildwood` 可以让角色不必做联赛任务就成为原始主义者。
 
-Works with LocalExile 0.7.3-beta. Depends on the Game module. Disabling the mod removes its overlays and hooks: That Which
-Was Taken is encounter-only again and charms stop dropping (items already found stay).
+适用 LocalExile 0.7.3-beta。依赖 Game 模块。禁用模组会撤掉它的覆盖与钩子：That Which Was Taken 回到只有遭遇战才出，
+护符也不再掉（已经捡到的保留）。
 
-## Chat commands
+## 聊天命令
 
-- `/afflictionrelics`: what is on, and That Which Was Taken's weight and whether it can drop at the current area level.
-- `/wildwood`: unlocks the Wildwood Primalist for the character (its Azmeri class flag and its four point flags) and opens
-  the game's own Descendancy class selector on it. After the area reloads, its tree has eight points of its own; the
-  three Charm Sockets take all eight. It takes the place of a Bloodline (one second ascendancy layer). Only the
-  Primalist's own flags are set. A character with another Wildwood class's flag (Warden or Voodoo Shaman, which
-  gm-commands' `/descendancy` gives) is refused until that class is cleared (`/descendancy none`). The choice is the
-  character's and stays when the mod is off.
-- `/wildwood remove`: leaves the Wildwood Primalist (its passives go; charms in its sockets go back to the inventory) and
-  takes its flags off again. Leave enough inventory space for the charms. With a full inventory the game keeps
-  them in inactive sockets until there is room on a later area load. If you closed the selector without choosing,
-  this command clears the Primalist unlock and keeps your current class.
+- `/afflictionrelics`：显示哪些开关开着、That Which Was Taken 的权重，以及在当前区域等级能不能掉。
+- `/wildwood`：给角色解锁荒野原始主义者（它的 Azmeri 职业标记与四个点数标记），并打开游戏自己的升华职业选择器。
+  区域重载之后，它的天赋树有自己独立的八点；三个护符插槽会吃掉全部八点。它占的是血脉（第二层升华）的位置。
+  只设原始主义者自己的标记。已经带着别的荒野职业标记（守望者或巫毒萨满，`gm-commands` 的 `/descendancy` 会给）
+  的角色会被拒绝，直到把那个职业清掉（`/descendancy none`）。这是角色的选择，模组关掉也保留。
+- `/wildwood remove`：离开荒野原始主义者（它的天赋点消失；插槽里的护符回到背包），并把标记摘掉。给护符留够背包空格。
+  背包满的时候，游戏会把它们保留在未激活的插槽里，等以后某次区域加载有空位再放。如果你是关掉选择器没选职业，
+  这条命令会清掉原始主义者的解锁，并保留你当前的职业。
 
-## Settings
+## 设置
 
-| Setting | Default | Meaning |
+| 设置 | 默认 | 含义 |
 |---|---|---|
-| `enableTWWT` | `true` | That Which Was Taken drops |
-| `twwtDropWeight` | `0.0605` | its weight among jewel uniques (game data T3; about 1.7% of jewel uniques) |
-| `twwtMinAreaLevel` | `0` | 0: the game data's floor (20); 68: areas of level 68 or higher |
-| `twwtDropChance` | `0.0002` | an extra chance of it per kill (times its item quantity), chest or strongbox: about 1 in 5,000 kills; 0 leaves only the jewel unique pool |
-| `enableCharms` | `true` | charms drop |
-| `charmDropRate` | `0.002` | chance per kill (times its item quantity), chest or strongbox |
-| `charmMinAreaLevel` | `0` | 0: everywhere; 68: areas of level 68 or higher |
-| `charmTwoModifiers` | `true` | **mod addition**: charms drop with one or two modifiers; off: one, as in Affliction |
-| `excludeInertModifiers` | `true` | the 9 charm modifiers whose stats the server does not implement yet (6 stats: Banner, Maim vs Blinded, Berserker rage, …) never roll on new charms, That Which Was Taken or with currency; items that have one keep it. Checked against LocalExile 0.7.3-beta and its main branch of 2026-12-11: four more charm modifiers (flask charges from enemies with ailments, Guardian's no charges, Link beam ailments, corpse life) roll and work from the LocalExile release after 0.7.3-beta; on 0.7.3-beta they roll but do nothing yet |
+| `enableTWWT` | `true` | That Which Was Taken 掉落 |
+| `twwtDropWeight` | `0.0605` | 它在珠宝传奇里的权重（游戏数据里的 T3；约占珠宝传奇的 1.7%） |
+| `twwtMinAreaLevel` | `0` | 0：用游戏数据的下限（20）；68：要求区域等级 68 以上 |
+| `twwtDropChance` | `0.0002` | 每次击杀（乘物品数量）、箱子或保险箱的额外掉率：约 5000 次击杀一颗；0 表示只走珠宝传奇池 |
+| `enableCharms` | `true` | 护符掉落 |
+| `charmDropRate` | `0.002` | 每次击杀（乘物品数量）、箱子或保险箱的概率 |
+| `charmMinAreaLevel` | `0` | 0：到处都掉；68：要求区域等级 68 以上 |
+| `charmTwoModifiers` | `true` | **本模组追加**：护符掉一到两条词缀；关：一条，与苦痛一致 |
+| `excludeInertModifiers` | `true` | 服务端还没实现其属性的 9 条护符词缀（6 种属性：Banner、Maim vs Blinded、狂战士怒气等）不会 roll 在新护符、That Which Was Taken 或通货上；已经带着的保留。按 LocalExile 0.7.3-beta 与它 2026-12-11 的主分支核对过：另有四条护符词缀（敌人有异常时给药剂充能、守卫不消耗充能、链接光束异常、尸体生命）在 0.7.3-beta 之后的发布版里能 roll 且生效；在 0.7.3-beta 上能 roll 但还没有效果 |
 
-The jewel weight redistributes existing unique drops. The extra chance adds drops and respects the level 20 floor.
-The three charm bases roll independently, each at one third of the configured rate. At 100% this averages one charm
-per roll before quantity scaling. A roll can give zero or multiple charms. Item rarity does not affect these rolls.
+珠宝权重是在重分配已有的传奇掉落。额外掉率是新增掉落，并遵守 20 级下限。三种护符底子各自独立 roll，分别按配置概率的
+三分之一。开到 100% 时，平均每次 roll 一枚护符（还没乘物品数量）。一次 roll 可能给零枚，也可能给多枚。物品稀有度不
+影响这些 roll。
 
-## Image
+## 图标
 
-`icon.png`, the mod's image in Waypoint, was generated with ChatGPT for this mod by its author, who claims no rights to it:
-anyone may use it.
+`icon.png` 是这个模组在启动器里的图，由作者用 ChatGPT 为本模组生成，作者不主张任何权利：谁都可以用。

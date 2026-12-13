@@ -1,11 +1,11 @@
-# Item Rarity
+# 物品稀有度
 
-A better chance of magic, rare and unique equipment from every kill, multiplied on top of the league's and other mods' rarity.
+每次击杀更容易掉出魔法、稀有与传奇装备，倍数叠在联赛与其他模组的稀有度加成之上。
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `multiplier` | 10 | how many times the chance of magic, rare and unique equipment (1 to 100) |
+| `multiplier` | 10 | 魔法、稀有与传奇装备出现概率的倍数（1 到 100） |
 
-Off by default: `/mod_enable itemrarity` in game, or Waypoint's Mods section.
+默认关闭：游戏里用 `/mod_enable itemrarity`，或者在启动器的模组页打开。
 
-Works with: 1.1.8 works with LocalExile v0.4.3-beta, v0.5.0-beta, v0.5.1-beta, v0.5.2-beta, v0.6.0-beta, v0.6.1-beta, v0.7.0-beta and v0.7.1-beta (the same code as 1.1.2); 1.1.1 with v0.4.2-beta; 1.1.0 with v0.4.1-beta, the first with the one hook system (`GameEvents`). Its 1.0.x versions work with v0.2.0-beta to v0.4.0-beta; not v0.1.0-beta.
+兼容：1.1.8 适用 LocalExile v0.4.3-beta、v0.5.0-beta、v0.5.1-beta、v0.5.2-beta、v0.6.0-beta、v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta（与 1.1.2 同一份代码）；1.1.1 适用 v0.4.2-beta；1.1.0 适用 v0.4.1-beta，是第一个用单钩子系统（`GameEvents`）的版本。它的 1.0.x 版本适用 v0.2.0-beta 到 v0.4.0-beta；不适用 v0.1.0-beta。

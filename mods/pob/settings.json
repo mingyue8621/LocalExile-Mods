@@ -3,15 +3,15 @@
   "settings": {
     "converterExecutable": {
       "type": "text", "default": "", "maxLength": 1024,
-      "label": "External converter executable",
-      "description": "Operator-installed converter path. Empty disables code conversion.",
+      "label": "外部转换器程序",
+      "description": "管理员装好的转换器路径。留空就不启用配置码转换。",
       "applies": "now"
     },
     "converterArguments": {
       "type": "list", "default": [], "maxItems": 32,
       "item": { "type": "text", "maxLength": 4096 },
-      "label": "External converter arguments",
-      "description": "Fixed argument list. Build codes are sent through stdin.",
+      "label": "外部转换器参数",
+      "description": "固定的参数表。配置码通过标准输入传进去。",
       "applies": "now"
     }
   }

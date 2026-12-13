@@ -1,38 +1,41 @@
-# In-Game Overlay (`overlay`)
+# 游戏内浮层（`overlay`）
 
-Dual-side Dear ImGui + ImPlot in-game overlay and shared **Mod-Tab Hub** for LocalExile, powered by **LocalExile-ClientExtender (LECE) 1.5.0+** on DirectX 12 (Windows) and Vulkan (Linux/Proton).
+给 LocalExile 做的双端 Dear ImGui + ImPlot 游戏内浮层，以及共享的**模组标签页中枢**，由 **LocalExile-ClientExtender
+（LECE）1.5.0+** 驱动，支持 DirectX 12（Windows）与 Vulkan（Linux/Proton）。
 
-Unmodified clients receive zero custom overlay packets and can still run `/overlay` in chat for a quick area/position summary.
+没有改装的客户端收不到任何自定义浮层封包，但仍然可以在聊天栏用 `/overlay` 看一份区域与坐标的简要摘要。
 
-## Hotkeys
+## 快捷键
 
-- **`Insert`** — Toggle overlay window open/closed (game input pauses only when the overlay wants mouse/keyboard; held keys always release cleanly)
-- **`Home`** — Capture snapshot bundle (`snapshots/<timestamp>/screen.png`, `state.txt`, `log.txt`)
-- **`Ctrl+P`** — Quick page/command palette
-- **`Ctrl+F`** — Focus active page filter box
-- **`Ctrl+PageUp` / `Ctrl+PageDown`** — Cycle sidebar pages
-- **`Escape`** — Close palette or cancel hotkey capture
+- **`Insert`** —— 开关浮层窗口（只有浮层需要鼠标/键盘时游戏输入才暂停；按住的键会干净地释放）
+- **`Home`** —— 抓取一份快照包（`snapshots/<时间戳>/screen.png`、`state.txt`、`log.txt`）
+- **`Ctrl+P`** —— 快速页/命令面板
+- **`Ctrl+F`** —— 聚焦当前页的过滤框
+- **`Ctrl+PageUp` / `Ctrl+PageDown`** —— 在侧栏各页之间切换
+- **`Escape`** —— 关闭面板或取消快捷键抓取
 
-## Pages
+## 页面
 
-- **PLAY:** `Status`, `Player` (`Overview`, `Stats` with 3 s change highlights, `Quest Flags`), `Entities`
-- **MODS:** Shared Mod-Tab Hub — any LECE 1.5.0+ mod calling `context.Game.Overlay.RegisterTab(...)` shows up here automatically without referencing this mod
-- **DEBUG:** `Console` (history Up/Down, Tab completion), `Help` (searchable auto-generated forms from `Program.CommandUsages()`, including `gm-commands`), `World / Travel`, `Character`, `Minimap` (chunked compressed server walkable grid, drag pan, wheel zoom, right-click teleport)
-- **RESEARCH:** `Sync` (client vs server position drift chart), `Timing` (frame ms, server tick ms, pkt/s chart), `Packets` (S→C opcode counters + notes saved to `packet_notes.tsv`), `Capture checklist` (built-in sample + `checklists/*.json`, bindable pass-through hotkeys, `markers.jsonl`, compact click-through HUD strip while overlay is hidden)
-- **Footer:** `Log` (merged native + managed ring), `Settings` (auto/manual UI scale, opaque background toggle, persisted to `overlay-settings.json` and `imgui.ini`)
+- **PLAY（游戏）：** `Status`（状态）、`Player`（玩家，含 `Overview` 概览、带 3 秒变动高亮的 `Stats` 属性、`Quest Flags` 任务标记）、`Entities`（实体）
+- **MODS（模组）：** 共享的模组标签页中枢 —— 任何调用 `context.Game.Overlay.RegisterTab(...)` 的 LECE 1.5.0+ 模组都会自动出现在这里，不需要引用本模组
+- **DEBUG（调试）：** `Console`（控制台，上下键翻历史、Tab 补全）、`Help`（从 `Program.CommandUsages()` 自动生成的可搜索表单，含 `gm-commands`）、`World / Travel`（世界/传送）、`Character`（角色）、`Minimap`（小地图：分块压缩的服务端可行走网格，拖动平移、滚轮缩放、右键传送）
+- **RESEARCH（研究）：** `Sync`（客户端与服务端坐标漂移图）、`Timing`（帧毫秒、服务端 tick 毫秒、每秒钟封包图）、`Packets`（S→C 操作码计数，笔记存到 `packet_notes.tsv`）、`Capture checklist`（抓包清单：内置样例 + `checklists/*.json`，可绑定的穿透快捷键、`markers.jsonl`，浮层隐藏时显示一条紧凑的穿透 HUD 条）
+- **页脚：** `Log`（日志：原生与管理端环形缓冲合并）、`Settings`（设置：自动/手动 UI 缩放、不透明背景开关，存到 `overlay-settings.json` 与 `imgui.ini`）
 
-## Server Permissions (`settings.json`)
+## 服务端权限（`settings.json`）
 
-Edit through Waypoint or `data/mods/overlay.json`:
+通过启动器改，或改 `data/mods/overlay.json`：
 
-- `allowGmActions` (default `true`)
-- `allowWorldTravel` (default `true`)
-- `allowCharacterEdits` (default `true`)
-- `allowMinimapTeleport` (default `true`)
-- `allowPacketCounters` (default `true`)
-- `syncIntervalMs` (`50..5000`, default `200`)
-- `allowedAccounts` (optional comma-separated allowlist; empty = all accounts for solo local play)
+- `allowGmActions`（默认 `true`）
+- `allowWorldTravel`（默认 `true`）
+- `allowCharacterEdits`（默认 `true`）
+- `allowMinimapTeleport`（默认 `true`）
+- `allowPacketCounters`（默认 `true`）
+- `syncIntervalMs`（`50..5000`，默认 `200`）
+- `allowedAccounts`（可选，逗号分隔的白名单；留空 = 单机本地玩时允许所有账号）
 
-## Opt-In Loopback Playtest Control
+## 可选的回环测试控制
 
-This mod opens **no** sockets. When launching the client with `LECE_CTL_PORT=<port>`, LECE itself hosts an authenticated `127.0.0.1` JSON control server and delegates `results`, `packets`, `drift`, `navigate`, and `cmd` actions to this mod via `IOverlayService.RegisterControlAction`.
+这个模组**不开**任何 socket。用 `LECE_CTL_PORT=<端口>` 启动客户端时，是 LECE 自己起一个带认证的 `127.0.0.1` JSON
+控制服务，并通过 `IOverlayService.RegisterControlAction` 把 `results`、`packets`、`drift`、`navigate` 与 `cmd`
+这些动作转给本模组。

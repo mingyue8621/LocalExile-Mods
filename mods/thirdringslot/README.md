@@ -1,15 +1,14 @@
-# Third Ring Slot
+# 第三戒指槽
 
-Gives every character the third ring slot — `enable_ring_slot_3`, the stat The Unseen Hand ascendancy passive grants —
-for every class and league, without taking the ascendancy.
+给所有角色开放第三个戒指槽——也就是「无形之手」升华天赋授予的 `enable_ring_slot_3` 属性——全职业、全赛季生效，
+且不需要点出该升华。
 
-Install with Waypoint or copy this folder into `Mods/Binaries/thirdringslot`, then `/mod_enable thirdringslot`. The
-server adds the stat whenever it rebuilds the character's stats (on login, an area change or a Gateway restart), and the
-client shows the third ring socket beside the two ring slots.
+用 Waypoint 安装，或把本文件夹复制到 `Mods/Binaries/thirdringslot`，然后 `/mod_enable thirdringslot`。服务端在每次
+重算角色属性时（登录、切换区域、Gateway 重启）补上该属性，客户端在两个戒指槽旁显示第三个戒指插槽。
 
-No chat commands and no settings; it changes no items, quests or client files.
+没有聊天命令，也没有设置项；它不改任何物品、任务或客户端文件。
 
-Take the ring out of the third slot before you disable or remove the mod: `/mod_disable thirdringslot` drops the stat, and
-the client closes the slot, so a ring left there is out of reach until the mod is enabled again.
+**停用或卸载本模组前，请先把第三槽里的戒指取出来**：`/mod_disable thirdringslot` 会撤掉该属性，客户端随之关闭该槽，
+届时留在里面的戒指就取不出来了，直到重新启用本模组。
 
-1.0.2 works with LocalExile v0.6.0-beta, v0.6.1-beta, v0.7.0-beta and v0.7.1-beta (the `uint` `Stat.*` API).
+1.0.2 兼容 LocalExile v0.6.0-beta、v0.6.1-beta、v0.7.0-beta、v0.7.1-beta（`uint` 版 `Stat.*` API）。

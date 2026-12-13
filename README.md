@@ -43,62 +43,62 @@ works with. The maintainers publish the releases of the mods in this repository.
 <!-- mods-table:start -->
 | Mod | What it does |
 |---|---|
-| [afflictionrelics](mods/afflictionrelics/) | Brings back Affliction's That Which Was Taken and Wildwood charms as natural drops (charm sockets come with the Wildwood Primalist). |
-| [autoidentify](mods/autoidentify/) | Magic, rare and unique items drop already identified; pick which rarities in the settings. |
-| [backpack](mods/backpack/) | An optional native 20-slot extra backpack for every character class. |
-| [cosmeticdrops](mods/cosmeticdrops/) | Locks microtransactions and hideouts until you earn them from kills and strongboxes across bosses, league encounters, and map tilesets (with configurable copies per unlock and /cosmetics tracking). |
+| [afflictionrelics](mods/afflictionrelics/) | 把苦痛（Affliction）赛季的「That Which Was Taken」与荒野护符（Wildwood charm）恢复成自然掉落（护符插槽随荒野原始主义者一同提供）。 |
+| [autoidentify](mods/autoidentify/) | 魔法、稀有与传奇物品掉出来就是已鉴定的；哪几种稀有度要这样，在设置里勾。 |
+| [backpack](mods/backpack/) | 每个职业都可以选装一个 20 格的原生额外背包。 |
+| [cosmeticdrops](mods/cosmeticdrops/) | 把微交易与藏身处锁起来，只能靠击杀和保险箱，从首领、联赛内容、地图地形组里一点点挣到手（每件解锁的份数可配，/cosmetics 可查进度）。 |
 | [crucible](mods/crucible/) | 把 3.21 熔炉联赛搬回来：区域内引导熔炉装置点亮武器与盾牌的天赋树，售卖加成奖励、晶簇与遗迹，以及泰坦之熔炉的合成台。另带可选 LECE 客户端插件，恢复原生熔炉弹窗、分支选择、经验预览条、长按引导、完成高亮与奥术洗点。 (a league's mod) |
 | [currencyaura](mods/currencyaura/) | 像金币一样自动拾取你身边的通货，命运卡、圣甲虫与裂片可选，还能设一个延迟，让你先看到掉落落地。半径可调，也能设永不拾取名单；装备、药剂和宝石永远留在地上。 |
 | [currencyloot](mods/currencyloot/) | 控制每次击杀掉什么通货：逐项设定数量、对哪些怪物生效，以及是否保留服务端自己的掉落。 |
 | [currencystack](mods/currencystack/) | 把每一种通货的堆叠上限提到 9999（可逐项调整），以后改数值只改这里的配置，不用再动服务端数据。 |
-| [deathrecap](mods/deathrecap/) | A Path of Exile 2 style Death Summary for PoE1: after you die, see how much damage you took and how fast, each damage type taken and mitigated with paired DoTs, numbered scrollable attackers, active ailments and debuffs, and the killing blow. Alt+D toggles the panel (LECE); /recap prints it in chat. Lightweight and tested on a live client for performance checks. |
+| [deathrecap](mods/deathrecap/) | 给 POE1 做了一套 POE2 风格的死亡总结：死后能看到一共吃了多少伤害、多快吃完，每种伤害类型各吃了多少、减免了多少，持续伤害成对列出；攻击者带编号可以滚动查看，还有当前异常状态与减益、以及致命一击。Alt+D 开关面板（需要 LECE）；/recap 在聊天栏打印。轻量，并在实机客户端上做过性能验证。 |
 | [deposit](mods/deposit/) | 站在仓库旁用 /deposit，一次把背包里的通货、碎片、命运卡、精华、宝石和药剂送进对应的特殊仓库页。可以选填哪些页、留哪些物品；装备永远留在背包里。 |
-| [dynamicweather](mods/dynamicweather/) | Adds configurable per-area chances for time-of-day lighting, global .env weather, and optional .ao particle weather layers with indoor/outdoor, biome, and hot/cold vibe coherence. |
-| [endlessstrand](mods/endlessstrand/) | A league with no campaign: one map from level 1 to 100, picks that stack until you die, Pacts, a Forge, Endless runs and Prestige. (a league's mod) |
+| [dynamicweather](mods/dynamicweather/) | 按区域配置时间/光照、全局 .env 天气，以及可选的 .ao 粒子天气层的出现概率，并兼顾室内/室外、地貌与冷热氛围的一致性。 |
+| [endlessstrand](mods/endlessstrand/) | 没有剧情的联赛：从 1 级到 100 级就一张图，每次选择都叠加到你死为止，另有契约、熔炉、无尽跑与转世。 (a league's mod) |
 | [equipmentfusion](mods/equipmentfusion/) | 为非武器装备自动套用皮肤转移来源的属性，并单独计算它自己的防御值。 |
 | [excitingitems](mods/excitingitems/) | 魔法、稀有、传奇掉落都有小概率带上这些效果：把某件传奇的词缀当成额外固定词缀、把已有词缀强化到原值的 1.1~2 倍、或者比本该有的多给一条词缀并破碎住它所在的半边（前缀或后缀）。三种效果可以同时落在一件物品上。 |
-| [expandedcurrencies](mods/expandedcurrencies/) | Adds a dynamic, mod-extensible Expanded Currencies stash panel for unspecialized vanilla currencies and custom mod orbs with quick-stash routing, optional LECE native UI, and /ec chat fallback. |
-| [fastcampaign](mods/fastcampaign/) | A faster campaign: 5x kill experience, +50% movement speed, and /fast lists the commands that skip ahead. |
-| [forbiddencrafting](mods/forbiddencrafting/) | Crafting currencies that move, empower and add modifiers, among them unique items' modifiers, Necropolis, runesmithing and Scourge modifiers, and a Forbidden Orb of Siphoning beside Siphon Orb. |
-| [globalchat](mods/globalchat/) | Talk to other LocalExile players: global, trade and whisper chat go through the LocalExile global chat server. |
-| [gm-commands](mods/gm-commands/) | The development and testing chat commands: teleport, items, monsters, experience, quest flags, test hits and protocol probes. |
+| [expandedcurrencies](mods/expandedcurrencies/) | 给那些没有专属仓库页的普通通货，以及各模组自造的宝珠，加一个可动态扩展的「扩展通货」仓库页：支持快速入库、可选 LECE 原生界面，没有 LECE 时用 /ec 命令。 |
+| [fastcampaign](mods/fastcampaign/) | 更快的剧情流程：击杀经验 5 倍、移速 +50%，/fast 会列出能跳关的那些命令。 |
+| [forbiddencrafting](mods/forbiddencrafting/) | 会移动、强化与增加词缀的通货，其中包括传奇物品的词缀、亡者之城、符文锻造与灾祸的词缀，以及在虹吸宝珠之外另加的一颗禁断虹吸宝珠。 |
+| [globalchat](mods/globalchat/) | 和其他 LocalExile 玩家说话：全局、交易与私聊都走 LocalExile 的聊天服务器。 |
+| [gm-commands](mods/gm-commands/) | 开发与测试用的聊天命令：传送、给物品、刷怪、经验、任务标记、测试命中与协议探测。 |
 | [gm-web](mods/gm-web/) | 在本机 http://127.0.0.1:6111/ 提供 GM 命令页面（只允许本机访问）：在浏览器里点一条命令，游戏内直接执行。每轮第一条指令前会先给存档拍一张快照；搜索除了区域、怪物、物品，也支持宝石与珠宝。 |
 | [gm-web-plus](mods/gm-web-plus/) | 在本机 http://127.0.0.1:6111/ 打开的 GM 命令面板（只允许本机访问）：第一条命令执行前先给存档拍一张快照，面板有 144 张双卡片，也能随时用 /fuse 手动快照。 |
 | [harvestheartofthegrove](mods/harvestheartofthegrove/) | 3.13 的圣林之心：地图的圣林里偶尔不是作物，而是奥沙比的遭遇战。 (a league's mod) |
 | [idols](mods/idols/) | 先祖菲西亚的神像：躺在神像仓里的物品带着地图词缀，会作用于你打开的每一张地图。另带可选 LECE 32 格神像棋盘。 (a league's mod) |
-| [itemquantity](mods/itemquantity/) | 10 times as many item drops from every kill. |
-| [itemrarity](mods/itemrarity/) | Magic, rare and unique equipment each drop more often, with a multiplier of its own. |
-| [liveeconomy](mods/liveeconomy/) | Faustus's Currency Exchange as a live market: the official Path of Exile leagues' prices, a spread, depth, and orders that fill with time. |
+| [itemquantity](mods/itemquantity/) | 每次击杀掉落的物品数量乘以 10。 |
+| [itemrarity](mods/itemrarity/) | 魔法、稀有与传奇装备各自提高出现率，倍率分开设置。 |
+| [liveeconomy](mods/liveeconomy/) | 把浮士德的通货兑换做成一个实时市场：官方 Path of Exile 联赛的价格、买卖价差、深度，以及会随时间成交的挂单。 |
 | [lootfilter](mods/lootfilter/) | 自带剑心（七档）、一乐（八档，小结巴音效）、文子（六档，物价版）三套物品过滤器，都已换算成本服 3.29 的客户端数据（3.30 专属的「Fated 命运装备」条件块已剔除，老版类名与通配写法已按 3.29 展开，客户端认不出的隐藏/退役物品也剔掉了——比如空类下的 Growing Wombgift、Hidden Items 类下的 Random XXX Idol，留着会让整份过滤器读取失败）。只把文件装进客户端的过滤器目录，不替角色选档、不写客户端配置：用哪一档由玩家在「选项 → 游戏 → 物品过滤器」里自己定，客户端记住，下次上线还是那一档。 |
 | [loottools](mods/loottools/) | 结合物品过滤器的整套拾取工具：掉落磁吸、范围拾取、地面掉落原子合并、物品过滤器快速重载，可选 LECE 悬浮窗与快捷键，另有 /loottools 聊天指令备用。 |
 | [lootweights](mods/lootweights/) | 调整掉落数量、稀有度、金币、地图、物品种类、地图里的命运卡与圣甲虫，以及单种通货、命运卡和圣甲虫的权重。 |
 | [mapdrop](mods/mapdrop/) | 控制每次击杀掉多少地图：按怪物稀有度给概率，掉落与当前地图同阶（或固定阶数），首领必掉。 |
 | [mercenaries326](mods/mercenaries326/) | 把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。 |
-| [minionsrebuffed](mods/minionsrebuffed/) | Boosts minion stats and Raise Spectre levels, restores Minion Damage Support bonuses, grants on-kill effects for owned kills and adds /spectre for normally restricted corpses. |
-| [namesmith](mods/namesmith/) | Gives rare drops and rare monsters rich thematic generated names (customizable in names.json) and lets you custom-name any item on your cursor with /rename. |
+| [minionsrebuffed](mods/minionsrebuffed/) | 提高召唤物属性与唤醒灵体等级，恢复「召唤物伤害辅助」的加成，把召唤物的击杀也算作你的击杀，并为通常召不起来的尸体加上 /spectre。 |
+| [namesmith](mods/namesmith/) | 给稀有掉落与稀有怪物起有主题的生成名字（可在 names.json 里自定），还能用 /rename 给鼠标上的任意物品起自定义名字。 |
 | [nessadevelopmenttabs](mods/nessadevelopmenttabs/) | 在列出这个模组的联赛里，奈莎会卖觉醒宝石、卓越宝石、地图、起源地图与传奇地图。 (a league's mod) |
-| [overlay](mods/overlay/) | Dear ImGui and ImPlot in-game overlay and shared Mod-Tab Hub powered by LECE 1.5.0+ (DX12 and Vulkan). Includes live Status, Player, Entities, Mod Tabs, Console, Help command forms, World/Travel, Character tools, interactive server walkable Minimap with right-click teleport, Sync drift and Timing charts, Packet counters, Capture Checklist with click-through HUD strip, Log, and Settings. Insert toggles; /overlay prints a chat summary without LECE. |
-| [petloot](mods/petloot/) | Worn pets collect selected currency with per-character filters and an immediate pause switch. |
+| [overlay](mods/overlay/) | 由 LECE 1.5.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。 |
+| [petloot](mods/petloot/) | 跟宠会替你捡指定的通货，可按角色分别配置，也有一个立即暂停的开关。 |
 | [phreciaascendancies](mods/phreciaascendancies/) | 先祖菲西亚的替换升华职业与菲西亚联赛（同时还需要神像模组）。 (a league's mod) |
-| [playerbots](mods/playerbots/) | Server-driven characters that play the campaign, visit the towns and can join a party, so a server feels lived in (a league's mod) |
+| [playerbots](mods/playerbots/) | 由服务端驱动的角色，会自己跑剧情、进城，也能加入队伍，让一个服看起来有人在玩。 (a league's mod) |
 | [playertitle](mods/playertitle/) | 在自己头顶显示称号，进游戏按角色的升华自动配：没升华是「初入江湖」，21 个升华分支各有专属称号，升华满 4 次升格为「剑光寒十九州」。位置、大小、透明度都能调，也能手选或游戏里 /title 换。角色进入游戏后才显示，退回角色选择界面自动收起。本地透明覆盖层实现：不写客户端文件、不注入进程，只有自己看得见。游戏要用窗口化或无边框窗口。 |
-| [pob](mods/pob/) | Preview and import a character build through a configured external PoB converter（提示已汉化） |
+| [pob](mods/pob/) | 通过管理员配置好的外部 PoB 转换器，预览并导入一份角色配置。 |
 | [prestige](mods/prestige/) | 找娜瓦莉让角色退隐安享，换一项永久加成或一笔金币，再带着已开通的传送点和《生平之书》重开新的一生。 (a league's mod) |
-| [qol](mods/qol/) | Quality-of-life actions with LECE in-game buttons and /qol chat commands: smart Deposit All (special tabs, affinities, named tabs, Chart Locker), stash-open leftmost/Shift-Currency tab defaults & auto-collapsed tab list, inventory/stash sort, Identify All (inventory, stash tab, and filter-shown ground loot via F4), Vendor Tab, 3-to-1 Map Upgrade, filter-aware Bring Loot (F5), Auto-Collect Gold, Auto-Remove Hidden Loot, Auto-Stash Currency/Fragments/Scarabs, scroll-free portal keybind, /qol recipes (unlock all Crafting Bench recipes), native pickup price popups (with Live Economy), Unique Copies overflow, and optional requirement toggles. |
+| [qol](mods/qol/) | 一堆体验优化动作，LECE 里有游戏内按钮，也能用 /qol 聊天命令：智能全部存入（专属页、亲和、命名页、图表柜）、开仓库默认最左页 / Shift 开通货页并自动收起页签、背包与仓库整理、全部鉴定（背包、仓库页，以及按 F4 过滤出的地面掉落）、交易页、3 合 1 地图升级、按过滤器拾取战利品（F5）、自动收金币、自动清除被过滤隐藏的掉落、自动存通货/碎片/圣甲虫、免卷轴的传送门快捷键、/qol recipes（解锁全部工艺台配方）、原生拾取价格弹窗（配合实时经济）、传奇副本溢出，以及可选的需求开关。 |
 | [siphon-orb](mods/siphon-orb/) | 新增「虹吸宝珠」与「充能虹吸宝珠」两种自制通货：带原生重组台风格的词缀选择界面（也可用 /siphon 指令），从一件魔法或稀有物品上偷走一条固定词缀，再赋到另一件物品上。 |
 | [skip-campaign](mods/skip-campaign/) | 在创建角色界面加入可选的「跳过剧情」开关（需 LECE，原 NativeMods），并提供 /skipcampaign 备用指令，让符合条件的角色直接进入卡鲁海岸开局，同时补齐剧情任务标记、天赋点书、奇塔弗惩罚、传送点、洗点与升华试炼。 |
 | [sockets](mods/sockets/) | 手动决定掉落装备的孔数与连接：孔数、几连都能设成区间随机或固定值，还能选只保底、只封顶，以及孔的颜色。 |
-| [spectremanager](mods/spectremanager/) | Remembers every spectre you raise, corpse-item spectres included, and lets you summon corpses with /spectres or manage your spectres from a window (Alt+L, needs LECE). |
+| [spectremanager](mods/spectremanager/) | 记住你招过的每一个灵体（用尸体物品招的也算），可以用 /spectres 召出尸体，也可以在窗口里管理（Alt+L，需要 LECE）。 |
 | [stashqol](mods/stashqol/) | 仓库与背包的便捷操作：一键存入、一键卖店、12×5 背包整理、地图三合一升阶、枯萎油液级联、正则洗点、Ctrl+Shift+右键批量堆叠、PoB 天赋自动分配，以及自定义仓库亲和。可选 LECE 原生界面，也可用 /stashqol 指令。 |
 | [statecontrol](mods/statecontrol/) | 一组 /scon 开头的聊天命令，用于测试和练习：具名存档与载入角色、整组角色和仓库（/scon save_character、load_character、saveall_characters、loadall_characters、save_stash、load_stash、undo_stash、list、delete），设置等级（/scon level），解锁万神殿（/scon pantheon），角色改名（/scon rename_character），管理仓库页（/scon clear_stash、fill_stash、add_tab、remove_tab、organise_stash），以及一键生成每个升华的 100 级角色（/scon make_characters）。 |
 | [survivors](mods/survivors/) | 幸存者联赛：在怪潮里活下来，技能自动施放，每次升级都能挑一项强化。 (a league's mod) |
 | [thirdringslot](mods/thirdringslot/) | 给每个角色开放第三个戒指位，也就是「无形之手」升华天赋原本给出的那个属性。 |
-| [toptieronly](mods/toptieronly/) | Forces currency-crafted and/or ground-dropped modifiers to roll the highest tier allowed by the item's Item Level, grants independent perfect numeric rolls for Currency, Ground Loot, Crafting Bench, Uniques, Implicits, and Sacred Orb / Ground Base Item Defence Percentile, and excludes Maps. |
+| [toptieronly](mods/toptieronly/) | 让通货制作和/或地面掉落的词缀都 roll 到物品等级允许的最高阶；通货、地面掉落、工艺台、传奇、固定词缀、圣化宝珠与地面底子防御百分位各自独立拉满数值；地图不参与。 |
 | [trainingdummy](mods/trainingdummy/) | 回藏身处时脚边会立一扇「训练场」的门，点进去四档木桩（普通/魔法/稀有/传奇）已经分四组摆好，打完点旁边的门回藏身处；聊天窗口每两秒报 DPS、累计伤害与命中次数，也支持 /dummy 命令。 |
-| [vaalgemmax](mods/vaalgemmax/) | Applies customizable guaranteed outcomes (Max Level +1, 23% Quality, Vaal variant) when corrupting a Skill Gem with a Vaal Orb. |
-| [waypoint-tools](mods/waypoint-tools/) | Lets Waypoint's tools reach the game without the client control bridge: the item crafter gives its items through it. |
+| [vaalgemmax](mods/vaalgemmax/) | 用瓦尔宝珠腐化技能宝石时，按设置给出保证的结果（等级上限 +1、23% 品质、瓦尔版本）。 |
+| [waypoint-tools](mods/waypoint-tools/) | 让启动器里的工具不必经过客户端控制桥就能接进游戏：物品制作器就是靠它把物品送进游戏的。 |
 | [we](mods/we/) | 用你指定的光环词缀做出一颗守望之眼或崇高愿景：独特外观与名字、满滚动，命令 /we 与 /sv。 |
-| [zoom](mods/zoom/) | A wider view in normal play: the camera stands further back, and /zoom sets how far. |
+| [zoom](mods/zoom/) | 平时看得更远：镜头拉远，/zoom 决定拉多远。 |
 <!-- mods-table:end -->
 
 ## Contributing

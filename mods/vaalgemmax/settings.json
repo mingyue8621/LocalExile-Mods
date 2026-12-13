@@ -4,26 +4,26 @@
     "enabled": {
       "type": "bool",
       "default": true,
-      "label": "Enabled",
-      "description": "Enables or disables custom Vaal Orb gem corruption overrides (/vgm_toggle)."
+      "label": "启用",
+      "description": "打开或关闭这条自定义的瓦尔腐化覆盖（/vgm_toggle）。"
     },
     "forceLevel21": {
       "type": "bool",
       "default": true,
-      "label": "Force Max Level +1 (Level 21)",
-      "description": "Sets the corrupted gem to its maximum level +1, such as Level 21 for standard gems (/vgm_lvl)."
+      "label": "强制等级上限 +1（21 级）",
+      "description": "把腐化后的宝石设成它的等级上限 +1，普通宝石就是 21 级（/vgm_lvl）。"
     },
     "forceQuality23": {
       "type": "bool",
       "default": true,
-      "label": "Force 23% Quality",
-      "description": "Sets the corrupted gem's quality to 23% when supported (/vgm_qual)."
+      "label": "强制 23% 品质",
+      "description": "腐化后把宝石品质设成 23%（只在支持时）（/vgm_qual）。"
     },
     "forceVaalVariant": {
       "type": "bool",
       "default": true,
-      "label": "Convert to Vaal Variant",
-      "description": "Converts the skill gem into its creatable Vaal variant when one exists in the game (/vgm_vaal)."
+      "label": "转成瓦尔版本",
+      "description": "游戏里存在对应瓦尔技能时，把技能宝石转成那个瓦尔版本（/vgm_vaal）。"
     }
   }
 }

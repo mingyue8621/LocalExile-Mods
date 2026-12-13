@@ -1,20 +1,18 @@
-# Extra Backpack
+# 额外背包
 
-An opt-in 4×5 native extra backpack for every class and league. It uses the client's retained Wildwood Rucksack
-interface; it does not grant an ascendancy, spend passive points or require a Wildwood quest. No client files change.
+所有职业、所有联赛都能选装的一个 4×5 原生额外背包。它用的是客户端里现成的荒野帆布包界面；不给你升华、
+不花天赋点、也不需要做过荒野任务。不改任何客户端文件。
 
-Install with Waypoint or copy this folder into `Mods/Binaries/backpack`. Enable with `/mod_enable backpack`, then press
-`I`: the extra grid appears to the left of the normal inventory, without relogging. Use the normal item pickup,
-placement, stacking and splitting controls. The grid accepts equipment, gems, currency and other ordinary inventory
-items, with their original footprints and stack limits. Contents belong to the character and survive area changes
-and restarts. No backpack items count as equipped items.
+用启动器安装，或者把这个文件夹拷到 `Mods/Binaries/backpack`。用 `/mod_enable backpack` 打开，然后按 `I`：
+额外格子出现在普通背包左边，不用重登。拾取、摆放、堆叠和拆分都用普通物品那套操作。格子里能放装备、宝石、
+通货和其他普通背包物品，占位与堆叠上限都跟原版一样。里面的东西属于这个角色，换区域和重启都还在。
+额外背包里的物品不算已装备的物品。
 
-`/mod_disable backpack` stops new deposits. When it still contains items, the grid stays visible in recovery mode:
-take the items out, and the empty grid disappears. Re-enabling restores deposits immediately. The same recovery
-applies after uninstalling the mod, so saved items are not hidden. This protection is provided by the companion
-LocalExile change, even when the mod is gone. No scripts or background tasks remain running after unload.
+`/mod_disable backpack` 会停止新的存入。如果里面还有东西，格子会以恢复模式继续显示：把东西取出来，空格子
+就消失。重新打开立刻恢复存入。卸载模组之后也是同样的恢复逻辑，所以存下的东西不会被藏起来。这条保护由
+LocalExile 的配套改动提供，模组被删掉也仍然有效。卸载后不留下任何脚本或后台任务。
 
-1.0.7 works with LocalExile v0.6.0-beta, v0.6.1-beta, v0.7.0-beta and v0.7.1-beta (the same code as 1.0.4); 1.0.4 requires LocalExile v0.6.0-beta (uint `Stat.*` API); 1.0.3 requires LocalExile v0.5.1-beta or v0.5.2-beta, the first release with [#769](https://github.com/LocalExile/LocalExile/pull/769): the hot toggle and withdrawal recovery.
+1.0.7 适用 LocalExile v0.6.0-beta、v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta（与 1.0.4 同一份代码）；1.0.4 需要 LocalExile v0.6.0-beta（uint 版 `Stat.*` API）；1.0.3 需要 LocalExile v0.5.1-beta 或 v0.5.2-beta，那是第一个带 [#769](https://github.com/LocalExile/LocalExile/pull/769) 的版本：热开关与取回恢复。
 
-The normal inventory remains the default destination for pickups. This mod adds no automatic pickup or automatic
-transfer to the extra grid. Pet Loot's item filters and pickup controls remain independent.
+普通背包仍然是拾取的默认去处。这个模组不提供自动拾取，也不自动往额外背包里转东西。宠物拾取自己的物品
+过滤与拾取控制仍然是独立的。

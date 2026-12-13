@@ -4,146 +4,146 @@
     "enabled": {
       "type": "bool",
       "default": true,
-      "label": "Dynamic Weather & Time on",
-      "description": "Master toggle. When off, every area uses its default lighting and weather."
+      "label": "开启动态天气与时间",
+      "description": "总开关。关掉时每个区域都用它自己默认的光照与天气。"
     },
     "defaultArea": {
       "type": "group",
-      "label": "Vanilla area default chance",
+      "label": "原版区域保持原样的概率",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Enable chance to keep area default",
-          "description": "When on, each new instance first rolls this chance to keep the area completely untouched (no time, weather, or particle changes)."
+          "label": "启用「保持区域原样」的概率",
+          "description": "打开后，每个新实例先 roll 这个概率，中了就完全不动这个区域（时间、天气、粒子都不改）。"
         },
         "chancePct": {
           "type": "integer",
           "default": 35,
           "min": 0,
           "max": 100,
-          "label": "Chance to keep default area setting (%)",
-          "description": "Percentage chance (0-100) that nothing changes in the area when 'Enable chance to keep area default' is on."
+          "label": "保持默认区域的概率（%）",
+          "description": "「启用保持区域原样」打开时，区域里什么都不改的百分比概率（0-100）。"
         }
       }
     },
     "where": {
       "type": "group",
-      "label": "Where changes apply",
+      "label": "改动生效的地方",
       "settings": {
         "maps": {
           "type": "bool",
           "default": true,
-          "label": "Endgame Maps & Pinnacles",
-          "description": "Roll time and weather in map and endgame areas."
+          "label": "终局地图与巅峰",
+          "description": "在地图与终局区域 roll 时间与天气。"
         },
         "campaign": {
           "type": "bool",
           "default": true,
-          "label": "Campaign & Side Areas",
-          "description": "Roll time and weather in campaign zones, Vaal side areas, Labyrinth, etc."
+          "label": "剧情与支线区域",
+          "description": "在剧情区域、瓦尔支线、迷宫等地方 roll 时间与天气。"
         },
         "towns": {
           "type": "bool",
           "default": false,
-          "label": "Towns",
-          "description": "Also roll time and weather in town instances."
+          "label": "城镇",
+          "description": "城镇实例里也 roll 时间与天气。"
         },
         "hideouts": {
           "type": "bool",
           "default": false,
-          "label": "Hideouts",
-          "description": "Also roll time and weather in hideouts."
+          "label": "藏身处",
+          "description": "藏身处里也 roll 时间与天气。"
         }
       }
     },
     "timeOfDay": {
       "type": "group",
-      "label": "Time of Day & Lighting (.env)",
+      "label": "时间与光照（.env）",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Roll time of day / lighting",
-          "description": "Changes sun angle, sky hue, ambient light, and color grading."
+          "label": "roll 时间 / 光照",
+          "description": "改变太阳角度、天空色相、环境光与色调分级。"
         },
         "chancePct": {
           "type": "integer",
           "default": 65,
           "min": 0,
           "max": 100,
-          "label": "Chance to change time of day (%)",
-          "description": "Chance (0-100) to apply a time-of-day/lighting preset when an area does not keep its default."
+          "label": "改变时间的概率（%）",
+          "description": "区域没有保持原样时，套用某个时间/光照预设的概率（0-100）。"
         },
         "dayWeight": {
           "type": "integer",
           "default": 35,
           "min": 0,
           "max": 500,
-          "label": "Daytime weight",
-          "description": "Relative weight for bright/clear daytime lighting presets."
+          "label": "白天权重",
+          "description": "明亮/晴朗白天光照预设的相对权重。"
         },
         "dawnDuskWeight": {
           "type": "integer",
           "default": 35,
           "min": 0,
           "max": 500,
-          "label": "Sunrise / Sunset / Evening weight",
-          "description": "Relative weight for dawn, golden sunset, and dusk lighting presets."
+          "label": "日出 / 日落 / 黄昏权重",
+          "description": "黎明、金色落日与黄昏光照预设的相对权重。"
         },
         "nightWeight": {
           "type": "integer",
           "default": 18,
           "min": 0,
           "max": 500,
-          "label": "Night / Moonlight weight",
-          "description": "Relative weight for starry night, moonlit, and dark twilight presets."
+          "label": "夜晚 / 月光权重",
+          "description": "星空、月光与昏暗暮色预设的相对权重。"
         },
         "specialHueWeight": {
           "type": "integer",
           "default": 12,
           "min": 0,
           "max": 500,
-          "label": "Special Hue (Eclipse / Scourge / Celestial) weight",
-          "description": "Relative weight for dramatic hue presets like Solaris/Lunaris Eclipse, Cosmic, or Scourge tints."
+          "label": "特殊色调（日食 / 灾祸 / 天界）权重",
+          "description": "日神/月神日食、宇宙、灾祸色调这类强烈色相预设的相对权重。"
         }
       }
     },
     "weather": {
       "type": "group",
-      "label": "Global Weather (.env)",
+      "label": "全局天气（.env）",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Roll .env weather",
-          "description": "Changes global area weather using PoE environment presets (storms, snow, mist, embers, blood rain, overcast)."
+          "label": "roll .env 天气",
+          "description": "用 PoE 的环境预设改变区域全局天气（暴雨、雪、雾、余烬、血雨、阴天）。"
         },
         "chancePct": {
           "type": "integer",
           "default": 45,
           "min": 0,
           "max": 100,
-          "label": "Chance for weather (%)",
-          "description": "Chance (0-100) for weather to appear (also governs the combined weather pool when .ao particles use 'countAsWeather')."
+          "label": "出天气的概率（%）",
+          "description": "出现天气的概率（0-100）；当 .ao 粒子用 countAsWeather 时，它也管合并后的天气池。"
         },
         "overlaysOnly": {
           "type": "bool",
           "default": true,
-          "label": "Pure weather overlays only (keep area music, avoid stalls)",
-          "description": "When on (recommended), restricts .env weather to lightweight overlay environments (Bismuth/Karui/Hellscape/Mist) and skips heavy full-zone rain/fog .env loads."
+          "label": "只用纯天气叠加层（保留区域音乐，避免卡顿）",
+          "description": "打开（推荐）时，把 .env 天气限定在轻量叠加环境（Bismuth/Karui/Hellscape/Mist），跳过整区雨雾这种重的 .env 加载。"
         }
       }
     },
     "aoParticles": {
       "type": "group",
-      "label": "Hideout / Ambient Particle Layer (.ao)",
+      "label": "藏身处 / 环境粒子层（.ao）",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Enable .ao particle effects",
-          "description": "Spawns lightweight attached weather particles (Snowfall, Ice/Fire Gale, Wasteland Sandstorm, Wild Wind, Blown Leaves/Grass, Ghostly Fog, etc.)."
+          "label": "启用 .ao 粒子效果",
+          "description": "生成轻量的附着天气粒子（飘雪、冰风/火风、荒原沙暴、狂风、落叶/草、幽灵雾等）。"
         },
         "mode": {
           "type": "choice",
@@ -152,157 +152,157 @@
             "stack",
             "countAsWeather"
           ],
-          "label": "How .ao particles interact with .env weather",
-          "description": "stack: rolls independently as a second layer on top of .env weather. countAsWeather: counts as the area's weather slot (either .env weather OR .ao particles, using Weather chance)."
+          "label": ".ao 粒子与 .env 天气怎么共存",
+          "description": "stack：作为第二层独立 roll，叠在 .env 天气之上。countAsWeather：占住这个区域的天气位（要么 .env 天气，要么 .ao 粒子，用「出天气的概率」）。"
         },
         "chancePct": {
           "type": "integer",
           "default": 45,
           "min": 0,
           "max": 100,
-          "label": "Chance for .ao particle layer (%) (stack mode)",
-          "description": "Independent chance (0-100) to add a compatible .ao particle effect when mode is 'stack'."
+          "label": ".ao 粒子层的概率（%）（stack 模式）",
+          "description": "模式为 stack 时，额外叠一层兼容 .ao 粒子效果的独立概率（0-100）。"
         },
         "scalePct": {
           "type": "integer",
           "default": 100,
           "min": 50,
           "max": 250,
-          "label": "Particle scale (%)",
-          "description": "Visual scale of attached .ao particle emitters (100 = normal)."
+          "label": "粒子尺寸（%）",
+          "description": "附着的 .ao 粒子发射器的视觉尺寸（100 = 正常）。"
         }
       }
     },
     "coherence": {
       "type": "group",
-      "label": "Biome & Layer Coherence Rules",
+      "label": "地貌与层次一致性规则",
       "settings": {
         "enforceIndoorOutdoor": {
           "type": "bool",
           "default": true,
-          "label": "Respect indoor vs. outdoor areas",
-          "description": "Indoors/caves skip rain, snow, and sky changes while still allowing fog, embers, spores, or spooky hues."
+          "label": "区分室内与室外",
+          "description": "室内/洞穴跳过雨、雪与天空变化，但仍然可以有雾、余烬、孢子或诡异色相。"
         },
         "enforceBiomeClimate": {
           "type": "bool",
           "default": true,
-          "label": "Respect desert/volcano vs. glacier/snow biomes",
-          "description": "Prevents Cold presets in hot/desert/volcanic zones and Hot presets in cold/snowy zones."
+          "label": "区分沙漠/火山与冰川/雪原地貌",
+          "description": "禁止在炎热/沙漠/火山区用寒冷预设，也禁止在寒冷/雪原区用炎热预设。"
         },
         "enforceLayerCompatibility": {
           "type": "bool",
           "default": true,
-          "label": "Prevent Hot + Cold clashes across layers",
-          "description": "Prevents combining a Cold lighting/weather preset with a Hot particle/weather preset in the same area."
+          "label": "禁止跨层出现「热 + 冷」冲突",
+          "description": "禁止在同一个区域把寒冷的光照/天气预设和炎热的粒子/天气预设凑到一起。"
         }
       }
     },
     "vibes": {
       "type": "group",
-      "label": "Mood & Vibe Tags",
+      "label": "氛围标签",
       "settings": {
         "relaxingOnly": {
           "type": "bool",
           "default": false,
-          "label": "Relaxing vibe only",
-          "description": "When on, only rolls calm/scenic presets tagged 'Relaxing' (sunsets, snowfall, falling leaves, fireflies, soft mist)."
+          "label": "只要放松氛围",
+          "description": "打开后只 roll 标了 Relaxing 的平静/风景预设（落日、飘雪、落叶、萤火虫、薄雾）。"
         },
         "allowNormal": {
           "type": "bool",
           "default": true,
-          "label": "Allow Normal presets",
-          "description": "Include everyday weather & lighting presets tagged 'Normal'."
+          "label": "允许普通预设",
+          "description": "包含标了 Normal 的日常天气与光照预设。"
         },
         "normalWeight": {
           "type": "integer",
           "default": 100,
           "min": 0,
           "max": 500,
-          "label": "Normal vibe weight"
+          "label": "普通氛围权重"
         },
         "allowRelaxing": {
           "type": "bool",
           "default": true,
-          "label": "Allow Relaxing presets",
-          "description": "Include calm/scenic presets tagged 'Relaxing'."
+          "label": "允许放松预设",
+          "description": "包含标了 Relaxing 的平静/风景预设。"
         },
         "relaxingWeight": {
           "type": "integer",
           "default": 100,
           "min": 0,
           "max": 500,
-          "label": "Relaxing vibe weight"
+          "label": "放松氛围权重"
         },
         "allowCold": {
           "type": "bool",
           "default": true,
-          "label": "Allow Cold presets",
-          "description": "Include chilly/winter/frosty presets tagged 'Cold'."
+          "label": "允许寒冷预设",
+          "description": "包含标了 Cold 的寒冷/冬季/霜冻预设。"
         },
         "coldWeight": {
           "type": "integer",
           "default": 80,
           "min": 0,
           "max": 500,
-          "label": "Cold vibe weight"
+          "label": "寒冷氛围权重"
         },
         "allowHot": {
           "type": "bool",
           "default": true,
-          "label": "Allow Hot presets",
-          "description": "Include desert/amber/ember/volcanic presets tagged 'Hot'."
+          "label": "允许炎热预设",
+          "description": "包含标了 Hot 的沙漠/琥珀/余烬/火山预设。"
         },
         "hotWeight": {
           "type": "integer",
           "default": 80,
           "min": 0,
           "max": 500,
-          "label": "Hot vibe weight"
+          "label": "炎热氛围权重"
         },
         "allowWild": {
           "type": "bool",
           "default": true,
-          "label": "Allow Wild / Crazy presets",
-          "description": "Include intense presets tagged 'Wild' (blood rain, Scourge/Hellscape, lightning storms, Eclipse, Polaris)."
+          "label": "允许狂野 / 疯狂预设",
+          "description": "包含标了 Wild 的强烈预设（血雨、灾祸/地狱、雷暴、日食、北极星）。"
         },
         "wildWeight": {
           "type": "integer",
           "default": 25,
           "min": 0,
           "max": 500,
-          "label": "Wild / Crazy vibe weight"
+          "label": "狂野 / 疯狂氛围权重"
         }
       }
     },
     "presentation": {
       "type": "group",
-      "label": "Presentation & Commands",
+      "label": "呈现与命令",
       "settings": {
         "transitionSeconds": {
           "type": "integer",
           "default": 2,
           "min": 0,
           "max": 15,
-          "label": "Environment fade duration (seconds)",
-          "description": "Blend time for live lighting and weather changes (0-15s). Area entry applies them immediately."
+          "label": "环境渐变时长（秒）",
+          "description": "实时切换光照与天气的混合时间（0-15 秒）。进入区域时立即生效。"
         },
         "announceInChat": {
           "type": "bool",
           "default": false,
-          "label": "Announce rolled weather in chat",
-          "description": "Posts a short line in chat whenever an area rolls custom time/weather/particles."
+          "label": "在聊天栏播报抽到的天气",
+          "description": "区域 roll 到自定义时间/天气/粒子时，在聊天栏发一行提示。"
         },
         "commands": {
           "type": "bool",
           "default": true,
-          "label": "Enable /weather chat command",
-          "description": "Allows /weather, /weather roll [force], /weather clear, /weather list [filter], /weather set <key>, /weather default <pct|on|off>, /weather aomode <stack|weather|off>."
+          "label": "启用 /weather 聊天命令",
+          "description": "允许 /weather、/weather roll [force]、/weather clear、/weather list [filter]、/weather set <key>、/weather default <pct|on|off>、/weather aomode <stack|weather|off>。"
         },
         "allowSettingsCommands": {
           "type": "bool",
           "default": false,
-          "label": "Allow server-wide changes via chat",
-          "description": "Allow any player to save default and aomode changes for everyone. Only enable on trusted servers."
+          "label": "允许通过聊天改全服设置",
+          "description": "允许任意玩家为所有人保存默认值与 aomode 改动。只在可信的服上开。"
         }
       }
     }

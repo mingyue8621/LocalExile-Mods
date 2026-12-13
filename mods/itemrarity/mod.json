@@ -1,7 +1,7 @@
 {
   "id": "itemrarity",
-  "name": "Item Rarity",
-  "description": "Magic, rare and unique equipment each drop more often, with a multiplier of its own.",
+  "name": "物品稀有度",
+  "description": "魔法、稀有与传奇装备各自提高出现率，倍率分开设置。",
   "author": "LocalExile",
   "version": "1.2.0",
   "compatibleClientVersions": [

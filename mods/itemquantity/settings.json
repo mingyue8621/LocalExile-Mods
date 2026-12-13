@@ -5,15 +5,15 @@
       "type": "choice",
       "default": 10,
       "options": [
-        { "value": 2, "label": "x2" },
-        { "value": 4, "label": "x4" },
-        { "value": 6, "label": "x6" },
-        { "value": 8, "label": "x8" },
-        { "value": 10, "label": "x10" }
+        { "value": 2, "label": "2 倍" },
+        { "value": 4, "label": "4 倍" },
+        { "value": 6, "label": "6 倍" },
+        { "value": 8, "label": "8 倍" },
+        { "value": 10, "label": "10 倍" }
       ],
       "format": "multiplier",
-      "label": "Item quantity",
-      "description": "How many times as many items every kill drops."
+      "label": "物品数量",
+      "description": "每次击杀掉落物品数量的倍数。"
     }
   }
 }

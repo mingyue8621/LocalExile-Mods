@@ -1,55 +1,51 @@
-# Spectre Manager
+# 灵体管理
 
-Remembers every monster type you raise as a spectre, corpse-item spectres (Perfect Hydra and the like) included, with no
-limit, and spawns a spectral corpse of any of them at your feet to raise again with your own Raise Spectre gem. The gem's
-level, spectre count and replacement rules stay the game's.
+记住你招成灵体的每一种怪物，用尸体物品招的灵体（完美九头蛇之类）也算，不限数量；并能把其中任意一种的幽灵
+尸体召到你脚下，再用自己的唤醒灵体宝石重新招起来。宝石的等级、灵体数量与替换规则仍然是游戏原本的。
 
-Corpse-item spectres keep the item's cost: raising one from its item stores that item in the library, and each stored
-item gives one spectre at a time. Spawning it puts the item in use; it is free again once that spectre is gone, or once its
-corpse is used otherwise or left unraised in another area. The list shows them as `(item, free/stored)`; forgetting one
-discards its stored items. Saved spectres on other characters still reserve borrowed items after logout or a scope change. You may have up to 32 unconsumed library corpses in an area at once.
+用尸体物品招的灵体保留物品的代价：从某件物品招一次，就把那件物品存进灵体库，每件存下的物品一次只能供一个
+灵体。召出来时那件物品就在使用中；那个灵体消失后它才重新空出来——或者它的尸体被别的方式用掉、被留在另一个
+区域没招起来，也一样空出来。列表里显示成 `（物品，空闲/已存）`；忘掉一条会把存下的物品一起丢掉。登出或切换
+灵体库之后，别的角色存着的灵体会继续占着借来的物品。一个区域里最多同时有 32 具没被消耗的库中尸体。
 
-| Command | |
+| 命令 | |
 |---|---|
-| `/spectres` | lists the library, newest first |
-| `/spectres <filter>` | lists the ones whose name matches; a filter that matches one spawns it |
-| `/spectres <number>` | spawns that spectre's corpse at your feet (outside town, at the area's level) |
-| `/spectres forget <number>` | removes it from the library |
-| `/spectres fav <number>` | marks it as a favorite, listed first (again to unmark) |
-| `/spectres scope character\|account` | this character's library, or the one its account shares in this league (alone: shows which) |
-| `/spectres panel` | opens the library window (needs the client half, see below) |
+| `/spectres` | 列出灵体库，最新的在前 |
+| `/spectres <过滤词>` | 列出名字匹配的那些；只匹配到一条时会直接召出来 |
+| `/spectres <编号>` | 在脚下召出那具灵体尸体（城镇外，按区域等级） |
+| `/spectres forget <编号>` | 把它从库里删掉 |
+| `/spectres fav <编号>` | 标为收藏，列在最前面（再来一次取消） |
+| `/spectres scope character\|account` | 用这个角色自己的库，还是它账号在这个联赛共用的库（单独用就显示当前是哪一种） |
+| `/spectres panel` | 打开灵体库窗口（需要客户端部分，见下） |
 
-With the [LocalExile Client Extender](https://github.com/LocalExile/LocalExile-ClientExtender) (1.6.11 or newer) and the
-mod's client half in `Client\Mods\spectremanager\`, **Alt+L** or the **Spectre Manager** entry of the game's menu (the
-one with Inventory, Passive Skills and the rest; when the mod is turned on in game, the entry appears after the next
-character select) opens a window (only in game, and not while the game's pause menu is shown) in the middle of the screen (drag its title to move it) with three tabs of animated cards, twelve at a time: ordinary spectres, corpse-item spectres and the
-spectres summoned now. Library cards have a favorite star, a **Raise** button (casts your Raise Spectre gem on a corpse
-spawned at your feet; greyed out without the gem or in town) and a **Forget** button (asks for a second click); a filter
-box filters them (Enter or Apply, regex). At your spectre limit, Raise asks which summoned spectre to replace (or
-Cancel). The **Settings** button chooses the library (see below). Summoned cards have a favorite star and an **Unsummon** button. Every card has an info
-button: a popup with the spectre's **Stats** (Base: the monster at its level; Summoned: with your gem, supports, passives,
-gear and auras), **Skills** and **Modifiers**. Without it the chat commands do everything except raising and unsummoning.
+配合 [LocalExile Client Extender](https://github.com/LocalExile/LocalExile-ClientExtender)（1.6.11 或更新）并把模组的
+客户端部分放进 `Client\Mods\spectremanager\`，按 **Alt+L** 或点游戏菜单里的 **Spectre Manager** 那一条（就是有背包、
+天赋那些的菜单；在游戏里打开模组后，条目会在下一次选角色之后出现）就能在屏幕正中打开窗口（只在游戏内，且不在
+游戏的暂停菜单里显示；拖标题可以移动），三个页签是动画卡片，一次显示十二张：普通灵体、尸体物品灵体、以及当前
+召唤出来的灵体。库里的卡片有收藏星、**Raise** 按钮（对着脚下召出的尸体施放你的唤醒灵体宝石；没有宝石或在城镇里
+是灰的）和 **Forget** 按钮（要按两次确认）；还有个过滤框（回车或点应用，支持正则）。到了灵体上限时，Raise 会问
+要替换掉哪一个召唤物（也可以取消）。**设置**按钮用来选灵体库（见下）。已召唤的卡片有收藏星和 **Unsummon** 按钮。
+每张卡都有信息按钮：弹窗里是该灵体的**属性**（基础：这只怪物在那个等级的样子；已召唤：带上你的宝石、辅助、天赋、
+装备与光环之后）、**技能**与**词缀**。没有客户端部分时，除了招出与撤回，聊天命令能做的事都一样。
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `scope` | `character` | `character`: each character has its own library; `account`: one library for the account's characters in the same league. A character's own choice (window Settings or `/spectres scope`) wins over it; each library keeps its spectres when switching, and a character's stored corpse items are shared while it uses the account library, then go back with it to its own |
+| `scope` | `character` | `character`：每个角色有自己的库；`account`：同一联赛下账号的角色共用一个库。角色自己选的（窗口里的设置或 `/spectres scope`）优先；切换时每个库都保留自己的灵体，而用账号库期间该角色存下的尸体物品是共用的，切回自己的库时再跟着它回去 |
 
-The first time a character uses the library, the spectres the game already remembers for it (its last 16, without
-corpse-item spectres) are added; with `account`, that character's own library is added too.
+角色第一次用灵体库时，会把游戏本来为它记着的灵体（最近 16 个，不含尸体物品灵体）加进去；如果是 `account`，
+这个角色自己的库也会并进去。
 
-The server saves libraries under `data/mods/spectremanager/`, separated by account and league.
-The client reads stock models and textures through LECE and renders previews in memory for the current page.
-Install the client half with Waypoint and restart the game to load the custom menu icon. A manual copy may leave
-the icon blank. Alt+L still opens the window. The mod never writes to the game archives.
+服务端把灵体库存在 `data/mods/spectremanager/` 下，按账号与联赛分开。
+客户端通过 LECE 读原版模型与贴图，并在内存里为当前页渲染预览。
+用启动器安装客户端部分，然后重启游戏才会加载自定义菜单图标。手动拷贝可能让图标留空，Alt+L 仍然能开窗口。
+模组从不写游戏档案包。
 
-Requires LocalExile 0.7.4-beta (LocalExile#1937). The optional client needs LECE 1.6.11 or newer and client 3.29.3d.
+需要 LocalExile 0.7.4-beta（LocalExile#1937）。可选的客户端需要 LECE 1.6.11 或更新，以及 3.29.3d 客户端。
 
-## Credits
+## 致谢
 
-- [bcdec](https://github.com/iOrange/bcdec) (MIT / Unlicense): BC7 decoding in `Client/Preview/Bc7*.cs`.
-- [poe_data_tools](https://github.com/adamthedash/poe_data_tools) (Apache 2.0): `.smd` and `.ast` layouts in
-  `Client/Preview/Formats.cs`.
-- The deathrecap mod in this repository: `Server/NativeBridgeProtocol.cs` and `Client/SpectreManager.Client.csproj`
-  are adapted from it.
-- Monster previews are rendered on your machine from your own game files; no game
-  files are included.
+- [bcdec](https://github.com/iOrange/bcdec)（MIT / Unlicense）：`Client/Preview/Bc7*.cs` 里的 BC7 解码。
+- [poe_data_tools](https://github.com/adamthedash/poe_data_tools)（Apache 2.0）：`Client/Preview/Formats.cs` 里的
+  `.smd` 与 `.ast` 结构。
+- 本仓库的 deathrecap 模组：`Server/NativeBridgeProtocol.cs` 与 `Client/SpectreManager.Client.csproj` 是从它改的。
+- 怪物预览是在你自己的机器上、用你自己的游戏文件渲染的；没有附带任何游戏文件。

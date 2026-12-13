@@ -3,79 +3,79 @@
   "settings": {
     "modBase": {
       "type": "group",
-      "label": "Mod Base",
+      "label": "词缀阶位",
       "settings": {
         "enabled": {
           "type": "bool",
           "default": true,
-          "label": "Status",
-          "description": "Master switch to enable or disable the entire Top Tier Only mod (/tto_toggle)."
+          "label": "总开关",
+          "description": "打开或关闭整个「只出最高阶」模组（/tto_toggle）。"
         },
         "craftItems": {
           "type": "bool",
           "default": true,
-          "label": "Using Currency",
-          "description": "Forces currency orbs (Alchemy, Alteration, Transmutation, Chaos, Regal, Exalted, etc.) on Magic/Rare items to roll the highest possible modifier tier allowed by the Item Level (/tto_items)."
+          "label": "通货制作",
+          "description": "让魔法/稀有物品上的通货（点金、改造、蜕变、混沌、富豪、崇高……）只 roll 到物品等级允许的最高词缀阶（/tto_items）。"
         },
         "applyToGroundDrops": {
           "type": "bool",
           "default": false,
-          "label": "On Drop Ground Loot",
-          "description": "Upgrades explicit modifiers on Magic/Rare items dropped on the ground to the highest possible tier allowed by the Item Level (/tto_drops)."
+          "label": "地面掉落",
+          "description": "把掉在地上的魔法/稀有物品的明文词缀提升到物品等级允许的最高阶（/tto_drops）。"
         }
       }
     },
     "maxRolls": {
       "type": "group",
-      "label": "Max Rolls",
+      "label": "满数值",
       "settings": {
         "maxRollsCurrency": {
           "type": "bool",
           "default": false,
-          "label": "Currency",
-          "description": "Maximizes numeric stat rolls (like a built-in Divine Orb) on Magic/Rare items when crafting with currency orbs (/tto_maxroll)."
+          "label": "通货",
+          "description": "用通货制作魔法/稀有物品时，把数值词缀拉满，相当于内置一颗圣神石（/tto_maxroll）。"
         },
         "maxRollsGroundDrops": {
           "type": "bool",
           "default": false,
-          "label": "On Drop Ground Loot",
-          "description": "Maximizes numeric stat rolls on Magic/Rare items dropped on the ground (/tto_drops_maxroll)."
+          "label": "地面掉落",
+          "description": "掉在地上的魔法/稀有物品，数值词缀直接拉满（/tto_drops_maxroll）。"
         },
         "perfectCraftingBench": {
           "type": "bool",
           "default": true,
-          "label": "Crafting Bench",
-          "description": "Maximizes newly observed crafted modifiers on the same bench item (/tto_bench)."
+          "label": "工艺台",
+          "description": "同一件工艺台物品上新出现的工艺词缀拉满（/tto_bench）。"
         },
         "maxUniqueRolls": {
           "type": "bool",
           "default": true,
-          "label": "Unique",
-          "description": "Maximizes numeric values on Unique item explicit modifiers when rolled with currency or dropped (/tto_uniques)."
+          "label": "传奇",
+          "description": "用通货 roll 或用掉落时，传奇物品明文词缀的数值拉满（/tto_uniques）。"
         },
         "maxImplicitRolls": {
           "type": "bool",
           "default": true,
-          "label": "Implicit",
-          "description": "Maximizes numeric values on Implicit modifiers (base, Vaal corrupted, Synthesis, etc.) when crafted or dropped (/tto_implicits)."
+          "label": "固定词缀",
+          "description": "制作或掉落时，固定词缀（底子、瓦尔腐化、追忆等）的数值拉满（/tto_implicits）。"
         },
         "maxBasePercentile": {
           "type": "bool",
           "default": true,
-          "label": "Base Item Percentile",
-          "description": "Maximizes base defence percentile rolls (Armour, Evasion, Energy Shield, Ward) when using a Sacred Orb, and on ground drops when ground loot options are active (/tto_base)."
+          "label": "底子百分位",
+          "description": "用圣化宝珠时把底子防御百分位（护甲、闪避、能量护盾、守护）拉满；开了地面掉落相关选项时，地面掉落也一样（/tto_base）。"
         }
       }
     },
     "exclude": {
       "type": "group",
-      "label": "Exclude",
+      "label": "排除",
       "settings": {
         "excludeMaps": {
           "type": "bool",
           "default": true,
-          "label": "Exclude Maps",
-          "description": "Prevents Top Tier Only and Max Roll rules from affecting Maps (/tto_maps)."
+          "label": "排除地图",
+          "description": "让「只出最高阶」与「满数值」的规则都不作用于地图（/tto_maps）。"
         }
       }
     }

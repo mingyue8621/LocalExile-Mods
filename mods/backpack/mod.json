@@ -1,7 +1,7 @@
 {
   "id": "backpack",
-  "name": "Extra Backpack",
-  "description": "An optional native 20-slot extra backpack for every character class.",
+  "name": "额外背包",
+  "description": "每个职业都可以选装一个 20 格的原生额外背包。",
   "author": "zj1022",
   "version": "1.1.0",
   "compatibleClientVersions": [

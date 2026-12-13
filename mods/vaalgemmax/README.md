@@ -1,38 +1,38 @@
-# Vaal Gem Max
+# 瓦尔宝石满值
 
-Applies customizable guaranteed outcomes when corrupting an uncorrupted, non-mirrored, non-vestigial Skill Gem with a **Vaal Orb** (including **Hinekora's Lock** foresight previews).
+用**瓦尔宝珠**腐化一颗未腐化、非镜像、非残迹的技能宝石时（含**希内科拉之锁**的预视），套用可配置的保证结果。
 
-## Features
+## 功能
 
-- **Force Max Level +1 (`forceLevel21`):** Sets the corrupted gem's experience to `-1` (`MaxLevel + 1`, such as Level 21 for standard skill gems).
-- **Force 23% Quality (`forceQuality23`):** Sets the corrupted gem's quality to `23%` on gems that support quality.
-- **Convert to Vaal Variant (`forceVaalVariant`):** Converts supported gems into their matching creatable Vaal variant while preserving transfigured variant matching and gem level scaling when `forceLevel21` is disabled. Gems without a Vaal variant keep their base gem type.
+- **强制等级上限 +1（`forceLevel21`）**：把腐化后宝石的经验设成 `-1`（即 `MaxLevel + 1`，普通技能宝石就是 21 级）。
+- **强制 23% 品质（`forceQuality23`）**：对支持品质的宝石，把腐化后的品质设成 `23%`。
+- **转成瓦尔版本（`forceVaalVariant`）**：把受支持的宝石转成对应的可制作瓦尔版本，同时保留转化版本的匹配；`forceLevel21` 关闭时保留宝石等级缩放。没有瓦尔版本的宝石保留原本的宝石类型。
 
-While any override is active, unchecked options keep the original gem's corresponding properties. Turning off all three overrides or the master switch leaves the ordinary Vaal Orb roll intact. Changes only affect future rolls. Completed corruptions remain on the item.
+只要有任一覆盖在生效，未勾选的项就保留原宝石对应的属性。三项覆盖与总开关全部关掉时，就完全按普通的瓦尔宝珠 roll。改动只影响之后的 roll。已经完成的腐化留在物品上。
 
-## Chat Commands
+## 聊天命令
 
-Anyone can check status. Only a loopback connection on the server machine can change the shared settings in chat.
+谁都能查状态。只有服务器机器上的回环连接才能通过聊天改这些共享设置。
 
-| Command | Description |
+| 命令 | 说明 |
 | --- | --- |
-| `/vgm` | Displays current mod status and toggle states. |
-| `/vgm_toggle` | Enables or disables the mod's corruption overrides. |
-| `/vgm_lvl` | Toggles forced `MaxLevel + 1` (Level 21). |
-| `/vgm_qual` | Toggles forced `23%` quality. |
-| `/vgm_vaal` | Toggles forced conversion to the Vaal variant. |
+| `/vgm` | 显示模组当前状态与各项开关。 |
+| `/vgm_toggle` | 打开或关闭模组的腐化覆盖。 |
+| `/vgm_lvl` | 切换是否强制 `MaxLevel + 1`（21 级）。 |
+| `/vgm_qual` | 切换是否强制 `23%` 品质。 |
+| `/vgm_vaal` | 切换是否强制转成瓦尔版本。 |
 
-## Settings
+## 设置
 
-Configured via Waypoint or `data/mods/vaalgemmax.json`:
+在启动器里配置，或改 `data/mods/vaalgemmax.json`：
 
-| Key | Type | Default | Description |
+| 键 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `enabled` | `bool` | `true` | Master toggle for custom Vaal Orb gem corruption. |
-| `forceLevel21` | `bool` | `true` | Sets corrupted gem to `MaxLevel + 1` (e.g., Level 21). |
-| `forceQuality23` | `bool` | `true` | Sets corrupted gem quality to `23%`. |
-| `forceVaalVariant` | `bool` | `true` | Converts supported gems to their Vaal variant. |
+| `enabled` | `bool` | `true` | 自定义瓦尔腐化的总开关。 |
+| `forceLevel21` | `bool` | `true` | 把腐化后宝石设成 `MaxLevel + 1`（例如 21 级）。 |
+| `forceQuality23` | `bool` | `true` | 把腐化后宝石的品质设成 `23%`。 |
+| `forceVaalVariant` | `bool` | `true` | 把受支持的宝石转成瓦尔版本。 |
 
-## Compatibility
+## 兼容性
 
-- Tested with LocalExile `0.7.3-beta`.
+- 在 LocalExile `0.7.3-beta` 上测试过。

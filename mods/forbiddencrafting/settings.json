@@ -4,8 +4,8 @@
     "enableEmpowerment": {
       "type": "bool",
       "default": true,
-      "label": "Orb of Empowerment",
-      "description": "Drops and works: empowers a random explicit modifier of a magic, rare or unique item, as Exciting Items does."
+      "label": "强化宝珠",
+      "description": "会掉也会用：强化魔法、稀有或传奇物品上的一条随机明文词缀，效果与「惊喜物品」相同。"
     },
     "empowermentDropChance": {
       "type": "number",
@@ -13,8 +13,8 @@
       "min": 0,
       "max": 1,
       "format": "percent",
-      "label": "Orb of Empowerment drop chance",
-      "description": "The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.",
+      "label": "强化宝珠掉率",
+      "description": "一次击杀（乘以物品数量）、箱子或保险箱掉出一颗的概率。0.04% 约 2500 次击杀一颗，物品数量 ×10 时约 250 次一颗。",
       "when": {
         "enableEmpowerment": true
       }
@@ -25,7 +25,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Orb of Empowerment minimum area level",
+      "label": "强化宝珠最低区域等级",
       "when": {
         "enableEmpowerment": true
       }
@@ -40,8 +40,8 @@
       "min": 1,
       "max": 1000,
       "unit": "%",
-      "label": "Orb of Empowerment: how much stronger",
-      "description": "Every value of the chosen modifier goes up by a percent picked in this range (Exciting Items' own default is 10-100%).",
+      "label": "强化宝珠：强化多少",
+      "description": "被选中词缀的每条数值都按这个区间里随机取的百分比提高（「惊喜物品」自己的默认是 10-100%）。",
       "when": {
         "enableEmpowerment": true
       }
@@ -52,8 +52,8 @@
       "min": 1,
       "max": 6,
       "step": 1,
-      "label": "Orb of Empowerment: empowered modifiers per item",
-      "description": "An item with this many empowered modifiers (Exciting Items' count too) takes no more.",
+      "label": "强化宝珠：每件最多几条被强化",
+      "description": "一件物品上已经有这么多条被强化的词缀（「惊喜物品」算的也计入）就不再接受。",
       "when": {
         "enableEmpowerment": true
       }
@@ -61,8 +61,8 @@
     "empowermentReroll": {
       "type": "bool",
       "default": false,
-      "label": "Orb of Empowerment: reroll at the limit",
-      "description": "At the limit the orb rerolls the percent of one modifier it empowered, from its values before (never stacking).",
+      "label": "强化宝珠：到上限后重 roll",
+      "description": "到上限时，宝珠重 roll 它强化过的某一条词缀的百分比，按那条词缀原本的数值算（绝不叠加）。",
       "when": {
         "enableEmpowerment": true
       }
@@ -77,18 +77,18 @@
       "options": [
         {
           "value": "magic",
-          "label": "Magic"
+          "label": "魔法"
         },
         {
           "value": "rare",
-          "label": "Rare"
+          "label": "稀有"
         },
         {
           "value": "unique",
-          "label": "Unique"
+          "label": "传奇"
         }
       ],
-      "label": "Orb of Empowerment: works on",
+      "label": "强化宝珠：作用于",
       "when": {
         "enableEmpowerment": true
       }
@@ -96,8 +96,8 @@
     "empowermentScourge": {
       "type": "bool",
       "default": true,
-      "label": "Orb of Empowerment: Scourge modifiers too",
-      "description": "The orb may also choose a Scourge modifier (Scourge Orb's), not only an explicit one.",
+      "label": "强化宝珠：也能选灾祸词缀",
+      "description": "宝珠也可以选一条灾祸词缀（灾祸宝珠那种），不只是明文词缀。",
       "when": {
         "enableEmpowerment": true
       }
@@ -105,8 +105,8 @@
     "enableAwakening": {
       "type": "bool",
       "default": true,
-      "label": "Orb of Awakening",
-      "description": "Drops and works: adds a unique item's modifier as an extra implicit, from Exciting Items' pool."
+      "label": "觉醒宝珠",
+      "description": "会掉也会用：把一条传奇物品的词缀加为额外的固定词缀，从「惊喜物品」的词池里取。"
     },
     "awakeningDropChance": {
       "type": "number",
@@ -114,8 +114,8 @@
       "min": 0,
       "max": 1,
       "format": "percent",
-      "label": "Orb of Awakening drop chance",
-      "description": "The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.",
+      "label": "觉醒宝珠掉率",
+      "description": "一次击杀（乘以物品数量）、箱子或保险箱掉出一颗的概率。0.04% 约 2500 次击杀一颗，物品数量 ×10 时约 250 次一颗。",
       "when": {
         "enableAwakening": true
       }
@@ -126,7 +126,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Orb of Awakening minimum area level",
+      "label": "觉醒宝珠最低区域等级",
       "when": {
         "enableAwakening": true
       }
@@ -137,19 +137,19 @@
       "options": [
         {
           "value": "wild",
-          "label": "Wild: any unique modifier, slot-bound ones only on their own kind of item"
+          "label": "狂野：任何传奇词缀，部位限定的只出现在对应物品上"
         },
         {
           "value": "thematic",
-          "label": "Thematic: modifiers that suit the slot"
+          "label": "主题：适合该部位的词缀"
         },
         {
           "value": "sanity",
-          "label": "Sanity: only modifiers uniques of that kind of item have"
+          "label": "合理：只出该类物品的传奇才有的词缀"
         }
       ],
-      "label": "Orb of Awakening: which modifiers",
-      "description": "Exciting Items' modes for its unique implicits.",
+      "label": "觉醒宝珠：出哪些词缀",
+      "description": "就是「惊喜物品」给传奇固定词缀用的那三种模式。",
       "when": {
         "enableAwakening": true
       }
@@ -157,8 +157,8 @@
     "awakeningRarityWeights": {
       "type": "bool",
       "default": true,
-      "label": "Orb of Awakening: rarer uniques come up less",
-      "description": "A modifier is as likely as the most common unique that has it drops (NoMoreT0's weights included). Off: every one alike.",
+      "label": "觉醒宝珠：越稀有的传奇出现越少",
+      "description": "一条词缀的出现率与「拥有它的最常见传奇」的掉率一样（含 NoMoreT0 的权重）。关：全部等概率。",
       "when": {
         "enableAwakening": true
       }
@@ -169,8 +169,8 @@
       "min": 1,
       "max": 3,
       "step": 1,
-      "label": "Orb of Awakening: extra implicits per item",
-      "description": "Extra implicits Exciting Items added count too.",
+      "label": "觉醒宝珠：每件最多几条额外固定词缀",
+      "description": "「惊喜物品」加的那些额外固定词缀也计入。",
       "when": {
         "enableAwakening": true
       }
@@ -181,14 +181,14 @@
       "options": [
         {
           "value": "replace",
-          "label": "Replace one extra implicit"
+          "label": "替换其中一条额外固定词缀"
         },
         {
           "value": "refuse",
-          "label": "Refuse (nothing is spent)"
+          "label": "拒绝（不消耗任何东西）"
         }
       ],
-      "label": "Orb of Awakening: at the limit",
+      "label": "觉醒宝珠：到上限时",
       "when": {
         "enableAwakening": true
       }
@@ -203,18 +203,18 @@
       "options": [
         {
           "value": "magic",
-          "label": "Magic"
+          "label": "魔法"
         },
         {
           "value": "rare",
-          "label": "Rare"
+          "label": "稀有"
         },
         {
           "value": "unique",
-          "label": "Unique"
+          "label": "传奇"
         }
       ],
-      "label": "Orb of Awakening: works on",
+      "label": "觉醒宝珠：作用于",
       "when": {
         "enableAwakening": true
       }
@@ -228,14 +228,14 @@
       "options": [
         {
           "value": "gear",
-          "label": "Gear"
+          "label": "装备"
         },
         {
           "value": "jewels",
-          "label": "Jewels"
+          "label": "珠宝"
         }
       ],
-      "label": "Orb of Awakening: kinds of item",
+      "label": "觉醒宝珠：物品类别",
       "when": {
         "enableAwakening": true
       }
@@ -243,8 +243,8 @@
     "enableImplicitSiphoning": {
       "type": "bool",
       "default": true,
-      "label": "Orb of Implicit Siphoning",
-      "description": "Drops and works: moves an extra implicit from one item to another through a Charged Orb of Implicit Siphoning."
+      "label": "固定词缀虹吸宝珠",
+      "description": "会掉也会用：通过一颗「充能的固定词缀虹吸宝珠」，把一条额外固定词缀从一件物品挪到另一件上。"
     },
     "implicitSiphoningDropChance": {
       "type": "number",
@@ -252,8 +252,8 @@
       "min": 0,
       "max": 1,
       "format": "percent",
-      "label": "Orb of Implicit Siphoning drop chance",
-      "description": "The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.",
+      "label": "固定词缀虹吸宝珠掉率",
+      "description": "一次击杀（乘以物品数量）、箱子或保险箱掉出一颗的概率。0.04% 约 2500 次击杀一颗，物品数量 ×10 时约 250 次一颗。",
       "when": {
         "enableImplicitSiphoning": true
       }
@@ -264,7 +264,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Orb of Implicit Siphoning minimum area level",
+      "label": "固定词缀虹吸宝珠最低区域等级",
       "when": {
         "enableImplicitSiphoning": true
       }
@@ -275,8 +275,8 @@
       "min": 1,
       "max": 3,
       "step": 1,
-      "label": "Orb of Implicit Siphoning: extra implicits per item",
-      "description": "A Charged Orb used on an item with this many extra implicits replaces one of them (you choose).",
+      "label": "固定词缀虹吸宝珠：每件最多几条额外固定词缀",
+      "description": "对一件已有这么多条额外固定词缀的物品使用充能宝珠时，会替换掉其中一条（由你选）。",
       "when": {
         "enableImplicitSiphoning": true
       }
@@ -284,8 +284,8 @@
     "implicitSiphoningCoreImplicits": {
       "type": "bool",
       "default": false,
-      "label": "Orb of Implicit Siphoning: take any implicit",
-      "description": "Easy mode: the orb also takes an item's own implicits (its base's, a unique's), not only extra ones.",
+      "label": "固定词缀虹吸宝珠：可以取任意固定词缀",
+      "description": "简单模式：宝珠也能取物品自带的固定词缀（底子的、传奇的），不只是额外那些。",
       "when": {
         "enableImplicitSiphoning": true
       }
@@ -293,8 +293,8 @@
     "enableNecropolis": {
       "type": "bool",
       "default": true,
-      "label": "Necropolis Orb",
-      "description": "Drops and works: adds a random haunted modifier of the Necropolis league to a magic or rare helmet, body armour, gloves or boots with a free prefix or suffix, like an Exalted Orb."
+      "label": "亡者之城宝珠",
+      "description": "会掉也会用：给有空前缀或后缀的魔法/稀有 头盔、胸甲、手套或鞋子加一条随机的不散之魂（亡者之城联赛）词缀，像一颗崇高石。"
     },
     "necropolisDropChance": {
       "type": "number",
@@ -302,8 +302,8 @@
       "min": 0,
       "max": 1,
       "format": "percent",
-      "label": "Necropolis Orb drop chance",
-      "description": "The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.",
+      "label": "亡者之城宝珠掉率",
+      "description": "一次击杀（乘以物品数量）、箱子或保险箱掉出一颗的概率。0.04% 约 2500 次击杀一颗，物品数量 ×10 时约 250 次一颗。",
       "when": {
         "enableNecropolis": true
       }
@@ -314,7 +314,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Necropolis Orb minimum area level",
+      "label": "亡者之城宝珠最低区域等级",
       "when": {
         "enableNecropolis": true
       }
@@ -337,8 +337,8 @@
         "minLength": 1,
         "maxLength": 200
       },
-      "label": "Necropolis Orb: left out of the pool",
-      "description": "Haunted modifiers (Mods Ids) the orb never adds. By default the ones the server does not run yet (all resistances, socket colour, resistances cannot be penetrated, Arcane Surge, accuracy per Dexterity) and two unverified ones (avoid ignite, avoid shock).",
+      "label": "亡者之城宝珠：排除在词池外",
+      "description": "宝珠永远不会加的不散之魂词缀（按 Mods Ids）。默认是本服还没做的那些（全抗、孔色、抗性不可穿透、奥术涌动、每点敏捷的命中）以及两条未验证的（避免点燃、避免感电）。",
       "when": {
         "enableNecropolis": true
       }
@@ -346,8 +346,8 @@
     "enableRune": {
       "type": "bool",
       "default": true,
-      "label": "Rune Orb",
-      "description": "Drops and works: enchants a magic, rare or unique weapon with a random runesmithing enchantment of the Settlers league, replacing the one it had from this orb."
+      "label": "符文宝珠",
+      "description": "会掉也会用：给魔法、稀有或传奇武器附上一条随机的拓荒（Settlers）符文锻造附魔，替换掉它原来由这颗宝珠附上的那条。"
     },
     "runeDropChance": {
       "type": "number",
@@ -355,8 +355,8 @@
       "min": 0,
       "max": 1,
       "format": "percent",
-      "label": "Rune Orb drop chance",
-      "description": "The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.",
+      "label": "符文宝珠掉率",
+      "description": "一次击杀（乘以物品数量）、箱子或保险箱掉出一颗的概率。0.04% 约 2500 次击杀一颗，物品数量 ×10 时约 250 次一颗。",
       "when": {
         "enableRune": true
       }
@@ -367,7 +367,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Rune Orb minimum area level",
+      "label": "符文宝珠最低区域等级",
       "when": {
         "enableRune": true
       }
@@ -378,14 +378,14 @@
       "options": [
         {
           "value": "classic",
-          "label": "Classic: the league's one-handed and two-handed variants on their own weapons"
+          "label": "经典：联赛的单手/双手版本各自只出现在对应武器上"
         },
         {
           "value": "nolimit",
-          "label": "NoLimit: any enchantment on any weapon"
+          "label": "不限：任何附魔上任何武器"
         }
       ],
-      "label": "Rune Orb: which enchantments",
+      "label": "符文宝珠：出哪些附魔",
       "when": {
         "enableRune": true
       }
@@ -447,8 +447,8 @@
         "minLength": 1,
         "maxLength": 200
       },
-      "label": "Rune Orb: left out of the pool",
-      "description": "Runesmithing enchantments (Mods Ids) the orb never adds. By default the ones the server does not run yet and the unverified ones.",
+      "label": "符文宝珠：排除在词池外",
+      "description": "宝珠永远不会加的符文锻造附魔（按 Mods Ids）。默认是本服还没做的那些与未验证的那些。",
       "when": {
         "enableRune": true
       }
@@ -456,8 +456,8 @@
     "enableScourge": {
       "type": "bool",
       "default": true,
-      "label": "Scourge Orb",
-      "description": "Drops and works: adds a random beneficial modifier of the Scourge league to a magic, rare or unique item, in its own Scourge layer (orange lines). Nothing else on the item changes and it is not corrupted."
+      "label": "灾祸宝珠",
+      "description": "会掉也会用：给魔法、稀有或传奇物品加一条随机的有益灾祸（Scourge）词缀，放在它专属的灾祸层里（橙色行）。物品上其他东西都不变，也不会被腐化。"
     },
     "scourgeDropChance": {
       "type": "number",
@@ -465,8 +465,8 @@
       "min": 0,
       "max": 1,
       "format": "percent",
-      "label": "Scourge Orb drop chance",
-      "description": "The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.",
+      "label": "灾祸宝珠掉率",
+      "description": "一次击杀（乘以物品数量）、箱子或保险箱掉出一颗的概率。0.04% 约 2500 次击杀一颗，物品数量 ×10 时约 250 次一颗。",
       "when": {
         "enableScourge": true
       }
@@ -477,7 +477,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Scourge Orb minimum area level",
+      "label": "灾祸宝珠最低区域等级",
       "when": {
         "enableScourge": true
       }
@@ -488,15 +488,15 @@
       "options": [
         {
           "value": "classic",
-          "label": "Classic: the league's modifiers for the item's kind, by the league's weights"
+          "label": "经典：按联赛权重，出该物品类别对应的联赛词缀"
         },
         {
           "value": "nolimit",
-          "label": "NoLimit: any modifier on any equipment where it does something, by its own weight"
+          "label": "不限：任何在对应装备上有效的词缀，按其自身权重"
         }
       ],
-      "label": "Scourge Orb: which modifiers",
-      "description": "Both keep the league's tiers by item level (tier 1 from 1, tier 2 from 45, tiers 3 and 4 from 68).",
+      "label": "灾祸宝珠：出哪些词缀",
+      "description": "两种都保留联赛按物品等级分阶（1 级起 T1，45 级起 T2，68 级起 T3 与 T4）。",
       "when": {
         "enableScourge": true
       }
@@ -507,7 +507,7 @@
       "min": 1,
       "max": 3,
       "step": 1,
-      "label": "Scourge Orb: Scourge modifiers per item",
+      "label": "灾祸宝珠：每件最多几条灾祸词缀",
       "when": {
         "enableScourge": true
       }
@@ -518,14 +518,14 @@
       "options": [
         {
           "value": "replace",
-          "label": "Reroll one Scourge modifier"
+          "label": "重 roll 一条灾祸词缀"
         },
         {
           "value": "refuse",
-          "label": "Refuse (nothing is spent)"
+          "label": "拒绝（不消耗任何东西）"
         }
       ],
-      "label": "Scourge Orb: at the limit",
+      "label": "灾祸宝珠：到上限时",
       "when": {
         "enableScourge": true
       }
@@ -629,8 +629,8 @@
         "minLength": 1,
         "maxLength": 200
       },
-      "label": "Scourge Orb: left out of the pool",
-      "description": "Scourge modifiers (Mods Ids) the orb never adds. By default the ones the server does not run yet and the unverified ones.",
+      "label": "灾祸宝珠：排除在词池外",
+      "description": "宝珠永远不会加的灾祸词缀（按 Mods Ids）。默认是本服还没做的那些与未验证的那些。",
       "when": {
         "enableScourge": true
       }
@@ -638,8 +638,8 @@
     "enableUniqueSiphoning": {
       "type": "bool",
       "default": true,
-      "label": "Orb of Unique Siphoning",
-      "description": "Drops and works: takes one explicit modifier of a unique item (it leaves the unique) into a Charged Orb of Unique Siphoning, which adds it to a magic or rare item as an explicit. The modifier keeps its values. It is neither a prefix nor a suffix, so the item's affixes stay free."
+      "label": "传奇虹吸宝珠",
+      "description": "会掉也会用：从一件传奇物品上取走一条明文词缀（它会离开那件传奇）装进「充能的传奇虹吸宝珠」，宝珠再把它当作明文词缀加到一件魔法或稀有物品上。词缀保留原数值。它既不是前缀也不是后缀，物品的词缀位仍然空着。"
     },
     "uniqueSiphoningDropChance": {
       "type": "number",
@@ -647,8 +647,8 @@
       "min": 0,
       "max": 1,
       "format": "percent",
-      "label": "Orb of Unique Siphoning drop chance",
-      "description": "The chance of one from a kill (times its item quantity), chest or strongbox. 0.04% is about one in 2,500 kills, one in 250 with ten times the item quantity.",
+      "label": "传奇虹吸宝珠掉率",
+      "description": "一次击杀（乘以物品数量）、箱子或保险箱掉出一颗的概率。0.04% 约 2500 次击杀一颗，物品数量 ×10 时约 250 次一颗。",
       "when": {
         "enableUniqueSiphoning": true
       }
@@ -659,7 +659,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Orb of Unique Siphoning minimum area level",
+      "label": "传奇虹吸宝珠最低区域等级",
       "when": {
         "enableUniqueSiphoning": true
       }
@@ -670,14 +670,14 @@
       "options": [
         {
           "value": "classic",
-          "label": "Classic: a modifier goes only on the kind of item it comes from (any weapon for a weapon's, belts for a belt's ...)"
+          "label": "经典：词缀只能上到它来源的那类物品（武器的上任何武器，腰带的只上腰带……）"
         },
         {
           "value": "nolimit",
-          "label": "NoLimit: a modifier goes on any equipment, except one that works only on its own item (local stats, sockets), which keeps to its kind"
+          "label": "不限：词缀能上任何装备，但只在自己物品上有效的（本地数值、孔位）仍限本类"
         }
       ],
-      "label": "Orb of Unique Siphoning: where modifiers go",
+      "label": "传奇虹吸宝珠：词缀上到哪",
       "when": {
         "enableUniqueSiphoning": true
       }
@@ -688,8 +688,8 @@
       "min": 1,
       "max": 3,
       "step": 1,
-      "label": "Orb of Unique Siphoning: unique modifiers per item",
-      "description": "How many unique modifiers a magic or rare item can hold. They do not count as prefixes or suffixes.",
+      "label": "传奇虹吸宝珠：每件最多几条传奇词缀",
+      "description": "一件魔法或稀有物品能带几条传奇词缀。它们不占前缀与后缀位。",
       "when": {
         "enableUniqueSiphoning": true
       }
@@ -700,14 +700,14 @@
       "options": [
         {
           "value": "replace",
-          "label": "Choose one to replace"
+          "label": "选一条替换"
         },
         {
           "value": "refuse",
-          "label": "Refuse (nothing is spent)"
+          "label": "拒绝（不消耗任何东西）"
         }
       ],
-      "label": "Orb of Unique Siphoning: at the limit",
+      "label": "传奇虹吸宝珠：到上限时",
       "when": {
         "enableUniqueSiphoning": true
       }
@@ -729,47 +729,47 @@
       "options": [
         {
           "value": "weapon",
-          "label": "Weapons"
+          "label": "武器"
         },
         {
           "value": "Helmet",
-          "label": "Helmets"
+          "label": "头盔"
         },
         {
           "value": "Body Armour",
-          "label": "Body armours"
+          "label": "胸甲"
         },
         {
           "value": "Gloves",
-          "label": "Gloves"
+          "label": "手套"
         },
         {
           "value": "Boots",
-          "label": "Boots"
+          "label": "鞋子"
         },
         {
           "value": "Shield",
-          "label": "Shields"
+          "label": "盾"
         },
         {
           "value": "Quiver",
-          "label": "Quivers"
+          "label": "箭袋"
         },
         {
           "value": "Belt",
-          "label": "Belts"
+          "label": "腰带"
         },
         {
           "value": "Ring",
-          "label": "Rings"
+          "label": "戒指"
         },
         {
           "value": "Amulet",
-          "label": "Amulets"
+          "label": "项链"
         }
       ],
       "minItems": 1,
-      "label": "Orb of Unique Siphoning: items that can take a unique modifier",
+      "label": "传奇虹吸宝珠：能带传奇词缀的物品",
       "when": {
         "enableUniqueSiphoning": true
       }
@@ -1199,8 +1199,8 @@
         "minLength": 1,
         "maxLength": 200
       },
-      "label": "Orb of Unique Siphoning: left out",
-      "description": "Unique modifiers (Mods Ids) the orb never takes or implants. By default the ones the server does not run, the technical ones (sockets, indexes, passive trees), the nearby auras and the partly working ones.",
+      "label": "传奇虹吸宝珠：排除",
+      "description": "宝珠永远不会取走或植入的传奇词缀（按 Mods Ids）。默认是本服还没做的、技术性的（孔位、索引、天赋树）、附近光环，以及只部分生效的那些。",
       "when": {
         "enableUniqueSiphoning": true
       }
@@ -1208,14 +1208,14 @@
     "enableSiphon": {
       "type": "bool",
       "default": true,
-      "label": "Forbidden Orb of Siphoning",
-      "description": "Drops and works: takes one explicit modifier (prefix or suffix) of a magic or rare item into a Charged Forbidden Orb of Siphoning, which replaces a chosen explicit modifier of another magic or rare item. Siphon Orb by mrnamwen as this mod's own orb, beside siphon-orb. Turned off, the orbs stay and nothing is spent."
+      "label": "禁断虹吸宝珠",
+      "description": "会掉也会用：从一件魔法或稀有物品上取走一条明文词缀（前缀或后缀）装进「充能的禁断虹吸宝珠」，宝珠再替换掉另一件魔法或稀有物品上你选的一条明文词缀。这是把 mrnamwen 的虹吸宝珠当作本模组自带的宝珠，与 siphon-orb 并存。关掉后宝珠还在，但不会消耗任何东西。"
     },
     "siphonDrops": {
       "type": "bool",
       "default": true,
-      "label": "Forbidden Orb of Siphoning drops",
-      "description": "Orbs of Siphoning drop in the world, in the currency pool, as Siphon Orb has them.",
+      "label": "禁断虹吸宝珠掉落",
+      "description": "虹吸宝珠在世界里掉，走通货池，与虹吸宝珠一样。",
       "when": {
         "enableSiphon": true
       }
@@ -1225,8 +1225,8 @@
       "default": 25,
       "min": 0.01,
       "max": 100000,
-      "label": "Forbidden Orb of Siphoning drop weight",
-      "description": "Its weight in the currency drop pool (higher drops more often).",
+      "label": "禁断虹吸宝珠掉落权重",
+      "description": "它在通货掉落池里的权重（越高越常掉）。",
       "when": {
         "enableSiphon": true,
         "siphonDrops": true
@@ -1238,7 +1238,7 @@
       "min": 1,
       "max": 100,
       "step": 1,
-      "label": "Forbidden Orb of Siphoning minimum area level",
+      "label": "禁断虹吸宝珠最低区域等级",
       "when": {
         "enableSiphon": true,
         "siphonDrops": true
@@ -1250,8 +1250,8 @@
       "min": 0,
       "max": 100,
       "step": 1,
-      "label": "Forbidden Orb of Siphoning maximum area level",
-      "description": "0: no upper bound.",
+      "label": "禁断虹吸宝珠最高区域等级",
+      "description": "0：没有上限。",
       "when": {
         "enableSiphon": true,
         "siphonDrops": true
@@ -1274,7 +1274,7 @@
         "MapCurrency"
       ],
       "minItems": 1,
-      "label": "Forbidden Orb of Siphoning drop sources",
+      "label": "禁断虹吸宝珠掉落来源",
       "when": {
         "enableSiphon": true,
         "siphonDrops": true
@@ -1297,7 +1297,7 @@
         "Boss"
       ],
       "minItems": 1,
-      "label": "Forbidden Orb of Siphoning monster rarities",
+      "label": "禁断虹吸宝珠的怪物稀有度",
       "when": {
         "enableSiphon": true,
         "siphonDrops": true
@@ -1306,8 +1306,8 @@
     "siphonCrossSlot": {
       "type": "bool",
       "default": true,
-      "label": "Forbidden Orb of Siphoning: a prefix may replace a suffix",
-      "description": "A stored prefix may replace a suffix (or a suffix a prefix) while the item stays within its prefix and suffix caps.",
+      "label": "禁断虹吸宝珠：前缀可以替换后缀",
+      "description": "存下的前缀可以替换后缀（后缀替换前缀同理），只要物品仍在前缀与后缀上限之内。",
       "when": {
         "enableSiphon": true
       }
@@ -1315,8 +1315,8 @@
     "siphonExactValues": {
       "type": "bool",
       "default": true,
-      "label": "Forbidden Orb of Siphoning keeps exact values",
-      "description": "The modifier keeps the values it had (an empowered one stays empowered); off, they are rolled again in its range.",
+      "label": "禁断虹吸宝珠保留原数值",
+      "description": "词缀保留它原来的数值（被强化过的仍保持强化）；关掉则按它的区间重新 roll。",
       "when": {
         "enableSiphon": true
       }
@@ -1324,8 +1324,8 @@
     "allowGiveCommand": {
       "type": "bool",
       "default": false,
-      "label": "Test command /fc give",
-      "description": "Lets /fc give put this mod's currency into the inventory, for testing (gm-commands gives items too)."
+      "label": "测试命令 /fc give",
+      "description": "允许 /fc give 把这个模组的通货放进背包，用于测试（gm-commands 也能给物品）。"
     }
   }
 }

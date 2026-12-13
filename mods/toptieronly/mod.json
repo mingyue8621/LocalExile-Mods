@@ -1,7 +1,7 @@
 {
   "id": "toptieronly",
-  "name": "Top Tier Only",
-  "description": "Forces currency-crafted and/or ground-dropped modifiers to roll the highest tier allowed by the item's Item Level, grants independent perfect numeric rolls for Currency, Ground Loot, Crafting Bench, Uniques, Implicits, and Sacred Orb / Ground Base Item Defence Percentile, and excludes Maps.",
+  "name": "只出最高阶",
+  "description": "让通货制作和/或地面掉落的词缀都 roll 到物品等级允许的最高阶；通货、地面掉落、工艺台、传奇、固定词缀、圣化宝珠与地面底子防御百分位各自独立拉满数值；地图不参与。",
   "author": "FBecalli",
   "version": "1.5.1",
   "compatibleClientVersions": [

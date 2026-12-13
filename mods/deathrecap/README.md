@@ -1,34 +1,34 @@
-﻿# Death Recap
+﻿# 死亡复盘
 
-A Path of Exile 2–style **Death Summary** panel for Path of Exile 1, by **shefskii**.
+给 Path of Exile 1 做的一套 POE2 风格**死亡总结**面板，作者 **shefskii**。
 
-When you die, Death Recap summarizes monster hits and damage over time from the last 10 seconds in your current area. It shows damage by type and lists the ailments and debuffs active at the latest damage snapshot. Open the summary with the death-screen button or read it in chat with /recap.
+死后，死亡复盘会把当前区域最近 10 秒里怪物命中的伤害与持续伤害汇总出来。它按伤害类型显示，并列出最近一次伤害快照时还在生效的异常状态与减益。可以用死亡界面的按钮打开总结，也可以在聊天栏用 /recap 看。
 
-## Features
+## 功能
 
-- **Death-screen skull button & `Alt+D` toggle:** Opens the Death Summary window right under the Resurrect panel (rebindable in LECE keybinds as *Toggle Death Recap*).
-- **Damage Taken by type:** Physical, Fire, Cold, Lightning, and Chaos bars showing taken vs. mitigated hit damage, paired with each type's DoT total (shown in the row and its tooltip).
-- **Numbered, scrollable Attackers list:** Every monster that hit you in the last 10 seconds, ranked by damage dealt with hit counts, damage-type splits, hover tooltips, mouse-wheel scrolling, and a PoE-orange scrollbar when more than 4 attackers landed hits.
-- **All ailments & debuffs:** Elemental ailments (Ignite, Chill, Freeze, Shock), alternate ailments (Scorch, Brittle, Sap), damaging ailments/DoTs (Bleeding, Poison, Corrupted Blood, Decay), and combat/ground/curse debuffs (Crushed, Maimed, Hindered, Blinded, Intimidated, Unnerved, Withered, Covered in Ash/Frost, Fire/Cold/Lightning Exposure, Curses/Marks, and hostile grounds) with percentages, stack counts, colored damage-type tooltips, and a scrollable icon strip.
-- **Zero extra downloads or custom assets:** Uses only built-in PoE1 (3.29.3c/3.29.3d) UI sprites and the two small mod DLLs.
-- **Graceful fallback:** Works without LECE via `/recap` in chat.
+- **死亡界面的骷髅按钮与 `Alt+D` 开关**：在复活面板正下方打开死亡总结窗口（可在 LECE 快捷键里改绑为 *Toggle Death Recap*）。
+- **按类型统计承受伤害**：物理、火焰、冰霜、闪电与混沌五条，分别显示命中的承受值与减免值，并与该类型的持续伤害合计成对呈现（行内与提示里都有）。
+- **带编号、可滚动的攻击者列表**：最近 10 秒里打中过你的每只怪物，按造成伤害排序，附命中次数、伤害类型拆分、悬停提示、滚轮滚动；超过 4 个攻击者时出现 POE 橙色的滚动条。
+- **全部异常与减益**：元素异常（点燃、冰缓、冰冻、感电）、替代异常（焦灼、脆弱、枯竭）、伤害型异常/持续伤害（流血、中毒、腐化之血、腐朽），以及战斗/地面/诅咒减益（压碎、致残、迟滞、致盲、恐吓、削弱、枯萎、灰烬/霜覆、火焰/冰霜/闪电曝露、诅咒/印记、敌对地面），都带百分比、层数、按伤害类型着色的提示与可滚动的图标条。
+- **不需额外下载或自制资源**：只用 PoE1（3.29.3c/3.29.3d）内置的 UI 贴图和两个小 DLL。
+- **有兜底**：没有 LECE 时，聊天栏 `/recap` 照样能用。
 
-## Chat Commands
+## 聊天命令
 
-| Command | Description |
+| 命令 | 说明 |
 |---|---|
-| `/recap` | Prints your last death summary in chat (and reopens the panel if LECE is active) |
+| `/recap` | 在聊天栏打印你最近一次的死亡总结（LECE 开着时还会重新打开面板） |
 
-## Controls (LECE)
+## 操作（LECE）
 
-| Input | Action |
+| 输入 | 动作 |
 |---|---|
-| Death-screen skull button / `Alt+D` | Toggle Death Summary panel |
-| Mouse wheel / scrollbar click | Scroll Attackers or Debuffs when the list overflows |
-| Hover any row or debuff icon | View detailed breakdown tooltip |
-| `Alt+Shift+D` | Toggle cursor-check debug readout in the footer |
+| 死亡界面骷髅按钮 / `Alt+D` | 开关死亡总结面板 |
+| 滚轮 / 点滚动条 | 列表溢出时滚动攻击者或减益 |
+| 悬停任意行或减益图标 | 查看详细拆解提示 |
+| `Alt+Shift+D` | 在页脚切换鼠标检测的调试读数 |
 
-## Requirements
+## 需求
 
-- **LocalExile 0.7.2-beta:** Uses the monster hit, damage-over-time, and active-debuff hooks merged in [LocalExile/LocalExile#1861](https://github.com/LocalExile/LocalExile/pull/1861).
-- **LECE (optional):** Client SDK `>= 1.2.3 < 2.0.0` on 3.29.3c / 3.29.3d for the native HUD panel; without LECE, `/recap` works in chat.
+- **LocalExile 0.7.2-beta**：用到怪物命中、持续伤害与当前减益的钩子，见 [LocalExile/LocalExile#1861](https://github.com/LocalExile/LocalExile/pull/1861)。
+- **LECE（可选）**：客户端 SDK `>= 1.2.3 < 2.0.0`，客户端 3.29.3c / 3.29.3d 才有原生 HUD 面板；没有 LECE 时用聊天栏 `/recap`。

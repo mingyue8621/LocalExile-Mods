@@ -3,20 +3,20 @@
   "settings": {
     "experience": {
       "type": "integer", "default": 5, "min": 1, "max": 100, "format": "multiplier",
-      "label": "Kill experience", "description": "How many times the experience every kill gives (/fast_xp)."
+      "label": "击杀经验", "description": "每次击杀给多少倍经验（/fast_xp）。"
     },
     "speed": {
       "type": "integer", "default": 50, "min": 0, "max": 300, "unit": "%",
-      "label": "Movement speed", "description": "Extra movement speed (/fast_speed)."
+      "label": "移动速度", "description": "额外增加的移动速度（/fast_speed）。"
     },
     "language": {
       "type": "choice", "default": "en",
       "options": [
-        { "value": "en", "label": "English" },
-        { "value": "zh-Hans", "label": "Simplified Chinese" },
-        { "value": "zh-Hant", "label": "Traditional Chinese" }
+        { "value": "en", "label": "英文" },
+        { "value": "zh-Hans", "label": "简体中文" },
+        { "value": "zh-Hant", "label": "繁体中文" }
       ],
-      "label": "Language", "description": "The language of /fast and the mod's chat lines (/fast_lang)."
+      "label": "语言", "description": "/fast 以及这个模组的聊天提示用哪种语言（/fast_lang）。"
     }
   }
 }

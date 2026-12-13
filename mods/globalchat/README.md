@@ -1,25 +1,22 @@
-# Global Chat
+# 全球聊天
 
-Talk to other LocalExile players, whichever server they run. While this mod is on, global, trade and whisper chat go
-through the LocalExile global chat server. Turn it off and chat is back on your own local chat server, without a restart.
-Local chat stays between the players in your area.
+和其他 LocalExile 玩家说话，不管对方跑的是哪个服。这个模组开着的时候，全局、交易与私聊都走 LocalExile 的全球聊天服务器。关掉就回到自己的本地聊天服务器，不用重启。本地聊天仍然只在同一区域内的玩家之间。
 
-If the server cannot be reached, chat says so and stays local, and tries again at an area change a minute later.
-Lines and character names pass through that server unencrypted; it stores nothing.
+服务器连不上时，聊天栏会说一声，并且保持本地，一分钟后的区域切换时再试一次。聊天内容与角色名经过那台服务器时是明文传输的；它什么也不存。
 
-## Settings
+## 设置
 
-| Setting | Default | What it is |
+| 设置 | 默认 | 是什么 |
 |---|---|---|
-| Address | `localexile-chat.duckdns.org` | the IP or host name of the chat server |
-| Port | `6113` | its port |
+| 地址 | `localexile-chat.duckdns.org` | 聊天服务器的 IP 或主机名 |
+| 端口 | `6113` | 它的端口 |
 
-Anyone can run a chat server for their own group (`src/GameServer.Chat` in LocalExile) and put its address here.
+任何人都能为自己的小圈子跑一台聊天服务器（LocalExile 里的 `src/GameServer.Chat`），把它的地址填在这里。
 
-## Chat commands
+## 聊天命令
 
-None.
+无。
 
-## LocalExile versions
+## LocalExile 版本
 
-1.1.8 works with LocalExile v0.4.3-beta, v0.5.0-beta, v0.5.1-beta, v0.5.2-beta, v0.6.0-beta, v0.6.1-beta, v0.7.0-beta and v0.7.1-beta (the same code as 1.1.2); 1.1.1 with v0.4.2-beta; 1.1.0 with v0.4.1-beta, the first with the one hook system (`GameEvents`). Its 1.0.x versions work with v0.2.0-beta to v0.4.0-beta. Needs a LocalExile with the Chat module (`ChatRoutes.Use`).
+1.1.8 适用 LocalExile v0.4.3-beta、v0.5.0-beta、v0.5.1-beta、v0.5.2-beta、v0.6.0-beta、v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta（与 1.1.2 同一份代码）；1.1.1 适用 v0.4.2-beta；1.1.0 适用 v0.4.1-beta，是第一个用单钩子系统（`GameEvents`）的版本。它的 1.0.x 版本适用 v0.2.0-beta 到 v0.4.0-beta。需要带 Chat 模块（`ChatRoutes.Use`）的 LocalExile。

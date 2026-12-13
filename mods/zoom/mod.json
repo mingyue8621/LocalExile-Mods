@@ -1,7 +1,7 @@
 {
   "id": "zoom",
-  "name": "Zoom",
-  "description": "A wider view in normal play: the camera stands further back, and /zoom sets how far.",
+  "name": "视角缩放",
+  "description": "平时看得更远：镜头拉远，/zoom 决定拉多远。",
   "author": "evrydayjunglist",
   "version": "1.1.0",
   "compatibleClientVersions": [

@@ -1,7 +1,7 @@
 {
   "id": "dynamicweather",
-  "name": "Dynamic Weather & Time",
-  "description": "Adds configurable per-area chances for time-of-day lighting, global .env weather, and optional .ao particle weather layers with indoor/outdoor, biome, and hot/cold vibe coherence.",
+  "name": "动态天气与时间",
+  "description": "按区域配置时间/光照、全局 .env 天气，以及可选的 .ao 粒子天气层的出现概率，并兼顾室内/室外、地貌与冷热氛围的一致性。",
   "author": "marshmellion",
   "version": "0.1.0",
   "compatibleClientVersions": [

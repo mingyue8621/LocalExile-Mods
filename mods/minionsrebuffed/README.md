@@ -1,52 +1,43 @@
-# Minions Rebuffed
+# 召唤物强化
 
-A server script for LocalExile `0.7.3-beta` in all leagues. It requires the Game module.
-For source installs, `0.7.3-beta` adds script discovery in the `Server/` folder.
+给 LocalExile `0.7.3-beta` 写的服务端脚本模组，所有联赛可用。需要 Game 模块。
+源码安装的话，`0.7.3-beta` 起会在 `Server/` 目录里自动发现脚本。
 
-The default settings approximate earlier minion balance. A level 20 Raise Spectre gem raises
-level 76 spectres, and a level 25 gem raises level 83 spectres. Other minion skills gain 25% more
-life and, except for item-based damage, 25% more damage at every gem level. Regular Minion Damage
-Support scales from 25% to 49% more damage over levels 1–20. Both regular and Awakened Minion
-Damage Support lose the life penalty. Kills by your minions, totems, traps and mines also count
-toward your own on-kill effects.
+默认设置近似早期的召唤物平衡。宝石 20 级的唤醒灵体召出 76 级灵体，25 级的召出 83 级。其他召唤物技能在每个宝石等级
+都获得 25% 更多生命，以及（物品类伤害除外）25% 更多伤害。普通召唤物伤害辅助在 1–20 级间从 25% 更多提到 49% 更多。
+普通与觉醒的召唤物伤害辅助都去掉那条生命惩罚。你的召唤物、图腾、陷阱与地雷造成的击杀，也算进你自己的击杀时效果。
 
-## Commands
+## 命令
 
-- `/spectre` targets the nearest eligible corpse within 80 units.
-- `/spectre <name>` limits the search to names containing the supplied text, ignoring case.
-  For example, `/spectre flame sentinel` matches a multi-word name.
+- `/spectre` 会选 80 单位内最近的合格尸体。
+- `/spectre <名字>` 只搜索名字里含这段文字的目标，不区分大小写。例如 `/spectre flame sentinel` 能匹配多词的名字。
 
-Use the command while alive and outside town with a usable, self-cast Raise Spectre skill.
-It picks the first eligible base or transfigured version. Totems, traps and mines cannot aim
-at a specific corpse. The corpse must belong to a hostile monster the server supports.
-Shattered and consumed corpses are excluded. Some bosses may behave differently as spectres.
+活着、在城镇外、身上有可用的自身施放唤醒灵体技能时才能用。它挑第一个合格的底子或转化版本。图腾、陷阱与地雷
+没法指定尸体。尸体必须属于服务端支持的敌对怪物。已被打碎与被消耗的尸体不算。有些首领变成灵体后行为可能不一样。
 
-The command requests a normal cast. Costs, cast restrictions and summon limits still apply.
-Another player can consume the corpse before the cast finishes. By default, the command
-suppresses Spell Echo for that cast only. Manual casts keep their normal repeats.
+这条命令请求的是一次普通施放。消耗、施放限制与召唤上限仍然生效。别的玩家可能在施放完成前把尸体用掉。
+默认情况下，这条命令只为那一次施放压掉法术回响。手动施放仍然照常重复。
 
-## Settings
+## 设置
 
-Saving changes in Waypoint reloads the mod without a server restart. Invalid values fall back
-to their declared defaults. The game refreshes existing minions when it recalculates their stats.
-Disabling the mod removes its command and modifiers. Spectres raised through the skill follow
-the game's normal persistence rules.
+在启动器里保存改动会重载模组，不用重启服务端。无效的值会退回它声明的默认值。游戏在重算属性时会刷新已经存在的
+召唤物。禁用模组会移除它的命令与加成。通过技能召出的灵体按游戏原本的持久化规则处理。
 
-| Setting | Default | Range / Type | Effect |
+| 设置 | 默认 | 范围 / 类型 | 作用 |
 | --- | --- | --- | --- |
-| `enabled` | `true` | bool | Enable the command and all modifiers. |
-| `spectres.oldLevel` | `true` | bool | Approximate the pre-3.19 level curve for base and transfigured Raise Spectre. |
-| `spectres.extraLevels` | `0` | `-20`..`30` | Adjust the chosen level curve before applying the cap. |
-| `spectres.maxLevel` | `100` | `1`..`100` | Cap the final monster level. The minimum level is 1. |
-| `spectres.moreDamage` | `0` | `-90`..`1000` (%) | Multiply spectre damage by this percentage adjustment. |
-| `spectres.moreLife` | `0` | `-90`..`1000` (%) | Multiply spectre life by this percentage adjustment. |
-| `spectres.anyCorpse` | `true` | bool | Allow normally restricted corpses. Turning this off disables `/spectre` and restores normal corpse rules. |
-| `spectres.uniques` | `true` | bool | Include unique monsters when `anyCorpse` is on. Turning this off also excludes unique bosses. |
-| `spectres.bosses` | `true` | bool | Include unique map, Atlas and pinnacle bosses when `uniques` is on. |
-| `spectres.commandIgnoresSpellEcho` | `true` | bool | Suppress Spell Echo repeats for `/spectre`. |
-| `minions.oldScaling` | `true` | bool | Apply the following two multipliers to non-spectre minion skills. |
-| `minions.moreDamage` | `25` | `0`..`1000` (%) | Increase damage except for Animate Guardian, Animate Weapon, Blink Arrow, Mirror Arrow and their variants. |
-| `minions.moreLife` | `25` | `0`..`1000` (%) | Increase life, including for skills excluded from the damage bonus. |
-| `supports.oldMinionDamage` | `true` | bool | Increase regular Minion Damage Support scaling. Awakened damage stays unchanged. |
-| `supports.noLifePenalty` | `true` | bool | Remove the 25% less maximum life penalty from both versions of Minion Damage Support. |
-| `kills.minionKillsAreYours` | `true` | bool | Apply your on-kill effects to kills by your minions, totems, traps and mines. |
+| `enabled` | `true` | bool | 启用命令与所有加成。 |
+| `spectres.oldLevel` | `true` | bool | 对底子与转化版唤醒灵体，近似 3.19 之前的等级曲线。 |
+| `spectres.extraLevels` | `0` | `-20`..`30` | 在应用等级上限之前，调整选定的等级曲线。 |
+| `spectres.maxLevel` | `100` | `1`..`100` | 给最终怪物等级封顶。最低等级是 1。 |
+| `spectres.moreDamage` | `0` | `-90`..`1000`（%） | 灵体伤害乘以这个百分比调整。 |
+| `spectres.moreLife` | `0` | `-90`..`1000`（%） | 灵体生命乘以这个百分比调整。 |
+| `spectres.anyCorpse` | `true` | bool | 允许通常受限的尸体。关掉会禁用 `/spectre` 并恢复正常的尸体规则。 |
+| `spectres.uniques` | `true` | bool | `anyCorpse` 开着时把传奇怪物也包含进来。关掉同时也排除传奇首领。 |
+| `spectres.bosses` | `true` | bool | `uniques` 开着时，把传奇地图、异界与巅峰首领也包含进来。 |
+| `spectres.commandIgnoresSpellEcho` | `true` | bool | `/spectre` 压掉法术回响的重复。 |
+| `minions.oldScaling` | `true` | bool | 把下面两个倍率套到非灵体的召唤物技能上。 |
+| `minions.moreDamage` | `25` | `0`..`1000`（%） | 提高伤害，但幻化守卫、幻化武器、闪现箭、镜像箭及其变体除外。 |
+| `minions.moreLife` | `25` | `0`..`1000`（%） | 提高生命，包括那些拿不到伤害加成的技能。 |
+| `supports.oldMinionDamage` | `true` | bool | 提高普通召唤物伤害辅助的成长。觉醒版伤害不变。 |
+| `supports.noLifePenalty` | `true` | bool | 去掉两个版本召唤物伤害辅助上「25% 更少最大生命」的惩罚。 |
+| `kills.minionKillsAreYours` | `true` | bool | 你的召唤物、图腾、陷阱与地雷造成的击杀，套用你的击杀时效果。 |

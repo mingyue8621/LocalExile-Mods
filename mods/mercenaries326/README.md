@@ -1,48 +1,56 @@
-# 3.26 Mercenaries
+# 3.26 佣兵
 
-Brings Path of Exile 3.26 Mercenaries of Trarthus to every class and ascendancy from level 1:
+把流放之路 3.26 的「塔萨斯的佣兵」带给所有职业与升华，从 1 级起即可使用：
 
-- **Permanent mercenaries for all classes:** Grants `can_have_active_mercenary_follower` and all 7 `mercenary_can_use_unique_*` stats (Rings, Amulet, Belt, Helmet, Boots, Gloves, Weapons/Shields/Quivers) to every character.
-- **Unique Body Armours:** Allows permanent mercenaries to equip Unique Body Armours (enabled by default; configurable in `settings.json`).
-- **Optional all-zone spawning:** When enabled, spawns a mercenary encounter in every campaign combat zone, and in every map that can have one, once the character has reached The Mud Flats (never in The Twilight Strand, nor in The Coast / The Tidal Island before reaching The Mud Flats), scaled to player level. Boss arenas, maps where mercenaries are disabled and Ruthless campaigns stay without one.
-- **Luminary bonuses, on by default:** Every character gets bonuses of the Luminary ascendancy from level 1 unless you turn them off; each can be turned off on its own. Independently toggle Noble Blood's `-30%` damage penalty (off by default for 3.26 parity), Oath of Fealty, Golden Glory, Loyal Bodyguard, Bestowed Knighthood, Legendary Arms' `+8%` more damage per unique item, and all 7 Luminary small passives without double-stacking on Luminary characters.
+- **全职业永久佣兵：** 给每个角色授予 `can_have_active_mercenary_follower` 以及全部 7 条 `mercenary_can_use_unique_*`
+  属性（戒指、项链、腰带、头盔、鞋子、手套、武器/盾牌/箭袋）。
+- **传奇胸甲：** 允许永久佣兵装备传奇胸甲（默认开启，可在 `settings.json` 中配置）。
+- **可选的全区生成：** 开启后，在角色抵达泥沼平原之后，于每个剧情战斗区域以及每张可容纳佣兵的地图生成佣兵遭遇
+  （绝不出现在暮光海滩，也不会在抵达泥沼平原前出现在海岸/潮汐岛），强度按玩家等级缩放。Boss 场地、禁佣兵的地图
+  与无情模式剧情不会生成。
+- **光耀者加成，默认开启：** 每个角色从 1 级起即获得光耀者升华的加成，除非你关掉；各项可单独关闭。可独立开关：
+  「高贵血脉」的 `-30%` 伤害惩罚（默认关闭，以对齐 3.26 原版）、「效忠誓约」、「金色荣耀」、「忠诚护卫」、
+  「授勋骑士」、「传说武器」的每件传奇 `+8%` 更多伤害，以及全部 7 个光耀者小天赋（在光耀者角色身上不会重复叠加）。
 
-## Optional client plugin for LECE (formerly NativeMods)
+## 可选的 LECE（原 NativeMods）客户端插件
 
-This is a **dual mod** (`nativeClient.required = false`):
+这是一个**双端模组**（`nativeClient.required = false`）：
 
-- **With LECE 1.2.3 or later (`Client/` -> `mercenaries326.Client.dll`):** Unlocks the native **Hire** button in `EncounterMercenaryLoadout` for all classes and enables native drag-and-drop / Ctrl+click equipping of **Unique Body Armours** in `MercenaryLoadout`. The plugin activates automatically when this server mod is enabled and restores stock 3.29 client behavior immediately when disabled or unloaded.
-- **Without LECE (vanilla client):** All server mechanics work out of the box, with `/merc326 hire` and `/merc326 equip` chat commands providing graceful fallbacks for the two client-side UI gates.
+- **配合 LECE 1.2.3 或更高版本（`Client/` -> `mercenaries326.Client.dll`）：** 为所有职业解锁
+  `EncounterMercenaryLoadout` 中原生的**雇佣**按钮，并在 `MercenaryLoadout` 中启用**传奇胸甲**的原生拖放 / Ctrl+点击
+  装备。本服务端模组启用时插件自动生效；停用或卸载后立即恢复 3.29 客户端的原厂行为。
+- **不装 LECE（原版客户端）：** 服务端机制全部开箱可用，两个客户端 UI 门禁由 `/merc326 hire` 与 `/merc326 equip`
+  聊天命令兜底。
 
-## Chat commands
+## 聊天命令
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| `/merc326` or `/merc326 status` | Shows active settings and whether the LECE client plugin is connected |
-| `/merc326 hire [join\|reserve]` | Vanilla client fallback: starts a permanent Hire duel on the current area's open mercenary encounter (`join` by default, or `reserve`) |
-| `/merc326 equip [1-3]` | Vanilla client fallback: equips an identified Unique Body Armour from your cursor or inventory onto your invited (or specified slot 1–3) permanent mercenary |
+| `/merc326` 或 `/merc326 status` | 显示当前设置以及 LECE 客户端插件是否已连接 |
+| `/merc326 hire [join\|reserve]` | 原版客户端兜底：对当前区域开放的佣兵遭遇发起永久雇佣决斗（默认 `join`，也可 `reserve`） |
+| `/merc326 equip [1-3]` | 原版客户端兜底：把光标上或背包中已鉴定的传奇胸甲装备到已邀请（或指定 1–3 号位）的永久佣兵身上 |
 
-## Settings
+## 设置
 
-Editable in Waypoint or `data/mods/mercenaries326.json`:
+可在 Waypoint 或 `data/mods/mercenaries326.json` 中修改：
 
-| Setting | Default | Description |
+| 设置 | 默认 | 说明 |
 |---|---|---|
-| `allowUniqueBodyArmour` | `true` | Allow permanent mercenaries to equip Unique Body Armours |
-| `spawnInAllZones` | `false` | Spawn a mercenary in every campaign combat zone, and every map that can have one, after reaching The Mud Flats, scaled to player level |
-| `enableNobleBloodDamagePenalty` | `false` | Apply Luminary Noble Blood's `-30%` less Mercenary & Minion Damage penalty |
-| `enableOathOfFealty` | `true` | Link skills cost 50% less, infinite attachment duration, and you do not die when your linked permanent mercenary dies |
-| `enableGoldenGlory` | `true` | Additive Light Radius modifiers apply to Link Skill buff effect on your permanent mercenary |
-| `enableLoyalBodyguard` | `true` | 20% hit damage taken from nearest permanent mercenary before Life/ES (if higher life); 40% damage taken recouped as Life (if lower life) |
-| `enableBestowedKnighthood` | `true` | +50% permanent mercenary non-curse aura effect and 100% chance to taunt on hit |
-| `enableLegendaryArmsDamageBonus` | `true` | +8% more Mercenary & Minion Damage per equipped unique item |
-| `enableLuminarySmallNodes` | `true` | Grant all 7 Luminary small passives (+30% Mercenary & Minion Life, +45% Mercenary & Minion Damage, +20% Link Cast Speed, +35% Light Radius) |
+| `allowUniqueBodyArmour` | `true` | 允许永久佣兵装备传奇胸甲 |
+| `spawnInAllZones` | `false` | 抵达泥沼平原后，在每个剧情战斗区域与每张可容纳佣兵的地图生成佣兵，强度按玩家等级缩放 |
+| `enableNobleBloodDamagePenalty` | `false` | 施加光耀者「高贵血脉」的 `-30%` 更少佣兵与召唤物伤害惩罚 |
+| `enableOathOfFealty` | `true` | 链接技能消耗降低 50%、附着时间无限，且你链接的永久佣兵死亡时你不会死亡 |
+| `enableGoldenGlory` | `true` | 加成型光照范围词缀作用于你永久佣兵的链接技能增益效果 |
+| `enableLoyalBodyguard` | `true` | 受到的击中伤害先由最近的永久佣兵承担 20%（当其生命更高时）；伤害的 40% 回复为生命（当其生命更低时） |
+| `enableBestowedKnighthood` | `true` | 永久佣兵的非诅咒光环效果 +50%，且击中时有 100% 概率嘲讽 |
+| `enableLegendaryArmsDamageBonus` | `true` | 每件已装备传奇物品使佣兵与召唤物伤害 +8% 更多 |
+| `enableLuminarySmallNodes` | `true` | 授予全部 7 个光耀者小天赋（+30% 佣兵与召唤物生命、+45% 佣兵与召唤物伤害、+20% 链接施法速度、+35% 光照范围） |
 
-Saving a setting, or `/mod_reload mercenaries326`, reloads the mod, which can send your active mercenary to the reserve: invite them again in town.
-Until your next area change, `/merc326 status` then shows LECE as a vanilla client; the plugin itself keeps working.
+保存任一设置，或执行 `/mod_reload mercenaries326`，都会重载模组，这可能把你当前生效的佣兵送回待命池：回城重新邀请即可。
+在下次切换区域之前，`/merc326 status` 会把 LECE 显示为原版客户端；插件本身仍在正常工作。
 
-## Compatibility
+## 兼容性
 
-Version 1.1.1 requires a LocalExile build containing [#1968](https://github.com/LocalExile/LocalExile/pull/1968).
-LocalExile 0.7.4-beta and earlier lack the destination area fields. Use a build of main with that change
-for testing. The encounter roll uses the destination even when a player opens a map from a hideout.
+1.1.1 版需要包含 [#1968](https://github.com/LocalExile/LocalExile/pull/1968) 的 LocalExile 构建。
+LocalExile 0.7.4-beta 及更早版本缺少目标区域字段，测试请使用带该改动的主干构建。遭遇判定使用目标区域，即使玩家是从
+藏身处开启地图也是如此。

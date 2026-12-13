@@ -1,48 +1,58 @@
-# Skip Campaign
+# 跳过剧情
 
-Adds an opt-in **Skip Campaign** toggle to Path of Exile 3.29 character creation so new characters can spawn directly in **Karui Shores** at endgame level with campaign quest flags, passive skill books, Kitava resistance penalties, waypoints, refund points, Labyrinth ascendancy trials, and starting gold automatically applied.
+在流放之路 3.29 的角色创建界面加一个**跳过剧情**开关（默认不勾选），新角色可直接出生在终局等级、位于**卡鲁海岸**，
+并自动应用剧情任务标记、天赋技能书、奇塔弗抗性罚值、传送点、洗点、迷宫升华试炼以及初始金币。
 
-## Optional LECE Client Plugin
+## 可选的 LECE 客户端插件
 
-This is a **dual mod** for LECE (formerly NativeMods), the LocalExile Client Extender (`nativeClient.required = false`, zero `rawAccess` required):
+这是一个面向 LECE（原 NativeMods，即 LocalExile Client Extender）的**双端模组**（`nativeClient.required = false`，
+不需要任何 `rawAccess`）：
 
-- **With LECE 1.2.4 or later (`Client/` -> `skip-campaign.Client.dll` + `client-assets/`):**
-  - Injects a **Skip Campaign** checkbox directly into every League Selection card (`LeagueOverlay` via `ScreenSlot.LeagueCardModes`) and the Create Character bar (`ScreenSlot.CreateCharacterBar`). All of them show one choice, for the character being created whatever its league.
-  - Tags outgoing `C→S 0x12` (`CreateCharacter.S78`) with `|nm:skip_campaign=1` when checked, resets the checkbox on successful creation, and preserves it if creation fails (for example, name already taken).
-  - Spawns the new character directly in Karui Shores at the configured level with `SuppressStartKit = true` (no Twilight Strand flash), applies all one-time progression on first login, and shows a green **Campaign Skipped** HUD toast.
-- **Without LECE (vanilla client):**
-  - The server mod works cleanly out of the box, with `/skipcampaign apply` providing the exact same one-time progression and teleport to Karui Shores.
+- **配合 LECE 1.2.4 或更高版本（`Client/` -> `skip-campaign.Client.dll` + `client-assets/`）：**
+  - 直接把**跳过剧情**复选框注入每个赛季选择卡片（经 `ScreenSlot.LeagueCardModes` 的 `LeagueOverlay`）与创建角色栏
+    （`ScreenSlot.CreateCharacterBar`）。它们表现一致，都作用于正在创建的角色，无论它属于哪个赛季。
+  - 勾选时给发出的 `C→S 0x12`（`CreateCharacter.S78`）打上 `|nm:skip_campaign=1` 标记；创建成功后复位复选框，创建
+    失败（例如名字已被占用）则保留勾选状态。
+  - 让新角色按配置等级直接出生在卡鲁海岸，并置 `SuppressStartKit = true`（不再闪一下暮光海滩）；首次登录时应用全部
+    一次性进度，并弹出绿色的 **Campaign Skipped** HUD 提示。
+- **不装 LECE（原版客户端）：**
+  - 服务端模组开箱即用，`/skipcampaign apply` 提供完全相同的一次性进度并传送到卡鲁海岸。
 
-## Good to know
+## 注意事项
 
-- A character created with **Skip Campaign** ticked starts with **no items**: no starter weapon, gem, flasks or scrolls. `/skipcampaign apply` leaves the character's items as they are.
-- The starting gold goes to the shared league stash **once per skipped character**, so players can repeat it with new characters. Set `startingGold` to `0` on a shared server.
-- The ascendancy points are granted, but the ascendancy class is still chosen in a Labyrinth. `grantAscendancyTrials` also completes the Trials of Ascendancy, so the Labyrinths are open.
-- When the skip is refused (disabled, or no completed character in the league), the character starts normally and a chat message says why.
-- Waypoint does not install a mod with a client half while LocalExile uses a linked Client folder.
+- 勾选**跳过剧情**创建的角色**没有任何物品**：没有初始武器、宝石、药剂或卷轴。`/skipcampaign apply` 则保留角色原有
+  物品不动。
+- 初始金币发放到赛季共享仓库，**每个被跳过的角色各发一次**，所以玩家可以不断开新角色重复领取。共享服务器上请把
+  `startingGold` 设为 `0`。
+- 只发放升华点数，升华职业仍需在迷宫中选定。`grantAscendancyTrials` 同时会完成升华试炼，因此迷宫可直接进入。
+- 跳过被拒绝时（已禁用，或该赛季没有已通关角色），角色按正常流程开始，并在聊天栏说明原因。
+- 当 LocalExile 使用链接的 Client 目录时，Waypoint 不会安装带客户端部分的模组。
 
-## Chat commands
+## 聊天命令
 
-| Command | What it does |
+| 命令 | 作用 |
 |---|---|
-| `/skipcampaign` or `/skipcampaign status` | Shows active settings, whether this character has skipped the campaign, and whether the LECE client plugin is connected |
-| `/skipcampaign apply` | Vanilla-client fallback: applies the configured campaign skip progression to the current character (respecting `enabled` and `requireLeagueCompletion`) and travels to the starting town |
+| `/skipcampaign` 或 `/skipcampaign status` | 显示当前设置、本角色是否已跳过剧情、以及 LECE 客户端插件是否已连接 |
+| `/skipcampaign apply` | 原版客户端兜底：对当前角色应用配置好的跳过剧情进度（遵守 `enabled` 与 `requireLeagueCompletion`），并传送到起始城镇 |
 
-## Settings
+## 设置
 
-Editable in Waypoint or `data/mods/skip-campaign.json`:
+可在 Waypoint 或 `data/mods/skip-campaign.json` 中修改：
 
-| Setting | Default | Description |
+| 设置 | 默认 | 说明 |
 |---|---|---|
-| `enabled` | `true` | Enable or disable campaign skipping on character creation and `/skipcampaign apply` |
-| `requireLeagueCompletion` | `false` | Require at least one living character in the exact same league (respecting SSF and Hardcore death isolation) at or above Lv.68 or in Karui Shores |
-| `startingAreaId` | `2_11_endgame_town` | Starting town `WorldAreas` Id assigned before first login (Karui Shores); an Id that is not a town is ignored and the default used |
-| `startingLevel` | `68` | Starting character level (`1`–`100`) |
-| `grantCampaignPassiveBooks` | `true` | Grant all Acts 1–10 campaign Book of Skill quest flags (`+23` passive points; Bandits are left open so you can still choose) |
-| `grantAscendancyTrials` | `true` | Complete the Normal, Cruel and Merciless Trials of Ascendancy and award those Labyrinths' ascendancy points (`6` points) on first login |
-| `startingGold` | `50000` | Gold credited to the shared league stash on each skipped character's first login (`0`–`10000000`) |
-| `refundPoints` | `20` | Minimum passive refund points granted on first login (`0`–`255`) |
+| `enabled` | `true` | 是否在角色创建与 `/skipcampaign apply` 时启用跳过剧情 |
+| `requireLeagueCompletion` | `false` | 要求同一赛季（遵守 SSF 与硬核死亡隔离）中至少有一个存活角色等级达到或超过 68 级，或已在卡鲁海岸 |
+| `startingAreaId` | `2_11_endgame_town` | 首次登录前指定的起始城镇 `WorldAreas` Id（卡鲁海岸）；非城镇的 Id 会被忽略并改用默认值 |
+| `startingLevel` | `68` | 起始角色等级（`1`–`100`） |
+| `grantCampaignPassiveBooks` | `true` | 发放第 1–10 章全部技能书任务标记（`+23` 天赋点；盗贼任务保持未选，仍可自选） |
+| `grantAscendancyTrials` | `true` | 首次登录时完成普通、残酷、无情三档升华试炼，并发放对应迷宫的升华点（`6` 点） |
+| `startingGold` | `50000` | 每个被跳过角色首次登录时计入赛季共享仓库的金币（`0`–`10000000`） |
+| `refundPoints` | `20` | 首次登录时发放的最低洗点数量（`0`–`255`） |
 
-## Compatibility
+## 兼容性
 
-Works with LocalExile **0.7.0-beta** and **0.7.1-beta** (requires the `GameEvents.CharacterCreated` and `IPlayerWorld` progression hooks merged in [LocalExile PR #1620](https://github.com/LocalExile/LocalExile/pull/1620)). For the in-client character-creation checkbox, enable LECE (formerly NativeMods) in [Waypoint](https://github.com/LocalExile/Waypoint/pull/54).
+兼容 LocalExile **0.7.0-beta** 与 **0.7.1-beta**（需要
+[LocalExile PR #1620](https://github.com/LocalExile/LocalExile/pull/1620) 合入的 `GameEvents.CharacterCreated` 与
+`IPlayerWorld` 进度钩子）。要启用客户端内的创建角色复选框，请在 [Waypoint](https://github.com/LocalExile/Waypoint/pull/54)
+中开启 LECE（原 NativeMods）。

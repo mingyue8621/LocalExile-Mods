@@ -1,7 +1,7 @@
 {
   "id": "fastcampaign",
-  "name": "Fast Campaign",
-  "description": "A faster campaign: 5x kill experience, +50% movement speed, and /fast lists the commands that skip ahead.",
+  "name": "快速剧情",
+  "description": "更快的剧情流程：击杀经验 5 倍、移速 +50%，/fast 会列出能跳关的那些命令。",
   "author": "LocalExile",
   "version": "1.2.2",
   "compatibleClientVersions": [

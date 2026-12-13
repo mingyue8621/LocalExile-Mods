@@ -1,7 +1,7 @@
 {
   "id": "qol",
-  "name": "Quality of Life",
-  "description": "Quality-of-life actions with LECE in-game buttons and /qol chat commands: smart Deposit All (special tabs, affinities, named tabs, Chart Locker), stash-open leftmost/Shift-Currency tab defaults & auto-collapsed tab list, inventory/stash sort, Identify All (inventory, stash tab, and filter-shown ground loot via F4), Vendor Tab, 3-to-1 Map Upgrade, filter-aware Bring Loot (F5), Auto-Collect Gold, Auto-Remove Hidden Loot, Auto-Stash Currency/Fragments/Scarabs, scroll-free portal keybind, /qol recipes (unlock all Crafting Bench recipes), native pickup price popups (with Live Economy), Unique Copies overflow, and optional requirement toggles.",
+  "name": "体验优化",
+  "description": "一堆体验优化动作，LECE 里有游戏内按钮，也能用 /qol 聊天命令：智能全部存入（专属页、亲和、命名页、图表柜）、开仓库默认最左页 / Shift 开通货页并自动收起页签、背包与仓库整理、全部鉴定（背包、仓库页，以及按 F4 过滤出的地面掉落）、交易页、3 合 1 地图升级、按过滤器拾取战利品（F5）、自动收金币、自动清除被过滤隐藏的掉落、自动存通货/碎片/圣甲虫、免卷轴的传送门快捷键、/qol recipes（解锁全部工艺台配方）、原生拾取价格弹窗（配合实时经济）、传奇副本溢出，以及可选的需求开关。",
   "author": "marshmellion",
   "version": "1.0.8",
   "compatibleClientVersions": [

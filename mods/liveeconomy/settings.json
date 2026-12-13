@@ -3,81 +3,81 @@
   "settings": {
     "orderSlots": {
       "type": "integer", "default": 20, "min": 1, "max": 100,
-      "label": "Order slots",
-      "description": "How many orders a player can have at once."
+      "label": "挂单数量",
+      "description": "一名玩家同时可以挂多少单。"
     },
     "standardPrices": {
       "type": "choice", "default": "standard",
       "options": [
-        { "value": "standard", "label": "Standard" },
-        { "value": "current", "label": "Current league" }
+        { "value": "standard", "label": "标准" },
+        { "value": "current", "label": "当前联赛" }
       ],
-      "label": "Prices in Standard",
-      "description": "The official Path of Exile league whose prices the Standard league here trades at."
+      "label": "标准联赛的价格",
+      "description": "本服的标准联赛按官方哪个联赛的价格交易。"
     },
     "leaguePrices": {
       "type": "choice", "default": "current",
       "options": [
-        { "value": "current", "label": "Current league" },
-        { "value": "standard", "label": "Standard" }
+        { "value": "current", "label": "当前联赛" },
+        { "value": "standard", "label": "标准" }
       ],
-      "label": "Prices in other leagues",
-      "description": "The official Path of Exile league whose prices every other league here trades at, Hardcore among them."
+      "label": "其他联赛的价格",
+      "description": "本服其他所有联赛（包括专家）按官方哪个联赛的价格交易。"
     },
     "spreadScale": {
       "type": "number", "default": 1, "min": 0, "max": 5, "step": 0.1, "format": "multiplier",
-      "label": "Spread",
-      "description": "Multiplies how far from the official price Faustus trades: 1% for the busiest items, up to 10% for the rarest. Lower is cheaper; 0 trades at the price itself."
+      "label": "价差",
+      "description": "浮士德成交价离官方价有多远的倍数：最热闹的物品 1%，最稀有的到 10%。越低越便宜；0 就按原价成交。"
     },
     "volumeShare": {
       "type": "number", "default": 0.1, "min": 0, "max": 1, "step": 0.01, "format": "percent",
-      "label": "Share of the market",
-      "description": "How much of an item's official hourly trade Faustus offers in an hour, and at least one of it on each of 6 steps. 0: no limit, every order fills at once."
+      "label": "市场份额",
+      "description": "浮士德每小时提供某件物品官方每小时成交量的多少，6 个阶段每段至少 1 件。0：不限量，每单立即成交。"
     },
     "patientRange": {
       "type": "number", "default": 1, "min": 0, "max": 1, "step": 0.1, "format": "percent",
-      "label": "Patient orders",
-      "description": "How much of the way from the buying price to the selling price an order fills with time. 100%: as a live market, so a player can earn the spread. 50%: only up to the official price, so they cannot. 0: none."
+      "label": "耐心挂单",
+      "description": "挂单随时间从买入价往卖出价走多少。100%：像真实市场，玩家可以赚到价差。50%：最多只到官方价，赚不到。0：完全不走。"
     },
     "patientSpeed": {
       "type": "number", "default": 1, "min": 0.1, "max": 100, "step": 0.1, "format": "multiplier",
-      "label": "Patient order speed",
-      "description": "How much faster such orders fill: by default at most 5 minutes for the busiest items and 12 hours for the rarest."
+      "label": "耐心挂单速度",
+      "description": "这类挂单成交快多少倍：默认最热闹的物品最多 5 分钟、最稀有的 12 小时。"
     },
     "catchUpHours": {
       "type": "integer", "default": 168, "min": 0, "max": 168, "unit": "hours",
-      "label": "Trading while away",
-      "description": "How many hours away an order catches up on when the player returns. 0: only the current hour's price counts."
+      "label": "离线期间的交易",
+      "description": "玩家回来时，挂单补算多少小时。0：只算当前小时的价格。"
     },
     "goldFee": {
       "type": "number", "default": 1, "min": 0.1, "max": 10, "step": 0.1, "format": "multiplier",
-      "label": "Gold fee",
-      "description": "Multiplies the gold an order pays."
+      "label": "金币费用",
+      "description": "挂单支付金币的倍数。"
     },
     "maxRateAgeDays": {
       "type": "number", "default": 7, "min": 1, "max": 365, "unit": "days",
-      "label": "Oldest rates",
-      "description": "Rates older than this are not traded at: the market shows no stock until new ones arrive."
+      "label": "最旧汇率",
+      "description": "比这更旧的汇率不参与交易：市场会显示成没有库存，直到有新汇率进来。"
     },
     "faustusSpeaks": {
       "type": "bool", "default": true,
-      "label": "Faustus speaks",
-      "description": "He says a line when an order is placed or filled."
+      "label": "浮士德说话",
+      "description": "挂单或成交时他会说一句。"
     },
     "host": {
       "type": "text", "default": "localexile-chat.duckdns.org",
-      "label": "Server address",
-      "description": "The IP or host name of the rates server. Empty: this mod gets the rates from GGG itself."
+      "label": "服务器地址",
+      "description": "汇率服务器的 IP 或主机名。留空：这个模组直接从 GGG 取汇率。"
     },
     "port": {
       "type": "integer", "default": 6114, "min": 0, "max": 65535,
-      "label": "Server port",
-      "description": "The port of the rates server. 0: this mod gets the rates from GGG itself."
+      "label": "服务器端口",
+      "description": "汇率服务器的端口。0：这个模组直接从 GGG 取汇率。"
     },
     "directHours": {
       "type": "integer", "default": 168, "min": 24, "max": 168, "unit": "hours",
-      "label": "History without a server",
-      "description": "With no server, how many hours of GGG's digests to keep: about 1 MB each, read once. Fewer use less disk, memory and time, and price fewer rare items.", "advanced": true
+      "label": "不用服务器时的历史",
+      "description": "没有服务器时，保留 GGG 多少小时的摘要：每份约 1 MB，只读一次。越少越省磁盘、内存与时间，但能给稀有物品定价的也越少。", "advanced": true
     }
   }
 }

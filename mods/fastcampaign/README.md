@@ -1,26 +1,27 @@
-# Fast Campaign
+# 快速剧情
 
-A faster campaign: more experience from kills, extra movement speed, and `/fast`, which lists shortcuts provided by the optional `gm-commands` mod (waypoints, area travel, level). Its chat lines are in English, Simplified or Traditional Chinese.
+更快的剧情：击杀给更多经验、额外移动速度，还有 `/fast` 会列出可选 `gm-commands` 模组提供的跳关捷径（传送点、区域传送、等级）。它的聊天提示支持英文、简体中文与繁体中文。
 
-| Command | Does |
+| 命令 | 作用 |
 |---|---|
-| `/fast` | its settings, and the commands that skip ahead |
-| `/fast_xp <1-100>` | sets the kill experience multiplier (saved) |
-| `/fast_speed <0-300>` | sets the extra movement speed in the current area and saves it for subsequent areas |
-| `/fast_lang <en \| zh-Hans \| zh-Hant>` | sets the language of its chat lines (saved) |
+| `/fast` | 它的设置，以及能跳关的那些命令 |
+| `/fast_xp <1-100>` | 设置击杀经验倍数（会保存） |
+| `/fast_speed <0-300>` | 设置当前区域的额外移动速度，并为之后区域保存 |
+| `/fast_lang <en \| zh-Hans \| zh-Hant>` | 设置它聊天提示的语言（会保存） |
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `experience` | 5 | kill experience multiplier (1 to 100) |
-| `speed` | 50 | extra movement speed, % (0 to 300) |
-| `language` | en | `en`, `zh-Hans` or `zh-Hant` |
+| `experience` | 5 | 击杀经验倍数（1 到 100） |
+| `speed` | 50 | 额外移动速度，%（0 到 300） |
+| `language` | en | `en`、`zh-Hans` 或 `zh-Hant` |
 
-The settings apply to all players in every league. Anyone can read `/fast`. Only a loopback connection on the server machine can change the settings in chat.
+设置对所有联赛的所有玩家生效。谁都能看 `/fast`。只有服务器机器上的回环连接才能通过聊天改设置。
 
-Off by default: `/mod_enable fastcampaign` in game, or Waypoint's Mods section.
+默认关闭：游戏里用 `/mod_enable fastcampaign`，或者在启动器的模组页打开。
 
-Movement speed changes from chat or Waypoint take effect on the next active game frame. Setting the bonus to `0` or disabling Fast Campaign removes its movement speed bonus.
+通过聊天或启动器改的移动速度，在下一个活动游戏帧生效。把加成设成 `0` 或关掉快速剧情，它的移动速度加成
+就消失了。
 
-## Compatibility
+## 兼容性
 
-Fast Campaign 1.2.2 targets LocalExile 0.6.0-beta, 0.6.1-beta and 0.7.0-beta through 0.7.3-beta.
+快速剧情 1.2.2 面向 LocalExile 0.6.0-beta、0.6.1-beta 与 0.7.0-beta 到 0.7.3-beta。

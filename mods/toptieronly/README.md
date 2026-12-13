@@ -1,63 +1,70 @@
-# Top Tier Only (`toptieronly`)
+# 只出最高阶（`toptieronly`）
 
-Forces newly rolled explicit modifiers on Magic and Rare items to select the highest modifier tier allowed by the item's Item Level (`Level <= ItemLevel`), grants independent perfect numeric rolls for Currency Crafting, Ground Loot, the Crafting Bench, Uniques, Implicits, and Sacred Orb / Ground Base Item Defence Percentile, and excludes Maps by default.
+让魔法与稀有物品上新 roll 的明文词缀，都取物品等级允许的最高阶（`Level <= ItemLevel`）；并让通货制作、地面掉落、
+工艺台、传奇、固定词缀、圣化宝珠与地面底子防御百分位各自独立地 roll 满数值；默认排除地图。
 
-## Compatibility
+## 兼容性
 
-- **LocalExile:** `0.7.3-beta`
-- **Dependency:** Game (for league-specific item, tier and unique data)
-- **Leagues:** All (`"leagues": "all"`)
-- **Hot Reload:** Supported (`/mod_reload toptieronly`, `/mod_disable toptieronly`)
+- **LocalExile：** `0.7.3-beta`
+- **依赖：** Game（取联赛专属的物品、阶位与传奇数据）
+- **联赛：** 全部（`"leagues": "all"`）
+- **热重载：** 支持（`/mod_reload toptieronly`、`/mod_disable toptieronly`）
 
-## Features
+## 功能
 
-- **Mod Base**
-  - **Status:** Master switch for the entire mod.
-  - **Using Currency - Top Item Tier Only:** Whenever currency orbs (Transmutation, Alteration, Augmentation, Alchemy, Regal, Chaos, Exalted, etc.) roll new explicit modifiers on Magic or Rare items, each newly rolled modifier is promoted to the highest tier available in its modifier family for the item's current Item Level. Fractured and pre-existing preserved modifiers remain untouched.
-  - **On Drop Ground Loot - Top Item Tier Only:** Upgrades explicit modifiers on Magic and Rare items dropped on the ground to the highest tier allowed by the item's Item Level.
-- **Max Rolls**
-  - **Currency:** Maximizes numeric stat values within the rolled tier on Magic and Rare items during currency crafting.
-  - **On Drop Ground Loot:** Maximizes numeric stat values on Magic and Rare items dropped on the ground (works independently of tier promotion).
-  - **Crafting Bench:** Maximizes numeric values on modifiers applied via the Crafting Bench.
-  - **Unique:** Maximizes numeric values on Unique item explicit modifiers when rolled with currency (e.g. Divine Orb) or dropped.
-  - **Implicit:** Maximizes newly rolled numeric values on Implicit modifiers (base implicits, Vaal corrupted implicits, Synthesis implicits, etc.).
-  - **Base Item Percentile:** Maximizes the base defence percentile roll (Armour, Evasion, Energy Shield, Ward) when using a Sacred Orb, and also applies to ground drops whenever either ground loot option is enabled.
-- **Exclude**
-  - **Exclude Maps:** Prevents all Top Tier Only and Max Roll rules from modifying Maps.
+- **词缀阶位**
+  - **总开关：** 整个模组的主开关。
+  - **通货制作 — 只取最高阶：** 只要通货（蜕变、改造、增幅、点金、富豪、混沌、崇高……）在魔法或稀有物品上 roll 出新明文词缀，
+    每条新 roll 出的词缀都会被提到它所在词缀族里、该物品当前物品等级允许的最高阶。已破碎的与原有的词缀不动。
+  - **地面掉落 — 只取最高阶：** 把掉在地上的魔法与稀有物品的明文词缀，提升到该物品等级允许的最高阶。
+- **满数值**
+  - **通货：** 用通货制作魔法与稀有物品时，把该阶位内的数值拉到最高。
+  - **地面掉落：** 掉在地上的魔法与稀有物品，数值拉到最高（与阶位提升相互独立）。
+  - **工艺台：** 通过工艺台加上去的词缀，数值拉到最高。
+  - **传奇：** 用通货（比如神圣石）roll 出或掉落时，传奇物品明文词缀的数值拉到最高。
+  - **固定词缀：** 新 roll 出的固定词缀（底子固定、瓦尔腐化、追忆等）数值拉到最高。
+  - **底子百分位：** 用圣化宝珠时把底子防御百分位（护甲、闪避、能量护盾、守护）拉到最高；只要开了任意一个地面掉落选项，
+    地面掉落也一样。
+- **排除**
+  - **排除地图：** 让「只出最高阶」与「满数值」的所有规则都不作用于地图。
 
-Tier promotion uses the current league's eligible affix pool and requires the same modifier type, generation type and full family list. Essence-only and bench affixes are excluded. A Divine Orb can maximize values without changing tiers. Applying Hinekora's Lock leaves the item rolls alone. Mirrored and vestigial items are skipped.
+阶位提升用的是当前联赛的可用词缀池，并要求词缀类型、生成类型与完整词缀族列表都一致。只属于精华与工艺台的词缀会被排除。
+神圣石可以在不改阶位的前提下把数值拉满。使用希内科拉之锁不会改动物品的 roll。镜像与残迹物品会被跳过。
 
-The bench compares consecutive observations of the same item while the bench is open. It skips ambiguous changes, including a move and craft in the same message batch, a missing previous observation after reload, or a reroll identical to the old roll. Reinsert the item after a reload. Disabling the mod stops future changes. It does not undo completed crafts or drops.
+工艺台是在台子开着的时候，比较同一件物品连续几次观察的结果。歧义的变化会被跳过，包括同一条消息里既移动又制作、
+重载之后缺了上一次观察、或者重 roll 的结果与原来一模一样。重载之后请把物品重新放进去。禁用模组只会停止以后的改动，
+不会撤销已经完成的制作或掉落。
 
-## Chat Commands
+## 聊天命令
 
-Anyone can read status. Only a loopback connection on the server machine can change the server-wide settings in chat.
+谁都能看状态。只有服务器机器上的回环连接才能通过聊天改这些全服设置。
 
-| Command | Description |
+| 命令 | 说明 |
 |---|---|
-| `/tto` | Displays the current status of all settings grouped by category. |
-| `/tto_toggle` | Enables or disables the entire mod (**Status**). |
-| `/tto_items` | Toggles **Using Currency - Top Item Tier Only**. |
-| `/tto_drops` | Toggles **On Drop Ground Loot - Top Item Tier Only**. |
-| `/tto_maxroll` | Toggles **Max Rolls - Currency**. |
-| `/tto_drops_maxroll` | Toggles **Max Rolls - On Drop Ground Loot**. |
-| `/tto_bench` | Toggles **Max Rolls - Crafting Bench**. |
-| `/tto_uniques` | Toggles **Max Rolls - Unique**. |
-| `/tto_implicits` | Toggles **Max Rolls - Implicit**. |
-| `/tto_base` | Toggles **Max Rolls - Base Item Percentile**. |
-| `/tto_maps` | Toggles **Exclude Maps**. |
+| `/tto` | 按类别分组显示所有设置的当前状态。 |
+| `/tto_toggle` | 打开或关闭整个模组（**总开关**）。 |
+| `/tto_items` | 切换 **通货制作 — 只取最高阶**。 |
+| `/tto_drops` | 切换 **地面掉落 — 只取最高阶**。 |
+| `/tto_maxroll` | 切换 **满数值 — 通货**。 |
+| `/tto_drops_maxroll` | 切换 **满数值 — 地面掉落**。 |
+| `/tto_bench` | 切换 **满数值 — 工艺台**。 |
+| `/tto_uniques` | 切换 **满数值 — 传奇**。 |
+| `/tto_implicits` | 切换 **满数值 — 固定词缀**。 |
+| `/tto_base` | 切换 **满数值 — 底子百分位**。 |
+| `/tto_maps` | 切换 **排除地图**。 |
 
-## Settings (`settings.json`)
+## 设置（`settings.json`）
 
-Settings can be edited directly in **Waypoint** (under the mod's settings panel) or via chat commands, which persist changes to `data/mods/toptieronly.json`:
+可以直接在**启动器**里改（模组的设置面板），也可以用聊天命令改，命令会把改动写进 `data/mods/toptieronly.json`：
 
-- **`modBase.enabled`** (`bool`, default: `true`): Master switch for the mod.
-- **`modBase.craftItems`** (`bool`, default: `true`): Enables Item-Level-capped top tier promotion on currency crafting.
-- **`modBase.applyToGroundDrops`** (`bool`, default: `false`): Enables Item-Level-capped top tier promotion on ground loot drops.
-- **`maxRolls.maxRollsCurrency`** (`bool`, default: `false`): Maximizes numeric rolls on Magic/Rare items during currency crafting.
-- **`maxRolls.maxRollsGroundDrops`** (`bool`, default: `false`): Maximizes numeric rolls on Magic/Rare items dropped on the ground.
-- **`maxRolls.perfectCraftingBench`** (`bool`, default: `true`): Maximizes numeric rolls on Crafting Bench modifiers.
-- **`maxRolls.maxUniqueRolls`** (`bool`, default: `true`): Maximizes numeric rolls on Unique items.
-- **`maxRolls.maxImplicitRolls`** (`bool`, default: `true`): Maximizes numeric rolls on Implicit modifiers.
-- **`maxRolls.maxBasePercentile`** (`bool`, default: `true`): Maximizes base defence percentile rolls (`DefenceBaseRoll = 31`) when using a Sacred Orb, and on ground drops when ground loot options are active.
-- **`exclude.excludeMaps`** (`bool`, default: `true`): Excludes Maps from all rules.
+- **`modBase.enabled`**（`bool`，默认 `true`）：模组总开关。
+- **`modBase.craftItems`**（`bool`，默认 `true`）：通货制作时，按物品等级上限提升到最高阶。
+- **`modBase.applyToGroundDrops`**（`bool`，默认 `false`）：地面掉落时，按物品等级上限提升到最高阶。
+- **`maxRolls.maxRollsCurrency`**（`bool`，默认 `false`）：通货制作魔法/稀有物品时，数值 roll 拉满。
+- **`maxRolls.maxRollsGroundDrops`**（`bool`，默认 `false`）：地面掉落魔法/稀有物品时，数值 roll 拉满。
+- **`maxRolls.perfectCraftingBench`**（`bool`，默认 `true`）：工艺台词缀的数值 roll 拉满。
+- **`maxRolls.maxUniqueRolls`**（`bool`，默认 `true`）：传奇物品的数值 roll 拉满。
+- **`maxRolls.maxImplicitRolls`**（`bool`，默认 `true`）：固定词缀的数值 roll 拉满。
+- **`maxRolls.maxBasePercentile`**（`bool`，默认 `true`）：用圣化宝珠时把底子防御百分位 roll 拉满（`DefenceBaseRoll = 31`）；
+  开了地面掉落相关选项时，地面掉落也一样。
+- **`exclude.excludeMaps`**（`bool`，默认 `true`）：所有规则都不作用于地图。

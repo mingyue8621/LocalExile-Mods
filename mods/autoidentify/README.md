@@ -1,22 +1,22 @@
-# Auto Identify
+# 自动鉴定
 
-Magic, rare and unique items drop already identified, so you can read them on the ground without Scrolls of Wisdom.
+魔法、稀有与传奇物品掉落时即已鉴定，因此不必用智慧卷轴，直接在地上就能看清属性。
 
-It covers every newly generated ground item: monster kills, chests, strongboxes and league encounters. Items a player
-drops are not touched, and rewards that go straight into a window or the inventory are not changed.
+覆盖所有新生成的地面物品：怪物击杀、箱子、保险箱与赛季遭遇。玩家自己丢出的物品不受影响，直接进入窗口或背包的
+奖励也不会被改动。
 
-## Settings
+## 设置
 
-Each rarity is on or off in Waypoint (all on by default). Changing a setting reloads the mod; it applies to the next drop.
+每种稀有度在 Waypoint 中单独开关（默认全开）。改动设置会重载模组，对下一次掉落实时生效。
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| Magic items | on | magic items drop identified |
-| Rare items | on | rare items drop identified |
-| Unique items | on | unique items drop identified |
+| 魔法物品 | 开 | 魔法物品掉落即鉴定 |
+| 稀有物品 | 开 | 稀有物品掉落即鉴定 |
+| 传奇物品 | 开 | 传奇物品掉落即鉴定 |
 
-No chat commands.
+无聊天命令。
 
-## Compatibility
+## 兼容性
 
-Works with LocalExile v0.7.2-beta (the `GameEvents.GroundItemPreparing` hook).
+兼容 LocalExile v0.7.2-beta（`GameEvents.GroundItemPreparing` 钩子）。

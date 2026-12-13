@@ -1,7 +1,7 @@
 {
   "id": "pob",
-  "name": "POB",
-  "description": "Preview and import a character build through a configured external PoB converter（提示已汉化）",
+  "name": "POB 角色导入",
+  "description": "通过管理员配置好的外部 PoB 转换器，预览并导入一份角色配置。",
   "author": "nikolos89",
   "version": "1.0.8",
   "compatibleClientVersions": [
