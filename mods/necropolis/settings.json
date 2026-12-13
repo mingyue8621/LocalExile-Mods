@@ -11,20 +11,20 @@
       "max": 5.0,
       "step": 0.1,
       "format": "multiplier",
-      "label": "Coffin Drop Rate Multiplier",
-      "description": "Multiplier for the base Filled Coffin drop chance from monsters in maps and acts (1.0 = standard balance)."
+      "label": "棺木掉率倍率",
+      "description": "地图与剧情中怪物掉落「装满的棺木」的基础概率倍率（1.0 = 标准平衡）。"
     },
     "boss_guaranteed_coffin": {
       "type": "bool",
       "default": true,
-      "label": "Guaranteed Coffin from Map/Act Bosses",
-      "description": "Guarantee at least one Filled Coffin drops when slaying a map or act boss."
+      "label": "地图/剧情首领必掉棺木",
+      "description": "击杀地图首领或剧情首领时，保证至少掉落一件装满的棺木。"
     },
     "auto_collect_coffins": {
       "type": "bool",
       "default": true,
-      "label": "Auto-Collect Coffins in Radius",
-      "description": "Automatically pick up dropped Filled Coffins within radius around your character directly into the Coffin Locker."
+      "label": "范围内自动拾取棺木",
+      "description": "自动拾取角色周围范围内掉落的装满的棺木，直接存入棺木柜。"
     },
     "auto_collect_radius": {
       "type": "number",
@@ -32,8 +32,8 @@
       "min": 50,
       "max": 300,
       "step": 10,
-      "label": "Auto-Collect Pickup Radius",
-      "description": "Radius (in game units) for magnetic auto-collection of dropped Filled Coffins around your character."
+      "label": "自动拾取半径",
+      "description": "磁吸自动拾取角色周围掉落棺木的半径（游戏单位）。"
     },
     "toast_duration_sec": {
       "type": "number",
@@ -42,8 +42,8 @@
       "max": 10.0,
       "step": 0.5,
       "unit": "s",
-      "label": "Auto-Collect Toast Duration (sec)",
-      "description": "Duration in seconds of the popup toast notification when auto-collecting a coffin (0.0 disables toasts). Synced with ImGui."
+      "label": "自动拾取提示时长（秒）",
+      "description": "自动拾取棺木时弹窗提示持续多少秒（0.0 表示不弹）。与 ImGui 同步。"
     },
     "adjacency_effect_multiplier": {
       "type": "number",
@@ -52,20 +52,20 @@
       "max": 2.0,
       "step": 0.1,
       "format": "multiplier",
-      "label": "Adjacency Effect Multiplier",
-      "description": "Multiplier for graveyard adjacency, row, and column effect bonuses between buried coffins (1.0 = standard 25% / 40% neighbor bonuses)."
+      "label": "相邻加成倍率",
+      "description": "已埋棺木之间相邻、同行、同列效果加成的倍率（1.0 = 标准的相邻 25% / 40% 加成）。"
     },
     "show_hideout_widget": {
       "type": "bool",
       "default": true,
-      "label": "Show Hideout Coffin Widget",
-      "description": "Show the compact Necropolis coffin icon widget to the left of the Skill Bar in Hideout."
+      "label": "显示藏身处棺木小控件",
+      "description": "在藏身处技能栏左侧显示紧凑的亡者之城棺木图标控件。"
     },
     "enableMonsterDrops": {
       "type": "bool",
       "default": true,
-      "label": "Enable Filled Coffin drops",
-      "description": "Allow slain monsters to drop Filled Coffins with Necropolis crafting mods."
+      "label": "启用装满的棺木掉落",
+      "description": "允许被击杀的怪物掉落带亡者之城打造词缀的装满的棺木。"
     },
     "coffinDropChancePct": {
       "type": "number",
@@ -74,14 +74,14 @@
       "max": 100,
       "step": 0.5,
       "format": "percent",
-      "label": "Base Filled Coffin drop chance (%)",
-      "description": "Base percentage chance for a normal monster to drop a Filled Coffin (scaled by monster rarity)."
+      "label": "装满棺木的基础掉率（%）",
+      "description": "普通怪物掉落装满棺木的基础百分比概率（随怪物稀有度缩放）。"
     },
     "debugLogging": {
       "type": "bool",
       "default": false,
-      "label": "Debug logging",
-      "description": "Log Necropolis catalog loads and coffin drops to the Gateway console."
+      "label": "调试日志",
+      "description": "把亡者之城目录加载与棺木掉落写进 Gateway 控制台。"
     }
   }
 }

@@ -1,56 +1,51 @@
-# Passive Loadouts
+# 天赋预设
 
-Each character has three named loadouts. Tree 1 starts with your current build. Trees 2 and 3 start with empty
-equipment slots and no allocated nodes. Switching is free. You still pay the normal costs when you refund nodes
-on the active tree. A switch never awards passive or refund points. Restoring an allocated tree consumes an unused
-one-time free reset, as allocating a passive would.
+每个角色有三套命名的预设。第 1 套以你当前的天赋开局；第 2、3 套开局时装备栏为空、未分配任何天赋点。切换免费。
+在当前这套上洗点时，仍按正常价格付费。切换本身不会给天赋点或洗点。还原一套已分配的天赋时，会消耗一次未用过的
+一次性免费重置，与分配一个天赋点同理。
 
-## Commands
+## 命令
 
-| Command | Effect |
+| 命令 | 作用 |
 |---|---|
-| `/tree` or `/tree list` | Show the active loadout and passive, jewel and gear counts for all three. |
-| `/tree <number or name>` | Switch by number (1–3) or case-insensitive name. |
-| `/tree rename <new name>` | Rename the active loadout. |
-| `/tree rename <number or name> <new name>` | Rename a specific loadout, for example `/tree rename 2 Bossing`. |
+| `/tree` 或 `/tree list` | 显示当前生效的预设，以及三套预设各自的天赋点、珠宝与装备数量。 |
+| `/tree <编号或名字>` | 按编号（1–3）或不分大小写的名字切换。 |
+| `/tree rename <新名字>` | 重命名当前生效的预设。 |
+| `/tree rename <编号或名字> <新名字>` | 重命名指定预设，例如 `/tree rename 2 Bossing`。 |
 
-Names must be unique and contain at least one letter. Use up to 32 letters, digits, spaces, hyphens or underscores.
-The first word cannot be `list` or `rename`. Use the slot number to disambiguate a name that starts with another
-loadout's name.
+名字必须唯一且至少含一个字母，最多 32 个字母、数字、空格、连字符或下划线。首词不能是 `list` 或 `rename`。
+如果名字以另一套预设的名字开头，用编号来区分。
 
-## Optional LECE client
+## 可选的 LECE 客户端
 
-The passive tree header and inventory show three buttons. Brackets mark the active loadout. Click another button
-to switch. To rename a loadout, click the active button in the passive tree header, then press Enter or click Save.
-The commands work without LECE. There are no settings.
+天赋树页眉与背包里会显示三个按钮，方括号标出当前生效的预设，点另一个即可切换。要重命名，点天赋树页眉里当前生效的
+按钮，然后回车或点保存。没有 LECE 时命令照样可用。本模组没有设置项。
 
-## What switches
+## 会切换什么
 
-- Ordinary passives, mastery effects, passive tree jewels and supported cluster allocations.
-- Equipped items, including both weapon sets, flasks and socketed gems. Each loadout keeps its own items.
-- Skill bar bindings and slot options for both weapon sets.
-- The main ascendancy class and its nodes. A slot saved before your first ascendancy uses your current class.
-  Switching between different classes reloads the current area in place. Labyrinth awards stay on the character.
-- Second ascendancy nodes. If their Wildwood or Bloodline choice has changed, switch back to that choice first.
+- 普通天赋、精通效果、天赋树珠宝以及受支持的集群珠宝分配。
+- 已装备物品，含两套武器、药剂与镶嵌的宝石。每套预设有自己的物品。
+- 两套武器各自的技能栏绑定与槽位选项。
+- 主升华职业及其节点。在你首次升华之前保存的预设会用你当前的职业。在不同职业之间切换会在原地重载当前区域。
+  迷宫的奖励留在角色身上。
+- 第二升华节点。若其荒野或血脉选择已经改变，请先切回该选择。
 
-Level, point awards, refund points, tattoos, Wildwood charms and the second ascendancy choice stay on the character.
-Remove charms first if their sockets would become unavailable. A loadout must fit the current point budgets,
-class and socket graph. Unsupported cluster layouts and disconnected allocations block switching.
+等级、点数奖励、洗点、纹身、荒野护符与第二升华选择都留在角色身上。如果护符的插槽会变得不可用，请先取下护符。
+一套预设必须符合当前的点数预算、职业与插槽图。不受支持的集群布局与断开的分配会阻止切换。
 
-Switch while alive with an empty cursor and no open trade or vendor offers. Remove unidentified, reserved, stolen, locked or
-transformed items first. If a switch is refused, your active build stays in place.
+请在角色存活、光标为空、且没有打开的交易或商人报价时切换。请先取下未鉴定、被保留、被偷取、被锁定或被转化的物品。
+若切换被拒绝，当前生效的天赋保持不动。
 
-## Saves
+## 存档
 
-Back up `data/mods/passiveloadouts/` together with your character database. Each character ID has a separate
-folder scoped to its account and league. Names never become paths. The two alternating files contain the inactive
-loadouts and all three names. The character save holds the committed slot and checksum under `passiveloadouts`.
-A missing, corrupt or incompatible save blocks changes. Restore a matching backup instead of swapping files
-manually. Earlier development builds that kept the entire loadout in the character save are unsupported.
+`data/mods/passiveloadouts/` 要与角色数据库一起备份。每个角色 ID 有一个独立文件夹，按账号与赛季隔离。名字绝不会
+变成路径。两个交替的文件保存非活动预设与三个名字。角色存档在 `passiveloadouts` 下保存已提交的槽位与校验和。
+存档缺失、损坏或不兼容都会阻止改动。请还原一份匹配的备份，不要手动换文件。早期把整套预设存进角色存档的开发版
+不受支持。
 
-Disabling the mod leaves the active build equipped. Switch back and move items out of inactive loadouts before
-removing the mod if you need those items without it.
+停用模组后，当前生效的天赋保持装备状态。若你在没有本模组的情况下也需要那些物品，请先切回并把物品从非活动预设中
+取出来，再移除模组。
 
-## Compatibility
+## 兼容性
 
-Targets LocalExile `0.7.4-beta`. The server uses APIs added after `0.7.3-beta`.
+面向 LocalExile `0.7.4-beta`。服务端用到了 `0.7.3-beta` 之后新增的 API。

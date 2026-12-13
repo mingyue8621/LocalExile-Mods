@@ -1,7 +1,7 @@
 {
   "id": "necropolis",
-  "name": "Necropolis Craft & Coffins",
-  "description": "Core Necropolis corpse-crafting in a 2D 64-plot Morgue & Coffin Locker UI with magnetic auto-collect and Undertaker Arimor.",
+  "name": "亡者之城打造与棺木",
+  "description": "把亡者之城的尸体打造做成 2D 的 64 格太平间与棺木柜界面，带磁吸自动拾取与殡葬人阿里莫尔。",
   "author": "sodaveins",
   "version": "1.0.7",
   "compatibleClientVersions": ["0.7.4-beta"],

@@ -1,7 +1,7 @@
 {
   "id": "passiveloadouts",
-  "name": "Passive Loadouts",
-  "description": "Keep several named passive skill trees per character and switch between them from tabs on the passive tree (LECE) or with /tree, as the Atlas keeps its trees.",
+  "name": "天赋预设",
+  "description": "每个角色可保存多套命名的天赋树，在天赋树页用标签（需 LECE）或 /tree 命令切换，和舆图保存多套天赋一个思路。",
   "author": "Tippz",
   "version": "1.1.1",
   "compatibleClientVersions": ["0.7.4-beta"],
