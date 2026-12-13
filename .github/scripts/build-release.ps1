@@ -121,7 +121,12 @@ if ($manifest.nativeClient) {
     }
     # Only a named folder: the default, client, is the Client project's own folder on Windows.
     if ($manifest.nativeClient.payloadDir) {
-        Copy-Item -LiteralPath (Join-Path $folder $manifest.nativeClient.payloadDir) -Destination $stage -Recurse
+        $payloadTarget = Join-Path $stage $manifest.nativeClient.payloadDir
+        # A script mod's root copy above already brought the payload folder across (forbiddencrafting's client-assets
+        # sits in the mod root and is not in the excluded names), so copying it here again is a duplicate item.
+        if (-not (Test-Path -LiteralPath $payloadTarget)) {
+            Copy-Item -LiteralPath (Join-Path $folder $manifest.nativeClient.payloadDir) -Destination $stage -Recurse
+        }
     } elseif ($manifest.nativeClient.overlays -or $manifest.nativeClient.datPatches) { throw "mods/$Id brings client files: name their folder in nativeClient.payloadDir." }
 }
 
