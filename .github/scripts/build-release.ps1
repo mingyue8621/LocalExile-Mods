@@ -74,20 +74,15 @@ if ($projects.Count -eq 1) {
     # The server's own assemblies and LocalExile's modules are referenced, not shipped: every mod uses the Gateway's. A
     # copy of one in the mod's folder would load as a type of its own. The mod's own assembly is shipped also while
     # LocalExile still has a module of that name (a module that became this mod).
-    # -Encoding UTF8: this checkout's Modules carry Chinese text (汉化), and Windows PowerShell 5.1 reads a BOM-less UTF-8
-    # file as ANSI, which turns a module.json with Chinese into invalid JSON and stops the build.
     $server = @(Get-ChildItem -LiteralPath (Join-Path $LocalExileRoot 'Modules') -Filter 'module.json' -File -Recurse |
-        ForEach-Object { [IO.Path]::GetFileName((Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).assembly) } |
+        ForEach-Object { [IO.Path]::GetFileName((Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).assembly) } |
         Where-Object { $_ -ne "$Id.dll" })
     Get-ChildItem -LiteralPath $output -File |
         Where-Object { $_.Extension -ne '.pdb' -and $_.Name -notlike 'GameServer.*' -and $_.Name -notin $server } |
         Copy-Item -Destination $stage
-    # The folders it brings: the leagues and world data (mods/Directory.Build.props copies them to the build), and a
-    # program it runs beside itself (playertitle's overlay), built into overlay/ by its own target.
-    Get-ChildItem -LiteralPath $output -Directory | Where-Object { $_.Name -in 'Leagues', 'sql', 'overlay' } |
+    # The leagues and world data it brings (mods/Directory.Build.props copies them to the build).
+    Get-ChildItem -LiteralPath $output -Directory | Where-Object { $_.Name -in 'Leagues', 'sql' } |
         Copy-Item -Destination $stage -Recurse
-    # Debug symbols stay out of the release, in those folders too.
-    Get-ChildItem -LiteralPath $stage -Recurse -File -Filter '*.pdb' | ForEach-Object { [IO.File]::Delete($_.FullName) }
     $built = 'project'
 } else {
     $rootScripts = @(Get-ChildItem -LiteralPath $folder -Filter '*.cs' -File)
@@ -121,10 +116,8 @@ if ($manifest.nativeClient) {
     }
     # Only a named folder: the default, client, is the Client project's own folder on Windows.
     if ($manifest.nativeClient.payloadDir) {
-        $payloadTarget = Join-Path $stage $manifest.nativeClient.payloadDir
-        # A script mod's root copy above already brought the payload folder across (forbiddencrafting's client-assets
-        # sits in the mod root and is not in the excluded names), so copying it here again is a duplicate item.
-        if (-not (Test-Path -LiteralPath $payloadTarget)) {
+        $payloadDest = Join-Path $stage $manifest.nativeClient.payloadDir
+        if (-not (Test-Path -LiteralPath $payloadDest)) {
             Copy-Item -LiteralPath (Join-Path $folder $manifest.nativeClient.payloadDir) -Destination $stage -Recurse
         }
     } elseif ($manifest.nativeClient.overlays -or $manifest.nativeClient.datPatches) { throw "mods/$Id brings client files: name their folder in nativeClient.payloadDir." }

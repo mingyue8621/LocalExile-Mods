@@ -3,10 +3,11 @@
   "name": "死亡复盘",
   "description": "给 POE1 做了一套 POE2 风格的死亡总结：死后能看到一共吃了多少伤害、多快吃完，每种伤害类型各吃了多少、减免了多少，持续伤害成对列出；攻击者带编号可以滚动查看，还有当前异常状态与减益、以及致命一击。Alt+D 开关面板（需要 LECE）；/recap 在聊天栏打印。轻量，并在实机客户端上做过性能验证。",
   "author": "shefskii",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibleClientVersions": [
     "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "tags": [
     "Quality of Life",

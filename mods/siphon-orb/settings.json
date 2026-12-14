@@ -15,6 +15,12 @@
       "label": "允许跨前后缀替换（容量够时）",
       "description": "开启后，只要目标物品的前缀/后缀上限仍然满足，偷来的前缀可以替换后缀，反之亦然。"
     },
+    "allowCrossClassImbue": {
+      "type": "bool",
+      "default": false,
+      "label": "Allow Cross-Item-Class Imbuing",
+      "description": "When false (default), Charged Orbs can only imbue modifiers onto destination items with compatible item classes, domains, and tags. Enabling this bypasses class, domain and tag checks. Item level, modifier groups, crafting restrictions and affix limits still apply."
+    },
     "preserveExactRolledValues": {
       "type": "bool",
       "default": true,

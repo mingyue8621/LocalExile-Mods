@@ -3,11 +3,9 @@
   "name": "虹吸宝珠",
   "description": "新增「虹吸宝珠」与「充能虹吸宝珠」两种自制通货：带原生重组台风格的词缀选择界面（也可用 /siphon 指令），从一件魔法或稀有物品上偷走一条固定词缀，再赋到另一件物品上。",
   "author": "mrnamwen",
-  "version": "1.1.0",
+  "version": "1.2.2",
   "compatibleClientVersions": [
-    "0.7.1-beta",
-    "0.7.2-beta",
-    "0.7.3-beta"
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [
@@ -16,8 +14,8 @@
   "leagues": "all",
   "enabled": true,
   "nativeClient": {
-    "required": false,
-    "sdkVersionRange": ">=1.2.3 <2.0.0",
+    "required": true,
+    "sdkVersionRange": ">=1.6.11 <2.0.0",
     "supportedBuilds": [
       "3.29.3d",
       "3.29.3c"
@@ -71,8 +69,8 @@
     ],
     "serverHalf": {
       "id": "siphon-orb",
-      "minVersion": "1.0.0",
-      "supportsGracefulFallback": true,
+      "minVersion": "1.2.1",
+      "supportsGracefulFallback": false,
       "channelName": "siphon-orb"
     }
   }

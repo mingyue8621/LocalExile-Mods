@@ -1,7 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
+  "renamed": {
+    "magnetRadius": "maxMagnetRadius",
+    "pickupRadius": "maxPickupRadius",
+    "mergeRadius": "maxMergeRadius"
+  },
   "settings": {
-    "magnetRadius": {
+    "maxMagnetRadius": {
       "type": "integer",
       "default": 60,
       "min": 5,
@@ -10,7 +15,7 @@
       "unit": "格",
       "description": "把掉落物吸到身边的扫描半径，单位是格（服务端上限 80 格）。"
     },
-    "pickupRadius": {
+    "maxPickupRadius": {
       "type": "integer",
       "default": 50,
       "min": 5,
@@ -19,7 +24,7 @@
       "unit": "格",
       "description": "一次范围内拾取覆盖的半径，单位是格（服务端上限 80 格）。"
     },
-    "mergeRadius": {
+    "maxMergeRadius": {
       "type": "integer",
       "default": 60,
       "min": 5,

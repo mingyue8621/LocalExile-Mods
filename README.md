@@ -73,7 +73,7 @@ works with. The maintainers publish the releases of the mods in this repository.
 | [loottools](mods/loottools/) | 结合物品过滤器的整套拾取工具：掉落磁吸、范围拾取、地面掉落原子合并、物品过滤器快速重载，可选 LECE 悬浮窗与快捷键，另有 /loottools 聊天指令备用。 |
 | [lootweights](mods/lootweights/) | 调整掉落数量、稀有度、金币、地图、物品种类、地图里的命运卡与圣甲虫，以及单种通货、命运卡和圣甲虫的权重。 |
 | [mapdrop](mods/mapdrop/) | 控制每次击杀掉多少地图：按怪物稀有度给概率，掉落与当前地图同阶（或固定阶数），首领必掉。 |
-| [mercenaries326](mods/mercenaries326/) | 把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。 |
+| [mercenaries326](mods/mercenaries326/) | 把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、十次遭遇的决斗淘汰属性、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。 |
 | [minionsrebuffed](mods/minionsrebuffed/) | 提高召唤物属性与唤醒灵体等级，恢复「召唤物伤害辅助」的加成，把召唤物的击杀也算作你的击杀，并为通常召不起来的尸体加上 /spectre。 |
 | [namesmith](mods/namesmith/) | 给稀有掉落与稀有怪物起有主题的生成名字（可在 names.json 里自定），还能用 /rename 给鼠标上的任意物品起自定义名字。 |
 | [necropolis](mods/necropolis/) | 把亡者之城的尸体打造做成 2D 的 64 格太平间与棺木柜界面，带磁吸自动拾取与殡葬人阿里莫尔。 |

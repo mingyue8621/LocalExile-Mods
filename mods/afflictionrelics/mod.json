@@ -3,9 +3,10 @@
   "name": "苦痛遗物",
   "description": "把苦痛（Affliction）赛季的「That Which Was Taken」与荒野护符（Wildwood charm）恢复成自然掉落（护符插槽随荒野原始主义者一同提供）。",
   "author": "Gerden",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "compatibleClientVersions": [
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "script",
   "depends": [

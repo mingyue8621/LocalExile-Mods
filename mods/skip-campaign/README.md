@@ -1,60 +1,53 @@
 # 跳过剧情
 
-在流放之路 3.29 的角色创建界面加一个**跳过剧情**开关（默认不勾选），新角色可直接出生在终局等级、位于**卡鲁海岸**，
-并自动应用剧情任务标记、天赋技能书、奇塔弗抗性罚值、传送点、洗点、迷宫升华试炼以及初始金币。
+在流放之路 3.29 的创建角色界面加一个可选的**跳过剧情**开关，让新角色直接出生在**卡鲁海岸**（或其它配置的城镇）、拿到终局等级，并自动补齐：剧情任务标记、万神殿神明、莉莉·罗斯的第 6 章宝石商店与藏身处、天赋与洗点之书、奇塔弗的抗性惩罚、1 到 10 章的城镇与野外传送点、洗点数、迷宫升华试炼以及起始金币。
 
 ## 可选的 LECE 客户端插件
 
-这是一个面向 LECE（原 NativeMods，即 LocalExile Client Extender）的**双端模组**（`nativeClient.required = false`，
-不需要任何 `rawAccess`）：
+这是给 LECE（LocalExile Client Extender）的**双半边模组**（`nativeClient.required = false`，不需要任何 `rawAccess`）：
 
-- **配合 LECE 1.2.4 或更高版本（`Client/` -> `skip-campaign.Client.dll` + `client-assets/`）：**
-  - 直接把**跳过剧情**复选框注入每个赛季选择卡片（经 `ScreenSlot.LeagueCardModes` 的 `LeagueOverlay`）与创建角色栏
-    （`ScreenSlot.CreateCharacterBar`）。它们表现一致，都作用于正在创建的角色，无论它属于哪个赛季。
-  - 勾选时给发出的 `C→S 0x12`（`CreateCharacter.S78`）打上 `|nm:skip_campaign=1` 标记；创建成功后复位复选框，创建
-    失败（例如名字已被占用）则保留勾选状态。
-  - 让新角色按配置等级直接出生在卡鲁海岸，并置 `SuppressStartKit = true`（不再闪一下暮光海滩）；首次登录时应用全部
-    一次性进度，并弹出绿色的 **Campaign Skipped** HUD 提示。
+- **装 LECE 1.6.11 或更高（`Client/` → `skip-campaign.Client.dll` + `client-assets/`）：**
+  - 在每张联赛选择卡里直接注入一个暖金色的**跳过剧情**复选框（通过 `ScreenSlot.LeagueCardModes` 注入 `LeagueOverlay`），悬停提示说明「只作用于下一个角色」以及无装备警告。
+  - 在创建角色名字框正上方停靠一条居中、760×76 VU 的镜像提示条（`ScreenSlot.CreateCharacterBar`），勾选时显示**无装备开局**。首次与服务端握手之前，提示条把卡鲁海岸与 68 级当作默认值；同步之后显示服务端的目的地与等级，直到断开。
+  - 勾选时给发出的 `C→S 0x12`（`CreateCharacter.S78`）打上 `|nm:skip_campaign=1`（取消勾选时显式删掉这个键），创建成功、退出界面/取消或断线后自动复位；只有创建失败（比如名字已被占用）时才保留开关状态。
+  - 让新角色直接在配置的城镇、配置的等级出生，并带 `SuppressStartKit = true`（没有暮光之滩闪回）；首次登录时执行按阶段、幂等的一次性进程，并通过 `IToastService` 弹一个**已跳过剧情**的 HUD 提示，完整明细同时发到聊天栏。
 - **不装 LECE（原版客户端）：**
-  - 服务端模组开箱即用，`/skipcampaign apply` 提供完全相同的一次性进度并传送到卡鲁海岸。
+  - 服务端模组开箱即用，`/skipcampaign apply` 提供完全相同的分阶段幂等进程，并传送到配置的起始城镇。
 
-## 注意事项
+## 需要知道的
 
-- 勾选**跳过剧情**创建的角色**没有任何物品**：没有初始武器、宝石、药剂或卷轴。`/skipcampaign apply` 则保留角色原有
-  物品不动。
-- 通过 Waypoint 导入 PoB 时，新授予的任务天赋点会顶替已有的额外天赋点（顶替数量以新授予的点数为限）。存档里导入点与
-  手动点是合并计算的，所以只保留超出新授予数的那部分；没有导入过 PoB 的角色，手动加的点全部保留。
-- 初始金币发放到赛季共享仓库，**每个被跳过的角色各发一次**，所以玩家可以不断开新角色重复领取。共享服务器上请把
-  `startingGold` 设为 `0`。
-- 只发放升华点数，升华职业仍需在迷宫中选定。`grantAscendancyTrials` 同时会完成升华试炼，因此迷宫可直接进入。
-- 跳过被拒绝时（已禁用，或该赛季没有已通关角色），角色按正常流程开始，并在聊天栏说明原因。
+- 勾了**跳过剧情**创建的角色**没有任何物品**：没有初始武器、宝石、药剂或卷轴。`/skipcampaign apply` 则保留角色原有物品不动。
+- 通过 Waypoint 导入 PoB 时，新授予的任务天赋点会顶替已有的额外天赋点（顶替数量以新授予的点数为限）。存档里导入点与手动点是合并计算的，所以只保留超出新授予数的那部分；没有导入过 PoB 的角色，手动加的点全部保留。
+- 创建角色与 `/skipcampaign apply` 会在开始推进进度之前，先把批准的等级、城镇与奖励设置存下来。中途被打断的话，进入游戏时会按这些设置继续发放。若只差传送没完成，再执行一次 `/skipcampaign apply` 把路走完。
+- 起始金币向联赛共享仓库发放，**每个被跳过的角色各发一次**。服务端会把回执同时记在角色与联赛仓库上，连同最低洗点数与完成标记。只恢复角色存档无法重复已经记在仓库上的那一笔。共享服务器上请把 `startingGold` 设为 `0`。
+- `/skipcampaign apply` 会先校验传送资格（死亡中或正在传送的角色会被拒绝），再改动进度或金币。若进度已提交、之后传送被打断或被拒，重跑 `/skipcampaign apply` 只会重试传送，不会重复发放进度或金币。
+- 剧情进度会解锁全部 4 个主神与 8 个次神、1 到 10 章的城镇与「无罪之后」的野外传送点、莉莉·罗斯的第 6 章宝石商店与藏身处，以及 22 个「技能之书」标记之外的 4 本只给洗点的「悔恨之书」。已有盗贼选择保持不变，未决定的角色仍可自行选择。跳过只给终局准入，不改图鉴完成度与奇拉克任务。
+- 升华点会发放，普通/残酷/无情试炼、联赛试炼标记与迷宫任务追踪标记会同步；升华职业本身仍需在迷宫里选。
+- 跳过被拒绝时（已禁用，或该联赛没有已通关角色），角色按正常流程开始，并在聊天栏说明原因。
 - 当 LocalExile 使用链接的 Client 目录时，Waypoint 不会安装带客户端部分的模组。
 
-## 聊天命令
+## 聊天指令
 
-| 命令 | 作用 |
+| 指令 | 作用 |
 |---|---|
-| `/skipcampaign` 或 `/skipcampaign status` | 显示当前设置、本角色是否已跳过剧情、以及 LECE 客户端插件是否已连接 |
-| `/skipcampaign apply` | 原版客户端兜底：对当前角色应用配置好的跳过剧情进度（遵守 `enabled` 与 `requireLeagueCompletion`），并传送到起始城镇 |
+| `/skipcampaign` 或 `/skipcampaign status` | 显示当前设置、这个角色是否已跳过剧情（含是否有待重试的传送），以及 LECE 客户端插件是否连上 |
+| `/skipcampaign apply` | 原版客户端的兜底：校验传送资格，把配置好的跳过进度套到当前角色上（遵守 `enabled` 与 `requireLeagueCompletion`），并传送到起始城镇（若进度已完成，则只重试待完成的传送） |
 
 ## 设置
 
-可在 Waypoint 或 `data/mods/skip-campaign.json` 中修改：
+可在 Waypoint 里改，或改 `data/mods/skip-campaign.json`：
 
 | 设置 | 默认 | 说明 |
 |---|---|---|
-| `enabled` | `true` | 是否在角色创建与 `/skipcampaign apply` 时启用跳过剧情 |
-| `requireLeagueCompletion` | `false` | 要求同一赛季（遵守 SSF 与硬核死亡隔离）中至少有一个存活角色等级达到或超过 68 级，或已在卡鲁海岸 |
-| `startingAreaId` | `2_11_endgame_town` | 首次登录前指定的起始城镇 `WorldAreas` Id（卡鲁海岸）；非城镇的 Id 会被忽略并改用默认值 |
-| `startingLevel` | `68` | 起始角色等级（`1`–`100`） |
-| `grantCampaignPassiveBooks` | `true` | 发放第 1–10 章全部技能书任务标记（`+23` 天赋点；盗贼任务保持未选，仍可自选） |
-| `grantAscendancyTrials` | `true` | 首次登录时完成普通、残酷、无情三档升华试炼，并发放对应迷宫的升华点（`6` 点） |
-| `startingGold` | `50000` | 每个被跳过角色首次登录时计入赛季共享仓库的金币（`0`–`10000000`） |
-| `refundPoints` | `20` | 首次登录时发放的最低洗点数量（`0`–`255`） |
+| `enabled` | `true` | 创建角色与 `/skipcampaign apply` 是否启用跳过剧情 |
+| `requireLeagueCompletion` | `false` | 要求同一联赛（SSF 与专家死亡隔离照常生效）里至少有一个存活角色达到 68 级、在卡鲁海岸（`2_11_endgame_town`），或已进入终局地图（`MapWorlds*`） |
+| `startingAreaId` | `2_11_endgame_town` | 首次登录前指定的起始城镇 `WorldAreas` Id（卡鲁海岸）；不是城镇的 Id 会被忽略并回落到默认值 |
+| `startingLevel` | `68` | 角色起始等级（`1`–`100`） |
+| `grantCampaignPassiveBooks` | `true` | 应用 1 到 10 章全部「技能之书」（`+23` 天赋点）与只给洗点的「悔恨之书」任务标记（盗贼任务保持未选，仍可自行选择） |
+| `grantAscendancyTrials` | `true` | 首次登录时完成普通、残酷、无情三种升华试炼，同步迷宫任务追踪与联赛试炼标记，并发放对应迷宫的升华点（`6` 点） |
+| `startingGold` | `50000` | 首次登录时向联赛共享仓库一次性发放的金币，每个被跳过的角色一次（`0`–`10000000`） |
+| `refundPoints` | `20` | 首次登录时保证的最低天赋重置点数（`0`–`255`） |
 
 ## 兼容性
 
-兼容 LocalExile **0.7.0-beta** 与 **0.7.1-beta**（需要
-[LocalExile PR #1620](https://github.com/LocalExile/LocalExile/pull/1620) 合入的 `GameEvents.CharacterCreated` 与
-`IPlayerWorld` 进度钩子）。要启用客户端内的创建角色复选框，请在 [Waypoint](https://github.com/LocalExile/Waypoint/pull/54)
-中开启 LECE（原 NativeMods）。
+面向 LocalExile **0.7.3-beta** 与 **0.8.0-beta**。可选客户端插件要求 LECE `>=1.6.11 <2.0.0`；上游的发布流程用 LECE 1.5.0 SDK 编译它。

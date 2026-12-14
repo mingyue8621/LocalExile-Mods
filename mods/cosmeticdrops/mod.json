@@ -3,10 +3,11 @@
   "name": "外观掉落",
   "description": "把微交易与藏身处锁起来，只能靠击杀和保险箱，从首领、联赛内容、地图地形组里一点点挣到手（每件解锁的份数可配，/cosmetics 可查进度）。",
   "author": "marshmellion",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibleClientVersions": [
     "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [

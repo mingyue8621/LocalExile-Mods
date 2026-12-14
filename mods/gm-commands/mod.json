@@ -3,13 +3,14 @@
   "name": "GM 命令",
   "description": "开发与测试用的聊天命令：传送、给物品、刷怪、经验、任务标记、测试命中与协议探测。",
   "author": "LocalExile",
-  "version": "1.8.5",
+  "version": "1.8.6",
   "compatibleClientVersions": [
     "0.6.1-beta",
     "0.7.0-beta",
     "0.7.1-beta",
     "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [

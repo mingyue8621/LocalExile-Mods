@@ -3,13 +3,14 @@
   "name": "视角缩放",
   "description": "平时看得更远：镜头拉远，/zoom 决定拉多远。",
   "author": "evrydayjunglist",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "compatibleClientVersions": [
     "0.6.1-beta",
     "0.7.0-beta",
     "0.7.1-beta",
     "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [

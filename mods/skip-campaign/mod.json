@@ -3,22 +3,20 @@
   "name": "跳过剧情",
   "description": "在创建角色界面加入可选的「跳过剧情」开关（需 LECE，原 NativeMods），并提供 /skipcampaign 备用指令，让符合条件的角色直接进入卡鲁海岸开局，同时补齐剧情任务标记、天赋点书、奇塔弗惩罚、传送点、洗点与升华试炼。",
   "author": "mrnamwen",
-  "version": "1.1.1",
+  "version": "1.2.2",
   "compatibleClientVersions": [
-    "0.7.0-beta",
-    "0.7.1-beta",
-    "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [
     "Game"
   ],
   "leagues": "all",
-  "enabled": false,
+  "enabled": true,
   "nativeClient": {
     "required": false,
-    "sdkVersionRange": ">=1.2.4 <2.0.0",
+    "sdkVersionRange": ">=1.6.11 <2.0.0",
     "supportedBuilds": [
       "3.29.3d",
       "3.29.3c"
@@ -26,8 +24,7 @@
     "assembly": "skip-campaign.Client.dll",
     "payloadDir": "client-assets",
     "overlays": [
-      "Metadata/UI/Mods/skip-campaign/CreateCharacterSkipBar.ui",
-      "Metadata/UI/Mods/skip-campaign/SkipCampaignBanner.ui"
+      "Metadata/UI/Mods/skip-campaign/CreateCharacterSkipBar.ui"
     ],
     "replaces": [],
     "rawAccess": false,

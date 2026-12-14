@@ -11,7 +11,7 @@
       "type": "bool",
       "default": false,
       "label": "需要先通关过同一联赛",
-      "description": "开启后，要求同一联赛中（SSF 与专家死亡隔离照常生效）至少有一个存活角色达到通关等级或已在卡鲁海岸。"
+      "description": "开启后，要求同一联赛中（SSF 与专家死亡隔离照常生效）至少有一个存活角色达到通关等级、已在卡鲁海岸，或已进入终局地图（MapWorlds*）。"
     },
     "startingAreaId": {
       "type": "text",
@@ -32,13 +32,13 @@
       "type": "bool",
       "default": true,
       "label": "发放剧情天赋点书",
-      "description": "应用第 1-10 章全部「技能之书」任务标记（+23 天赋点；盗贼任务保持未选，仍可自行选择）。"
+      "description": "应用第 1-10 章全部「技能之书」任务标记（+23 天赋点）与只给洗点的「悔恨之书」任务标记（盗贼任务保持未选，仍可自行选择）。"
     },
     "grantAscendancyTrials": {
       "type": "bool",
       "default": true,
       "label": "完成剧情升华试炼",
-      "description": "首次登录时完成普通、残酷、无情三种升华试炼，并发放对应迷宫的升华点（共 6 点）。升华职业仍需在迷宫中自行选择。"
+      "description": "首次登录时完成普通、残酷、无情三种升华试炼，同步迷宫任务追踪与联赛试炼标记，并发放对应迷宫的升华点（共 6 点）。升华职业仍需在迷宫中自行选择。"
     },
     "startingGold": {
       "type": "integer",

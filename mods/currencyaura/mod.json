@@ -3,9 +3,10 @@
   "name": "通货拾取",
   "description": "像金币一样自动拾取你身边的通货，命运卡、圣甲虫与裂片可选，还能设一个延迟，让你先看到掉落落地。半径可调，也能设永不拾取名单；装备、药剂和宝石永远留在地上。",
   "author": "EveryDayEngineering",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "compatibleClientVersions": [
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": ["Game"],

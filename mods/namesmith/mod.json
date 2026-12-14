@@ -3,10 +3,11 @@
   "name": "命名工坊",
   "description": "给稀有掉落与稀有怪物起有主题的生成名字（可在 names.json 里自定），还能用 /rename 给鼠标上的任意物品起自定义名字。",
   "author": "marshmellion",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibleClientVersions": [
     "0.7.2-beta",
-    "0.7.3-beta"
+    "0.7.3-beta",
+    "0.8.0-beta"
   ],
   "kind": "feature",
   "depends": [

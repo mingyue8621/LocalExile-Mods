@@ -3,9 +3,9 @@
   "name": "禁断制作",
   "description": "会移动、强化与增加词缀的通货，其中包括传奇物品的词缀、亡者之城、符文锻造与灾祸的词缀，以及在虹吸宝珠之外另加的一颗禁断虹吸宝珠。",
   "author": "Gerden",
-  "version": "0.5.22",
+  "version": "0.5.23",
   "compatibleClientVersions": [
-    "0.7.4-beta"
+    "0.8.0-beta"
   ],
   "kind": "script",
   "depends": [

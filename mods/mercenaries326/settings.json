@@ -6,21 +6,28 @@
       "default": true,
       "applies": "now",
       "label": "允许装备传奇胸甲",
-      "description": "允许永久佣兵装备传奇胸甲（与 3.26 一致；原生拖拽与 Ctrl+点击需要可选的 LECE（原 NativeMods）客户端插件，原版客户端可用 /merc326 equip 命令）。"
+      "description": "允许永久佣兵装备已鉴定的传奇胸甲。关闭后已装备的胸甲仍然生效（与 3.26 一致；原生拖拽与 Ctrl+点击需要可选的 LECE（原 NativeMods）客户端插件，原版客户端可用 /merc326 equip 命令）。"
     },
     "spawnInAllZones": {
       "type": "bool",
       "default": false,
       "applies": "nextArea",
-      "label": "在所有战斗区域生成",
-      "description": "角色到达泥沼地后，在每个剧情战斗区域、以及所有可能出现佣兵的地图中生成一次佣兵遭遇，等级随玩家等级缩放。"
+      "label": "地图佣兵按玩家等级缩放",
+      "description": "当地图里的自然佣兵遭遇低于你的等级时，把它提升到你的等级。不影响「悬赏令」，也不会额外强塞遭遇。"
+    },
+    "scaleMapMercenaryLevelToPlayer": {
+      "type": "bool",
+      "default": false,
+      "applies": "nextArea",
+      "label": "Scale map mercenaries to player level",
+      "description": "Raise natural map encounters to your level if higher than the map level. Does not affect Warrants or force extra encounters."
     },
     "enableNobleBloodDamagePenalty": {
       "type": "bool",
       "default": false,
       "applies": "now",
       "label": "圣辉·贵族之血 -30% 伤害惩罚",
-      "description": "启用圣辉「贵族之血」的佣兵与召唤物伤害降低 30% 惩罚（为保持 3.26 原样，默认关闭）。"
+      "description": "启用圣辉「贵族之血」的佣兵与召唤物伤害降低 30% 惩罚（为保持 3.26 原样，默认关闭）。关闭该项时，已点出贵族之血的圣辉也会一并去掉这条惩罚。"
     },
     "enableOathOfFealty": {
       "type": "bool",
@@ -62,7 +69,7 @@
       "default": true,
       "applies": "now",
       "label": "圣辉小点天赋",
-      "description": "直接获得全部 7 个圣辉小点天赋（佣兵与召唤物最大生命 +30%、佣兵与召唤物伤害 +45%、连结技能施法速度 +20%、光照范围 +35%）。"
+      "description": "直接获得 5 个激活的圣辉小点天赋（佣兵与召唤物最大生命 +30%、佣兵与召唤物伤害 +15%、连结技能施法速度 +20%、光照范围 +25%）。"
     }
   }
 }

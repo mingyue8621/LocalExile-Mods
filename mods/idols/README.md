@@ -1,59 +1,58 @@
 # 神像
 
-先祖菲西亚的神像（3.25）：带地图词缀的物品，只要躺在神像仓里，就会作用于你打开的每一张地图，而且不会被消耗。
-地图里的怪物会掉，41 件传奇神像同样会掉，浮士德也会赌出来。
+Phrecia 时代的「神像」（3.25）：放在神像栏里就对你打开的每一张地图生效、且不会被消耗的地图词缀物品。地图里的怪物会掉，41 种独特神像也会掉，Faustus 也能赌出来。
 
-- **装了可选的 LECE 客户端半身（`idols.Client.dll`）：** 解锁完整的 **32 格菲西亚神像棋盘**（6×6 网格，四个角锁住），
-  自动存在 `characters.db` 的 `MapRelics1`（背包行 89）里。真神像会在背包与 32 格棋盘之间原子搬动，悬浮提示显示它们真实的
-  词缀，另有一个按钮可以从原版 4×5 侧栏一键迁移过来。
-- **原版 3.29.3 客户端（自动回退）：** 3.29.3 客户端有神像的数据但没有神像面板，所以原版客户端继续用舆图界面左侧
-  地图仪的储存格（`MapDeviceStorage1`，行 62，4×5 = 20 格）。词缀与 `UniqueMapRelicLimits` 会同时作用于**行 62 与行 89**。
+- **装上可选的 LECE 客户端半边（`idols.Client.dll`）：** 解锁完整的 **32 格 Phrecia 神像棋盘**（6×6，四角锁住），自动存进 `characters.db` 的 `MapRelics1`（背包行 89）。真神像在背包与 32 格棋盘之间原子搬移，悬停提示显示它们真实的词缀。侧栏里那 4×5 面板中还有神像时，棋盘上会出现迁移按钮。
+- **原生 3.29.3 客户端（优雅降级）：** 3.29.3 客户端有神像的数据但没有神像面板，所以原生客户端继续用图鉴界面左侧面板里地图仪的储物格（`MapDeviceStorage1`，行 62，4×5 = 20 格）。词缀与 `UniqueMapRelicLimits` 在**第 62 行与第 89 行两处**之间无缝生效。
 
-它原本是 LocalExile 的 Legacy 模块 `Idols`。流放之路 3.29 没有神像，所以现在住在这里。详细行为与客户端显示见 LocalExile 的
-[Agents/docs/game/idols.md](https://github.com/LocalExile/LocalExile/blob/main/Agents/docs/game/idols.md)。
+它原本是 LocalExile 的 Legacy 模块 `Idols`。流放之路 3.29 没有神像，所以搬到这里。细节与客户端显示的内容见 LocalExile 的 [Agents/docs/game/idols.md](https://github.com/LocalExile/LocalExile/blob/main/Agents/docs/game/idols.md)。
 
-## 怎么开启
+## 开启方式
 
-它是联赛模组（`"leagues": "listed"`）：只在列出它的联赛里运行。模组
-[phreciaascendancies](../phreciaascendancies/) 的菲西亚联赛列了它；玩菲西亚就把两个都装上。换别的联赛，可以在 Waypoint 的
-联赛页面里给它勾上**神像**，或者在自己的 LocalExile 的 `data/league-modules.json` 里加：
+这是联赛模组（`"leagues": "listed"`）：只在列出它的联赛里运行。模组 [phreciaascendancies](../phreciaascendancies/) 里的 Phrecia 联赛会列出它；要玩 Phrecia 就两个都装。其它联赛请在启动器的「联赛」页里勾上 **神像**，或在自己的 LocalExile 里改 `data/league-modules.json`：
 
 ```json
 { "Standard": { "add": ["idols"] } }
 ```
 
-然后重启服务端：它是在启动时读「哪些联赛列了某个模组」的。
+然后重启服务器：服务器启动时才读取「哪些联赛列出了这个模组」。
 
-原本列了旧模块（`Legacy/Idols` 或 `Idols`）的联赛会自动列上这个模组：id 是一样的。下面的设置也会跟着搬，
-第一次启动时从 `data/modules/Idols.json` 移到 `data/mods/idols.json`。
+列出旧模块（`Legacy/Idols` 或 `Idols`）的联赛会自动列出这个模组：两者的 id 一样。下面的设置也随之迁移，首次启动时从 `data/modules/Idols.json` 搬到 `data/mods/idols.json`。
 
 | 设置 | 默认 | 说明 |
 |---|---|---|
-| `enableAtlasTree` | 关 | 关着时跟先祖菲西亚一样：神像替代舆图天赋树，客户端会把它藏起来；开着则天赋树照常可用 |
-| `dropRate` | 1 | 地图怪物掉神像的频率倍数；填 0 就完全不掉 |
+| `enableAtlasTree` | 关 | 默认关，与 Phrecia 时代一致：神像取代图鉴天赋树，客户端会把树藏起来；开启后，树与神像并存可用 |
+| `dropRate` | 1 | 地图怪物掉神像的频率倍数；设为 0 就不再掉 |
 
 ## 指令与操作
 
-| 指令 / 快捷键 | 作用 |
+| 指令 / 按键 | 作用 |
 |---|---|
-| `/idols` | 连上 LECE 时打开 32 格菲西亚神像棋盘；原版客户端则打印已放置的神像数量与当前生效的地图词缀汇总 |
-| `/idols status` | 打印 32 格棋盘（行 89）与 4×5 侧栏（行 62）各自的放置数量、生效地图词缀汇总，以及 LECE 连接状态 |
-| `/idols migrate` | 把神像从原版 4×5 舆图侧栏（行 62）搬进 32 格神像棋盘的合法空位（行 89） |
-| `/idols unmigrate` | 把神像从 32 格棋盘（行 89）搬回 4×5 舆图侧栏（行 62），能放几个放几个 |
-| `Alt+I` / 悬浮窗**神像棋盘**按钮 | 开关 32 格菲西亚神像棋盘（只在 `idols` 生效的联赛里显示） |
+| `/idols` | LECE 连上时打开 32 格 Phrecia 神像棋盘；原生客户端上则打印已放置的神像数量与当前地图词缀汇总 |
+| `/idols status` | 打印 32 格棋盘（行 89）与 4×5 侧栏（行 62）两处已放的神像数量、当前地图词缀汇总与 LECE 状态 |
+| `/idols migrate` | 把原生 4×5 图鉴侧栏（行 62）里的神像搬到 32 格棋盘（行 89）的空闲有效格里 |
+| `/idols unmigrate` | 把 32 格棋盘（行 89）里的神像搬回 4×5 图鉴侧栏（行 62），能放多少放多少 |
+| `/idols clear` | 把已放的神像尽量收回主背包；放不下的留在棋盘上 |
+| `Alt+I` / **神像棋盘**图标或 HUD 菜单条目 | 在启用了神像的联赛里开关棋盘。LECE 里可以改绑这个快捷键 |
 
-## 传奇神像
+### 使用棋盘
 
-`sql/updates/world/` 会把 41 件传奇神像加进世界库，并标记成不会作为普通传奇掉落：只有本模组会掉它们。这个文件是
-LocalExile 自己的，原样搬过来了。已经有它的库不会再跑一遍：更新器按文件内容识别，只改名它的记录。
+棋盘停靠在背包左侧。先把仓库、交易和商人面板关掉。背包没自动打开就按 **I**。屏幕窄时，可先关掉背包单独看棋盘。
 
-传奇神像的上限（`UniqueMapRelicLimits`）按行 62 与行 89 合并计算。
+- 先点主背包或棋盘上的一个神像，再点目标格；也可以拖拽。抓起的那个方块会跟着指针走。绿色表示整个神像放得进去，红色会说明为什么放不下。
+- **Ctrl+点击**神像 = 自动放到另一侧第一个空位。**右键**已放好的神像 = 收回。把它丢到背包里某个空格上可以指定去处。
+- 手里拿着神像时**右键**或按 **Escape** 取消。背包满时也能在棋盘内直接挪动已放的神像。被占的格子和四个锁住的角不能放。
+- 悬停已放的神像可以看它的词缀数值。在**生效词缀**上滚动滚轮，或用 **Page Up / Page Down**，可以浏览棋盘与图鉴侧栏里已鉴定神像的全部效果。
+- 游戏过程中才装客户端半边的话，HUD 菜单条目会在游戏下一次构建 HUD 时出现；棋盘同步之后图标与快捷键就能用。
+
+## 独特神像
+
+`sql/updates/world/` 把 41 种独特神像加进世界库，并标记为「不会作为普通独特掉落」：只有本模组会掉。这个文件是 LocalExile 自己的，原样搬来。库里如果已经有它（来自 LocalExile），不会再执行一次：更新器按文件文本识别，只把记录改个名字。
+
+独特神像上限（`UniqueMapRelicLimits`）按第 62 行与第 89 行**合并**计算。
 
 ## LocalExile 版本
 
-需要一个支持联赛模组的 LocalExile（[LocalExile #1588](https://github.com/LocalExile/LocalExile/pull/1588)）：适用
-LocalExile v0.7.0-beta 与 v0.7.1-beta（1.0.0 版是 v0.6.1-beta）。可选的 LECE 客户端半身要求
-`LocalExile.Client.Sdk` `>=1.2.3 <2.0.0`（3.29.3c / 3.29.3d）。只要 LocalExile 里还有那个 Legacy 模块，就是那个模块在跑，
-本模组会等着（提示「LocalExile has a module of that id」）。
+神像 1.3.0 面向 LocalExile `0.7.3-beta` 与 `0.8.0-beta`。它的地图词缀处理用到 `MapMods.ExplicitModKinds`，这是 `0.7.3-beta` 才加进来的。用 `0.7.0-beta`、`0.7.1-beta` 或 `0.7.2-beta` 请用神像 1.2.0。可选棋盘需要版本号一致的神像 1.3.0 客户端与服务端半边，以及 LECE `>=1.7.0 <2.0.0`，客户端 3.29.3c 或 3.29.3d。若 LocalExile 里还带 Legacy 模块，那个模块优先。
 
-`tests/` 是它从 LocalExile 带过来的测试；需要 LocalExile 的测试工程，在这里还跑不起来。
+`tests/` 里放着从 LocalExile 搬来的测试；它们依赖 LocalExile 的测试工程，这里还跑不起来。
