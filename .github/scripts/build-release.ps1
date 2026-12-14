@@ -75,7 +75,7 @@ if ($projects.Count -eq 1) {
     # copy of one in the mod's folder would load as a type of its own. The mod's own assembly is shipped also while
     # LocalExile still has a module of that name (a module that became this mod).
     $server = @(Get-ChildItem -LiteralPath (Join-Path $LocalExileRoot 'Modules') -Filter 'module.json' -File -Recurse |
-        ForEach-Object { [IO.Path]::GetFileName((Get-Content -LiteralPath $_.FullName -Raw | ConvertFrom-Json).assembly) } |
+        ForEach-Object { [IO.Path]::GetFileName((Get-Content -LiteralPath $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).assembly) } |
         Where-Object { $_ -ne "$Id.dll" })
     Get-ChildItem -LiteralPath $output -File |
         Where-Object { $_.Extension -ne '.pdb' -and $_.Name -notlike 'GameServer.*' -and $_.Name -notin $server } |
