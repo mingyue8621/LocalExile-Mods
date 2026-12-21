@@ -20,3 +20,6 @@ obj/
 Thumbs.db
 data/
 Mods/
+
+# Local-only mod kept out of the repository (title overlay / playertitle).
+mods/playertitle/
