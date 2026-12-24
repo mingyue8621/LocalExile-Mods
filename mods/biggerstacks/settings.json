@@ -6,16 +6,16 @@
       "default": 65535,
       "min": 2,
       "max": 65535,
-      "label": "Max stack size",
-      "description": "Per-cell stack limit for ordinary stackable item types in the player inventory and normal stash tabs. 65535 is the wire limit."
+      "label": "单格堆叠上限",
+      "description": "玩家背包与普通仓库页中常规可堆叠物品的单格堆叠上限；65535 为协议上限。"
     },
     "belowStack": {
       "type": "integer",
       "default": 1000,
       "min": 2,
       "max": 65535,
-      "label": "Apply below stack size",
-      "description": "Only item types whose live stack size is below this value are raised; 1,000 keeps high-cap types (Rogue's Markers, Expedition artifacts, lifeforce, gold) at their own limits. Types that turn into another item when full (shards, splinters) keep their own limit."
+      "label": "仅提升低于此堆叠数的物品",
+      "description": "只提升当前堆叠上限低于该值的物品类型；默认 1000 可保留高上限物品（盗贼印记、远征文物、生命之力、金币等）自身的上限。装满后会转换为其他物品的类型（碎片、裂片）保留自身上限。"
     }
   }
 }

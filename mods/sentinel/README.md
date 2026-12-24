@@ -1,136 +1,73 @@
-# Sentinel
+# 哨兵（Sentinel）
 
-Brings back the **Sentinel** league as it stood after the 3.18.0e hotfix, as its own league, `Sentinel`, with the
-Sentinels below. Its characters go to Standard when it ends. The client still has the league's items, models, HUD,
-Controller panel and tables, so everything but the assembly window works on a vanilla client. The modifier weights and
-levels, the base drop levels and the modifier texts match the 3.18.0 client's own tables.
+恢复 **哨兵** 赛季（3.18.0e 热修后）的内容，作为独立联盟 `Sentinel`，包含下方的各类哨兵。赛季结束时角色归入标准模式。客户端仍保留该赛季的物品、模型、HUD、控制器面板与数据表，因此除组装窗口外，在纯净客户端上都能工作。词缀权重与等级、基底掉落等级以及词缀文本均与 3.18.0 客户端自身的表一致。
 
-## Features
+## 功能
 
-- **Sentinel League**: adds the `Sentinel` league next to the standard leagues, with the Standard league's rules plus
-  the Sentinels. Standard and the other leagues are not affected.
-- **Drops**: monsters drop Stalker, Pandemonium and Apex Sentinels in maps, the campaign's combat areas and Vaal side
-  areas, but not in unique maps (3.18.0e). Bases follow the 3.18.0 drop levels, weighted toward the monster's level, as
-  other item bases are. Magic and rare Sentinels drop unidentified, with 3.18.0 modifier weights and levels: magic
-  ones have one or two modifiers, rare ones four to six. Normal Sentinels drop identified, with only their base's
-  implicit modifiers. Item quantity applies.
-- **Sentinel slots**: the three Sentinel slots of the inventory take only identified Sentinels, each type in its own
-  slot. Once a Sentinel has deployed in an area, the slots stay locked there.
-- **Deploying**: the Sentinel HUD deploys each equipped Sentinel once per area. A deployed Sentinel spends a charge,
-  follows you and empowers enemies within its beam range. It stops when it reaches its enemy limit, when its duration
-  ends, or when you dismiss it. In Act areas it deploys at any character level (3.18.0d). The drone plays the
-  client's own animations: its core pops open as it deploys, and it casts its beam skill at each enemy it empowers.
-  - Stalker: one enemy at a time.
-  - Pandemonium: every enemy in reach at once, then it is spent.
-  - Apex: only rare and unique enemies, one more of them than at launch (3.18.0e).
-  - The Sentinel's modifiers add duration, enemy limit, Empowerment, item quantity and rarity, and reward chances.
-  - Chaining Sentinels hop from an empowered enemy to the next one, and chaining range modifiers lengthen the hop.
-  - Deploying can grant the character a shrine buff, Adrenaline, Tailwind, Unholy Might or charges for the modifier's
-    duration, and a Sentinel with aura modifiers grants its level 20 auras while it stays deployed. A refresh
-    modifier can give the Sentinel another deployment in the area.
-  - An upgrade modifier can turn a Normal enemy Rare when the Sentinel empowers it. Only the area's own monsters
-    are upgraded, not summoned or encounter monsters.
-  - Sentinels cannot empower bosses that leave without dropping items: Piety in The Crematorium (3.18.0b), and
-    Malachai, The Nightmare, and Catarina, Master of Undeath, in their first phase (3.18.0e).
-- **Empowerment**: a beam in the Sentinel's color strikes the enemy, which recovers to full life, grows larger and
-  glows in that color. It gives more item quantity, rarity and experience, deals more damage and is tougher. The
-  rewards it won show as symbols above it until it dies.
-- **Sentinel Controller**: the first Sentinel Cache a character opens holds the Controller. Using it opens its power
-  tree (the `'` key). Empowered enemies give Sentinel Power when they die, twice as much from Apex Sentinels, and the
-  filaments power the slots and the tree's bonuses. Every node acts, including the ones that upgrade found Normal
-  Sentinels to Magic and duplicate found Sentinels and Power Cores, Apex Sentinels sapping the enemies they empower,
-  Stalker Sentinels duplicating them, Pandemonium Sentinels refilling flasks and a Vaal skill's souls or bringing
-  packs of monsters on deployment, and rewards favouring less common kinds.
-- **Sentinel Caches**: league chests in the campaign's combat areas and maps, at the client's league chance. They hold
-  Sentinels.
-- **Unmodifiable**: Magic, rare and unique Sentinels drop unidentified, and currency other than identification does
-  not work on them.
-- **Unique Sentinels**: the 17 unique Sentinels drop only as Sentinel rewards, unidentified. The Cosmic Apex ones
-  empower only their own map boss and are destroyed when they do. The Benefactor grants all five of its auras (to you,
-  not yet to allies near you), and the enemies The Infested empowers release Blood Worms when they die. The Ancient
-  Angler's fish and water have no effect, as the server has no fishing.
-- **Power Cores and Recombinators**: drop as Sentinel rewards. Right-clicking one opens the assembly window, where you
-  choose two Sentinels of one type (Power Cores) or two items of one class (Recombinators). The result keeps modifiers
-  from both under the 3.18.0 rules. A Power Core can make a special base, raise a modifier's tier or add a modifier,
-  and the Transforming, Amplifying and Augmenting cores make their outcome likelier. A Recombinator takes corrupted
-  and mirrored items, offers every explicit modifier of both inputs (influenced, drop-only and recombinator-only ones
-  too), gives the inputs' average item level, can move a modifier a tier, and can add a recombinator-only modifier of
-  the item's class into an open affix.
-- **Rewards**: each reward modifier is a chance for an empowered enemy to drop one extra item of that kind: currency,
-  a unique, a gem, a map, a divination card, a scarab, a Rare armour piece or weapon, or another Sentinel. Reward
-  kinds this server has no generator for yet (essences, fossils, league currencies and others) drop currency.
+- **哨兵联盟**：在标准联盟旁新增 `Sentinel` 联盟，规则与标准联盟相同，外加哨兵内容。标准联盟与其他联盟不受影响。
+- **掉落**：怪物会在地图、战役战斗区域与瓦尔支线区域掉落潜伏者、狂乱与巅峰哨兵（Stalker、Pandemonium、Apex），传奇地图不掉落（3.18.0e）。基底遵循 3.18.0 掉落等级，并按怪物等级加权，与其他物品基底相同。魔法与稀有哨兵掉落时为未鉴定，使用 3.18.0 的词缀权重与等级：魔法 1~2 条词缀，稀有 4~6 条。普通哨兵掉落时已鉴定，只带基底的固定词缀。物品数量词缀生效。
+- **哨兵槽位**：背包中的三个哨兵槽位只接受已鉴定的哨兵，每种哨兵放入各自的槽位。某个哨兵在一个区域内被部署后，对应槽位在该区域内保持锁定。
+- **部署**：哨兵 HUD 可让每个已装备的哨兵在每个区域部署一次。部署后的哨兵会消耗一次充能，跟随你并强化其光束范围内的敌人。达到强化数量上限、持续时间结束或被手动召回时停止。在战役区域中，任何角色等级都可部署（3.18.0d）。无人机播放客户端自带的动画：部署时核心弹开，并对每个强化的敌人施放其光束技能。
+  - 潜伏者：一次只强化一个敌人。
+  - 狂乱：一次强化射程内的所有敌人，随后耗尽。
+  - 巅峰：只强化稀有与传奇敌人，数量比上线时多一个（3.18.0e）。
+  - 哨兵的词缀会提供持续时间、强化上限、强化（Empowerment）、物品数量与稀有度，以及奖励概率。
+  - 连锁（Chaining）哨兵会从被强化的敌人跳到下一个敌人，连锁范围词缀可延长跳跃距离。
+  - 部署时可按词缀的持续时间给予角色神殿增益、肾上腺素、风行（Tailwind）、不洁之力（Unholy Might）或充能；带有光环词缀的哨兵在部署期间会提供其 20 级光环。刷新类词缀可使哨兵在本区域内多部署一次。
+  - 升级词缀可在强化时将普通敌人变为稀有。只升级区域原有怪物，不会升级召唤物或遭遇生成的怪物。
+  - 哨兵无法强化那些不掉落物品即可离场的首领：炼油厂的派蒂（Piety）（3.18.0b），以及马拉凯、梦魇与不死亡灵大师卡塔莉娜的第一阶段（3.18.0e）。
+- **强化**：哨兵颜色的光束击中敌人后，敌人回满生命、体型变大并带有该颜色光晕。它提供更多物品数量、稀有度与经验，造成更高伤害且更坚韧。它提供的奖励在死亡前以符号形式显示在其头顶。
+- **哨兵控制器**：角色开启的第一个哨兵宝箱内含有控制器。使用它会打开其天赋树（`'` 键）。被强化的敌人在死亡时提供哨兵之力（Sentinel Power），巅峰哨兵提供的翻倍，这些力量用于点亮槽位与天赋树的加成。每个节点都会生效，包括将掉落里的普通哨兵升级为魔法、复制掉落的哨兵与能量核心、巅峰哨兵吸取被其强化敌人的生命、潜伏者哨兵复制敌人、狂乱哨兵补满药剂与瓦尔技能的魂，或在部署时带来怪群，以及偏向较不常见类型的奖励。
+- **哨兵宝箱**：出现在战役战斗区域与地图中的赛季宝箱，出现概率遵循客户端赛季概率表。宝箱内装有哨兵。
+- **不可加工**：魔法、稀有与传奇哨兵均以未鉴定状态掉落，除鉴定外任何通货都无法作用于它们。
+- **传奇哨兵**：17 种传奇哨兵只作为哨兵奖励掉落，且为未鉴定。宇宙巅峰（Cosmic Apex）类只强化其所在的地图首领，并在强化后销毁。恩主（The Benefactor）会给予其全部五种光环（对你会，对身边队友暂不生效）；受感染（The Infested）强化的敌人死亡时会释放血虫。远古垂钓者（The Ancient Angler）的鱼与水没有效果，因为服务端没有钓鱼。
+- **能量核心与重组器**：作为哨兵奖励掉落。右键点击打开组装窗口，在窗口中选择两个同类型的哨兵（能量核心）或两件同部位的物品（重组器）。结果按 3.18.0 规则继承双方词缀。能量核心可以做出特殊基底、提高词缀阶位或新增词缀，其中转化、增幅与增强核心会提高对应结果的概率。重组器可接受腐化与镜像物品，提供双方的全部显式词缀（包括势力、专属掉落与重组器专属词缀），结果是双方物品等级的平均值，可提升词缀阶位，并可把一个该部位的重组器专属词缀加入空词缀位置。
+- **奖励**：每种奖励词缀都是被强化的敌人额外掉落一件对应类型物品的概率，类型包括通货、传奇、宝石、地图、命运卡、圣甲虫、稀有护甲或武器，或另一个哨兵。本服尚无生成器的奖励类型（精华、化石、赛季通货等）掉落通货替代。
 
-## Settings
+## 设置
 
-Configured via `settings.json`:
+通过 `settings.json` 配置：
 
-- `dropRate` (default `1`, range `0–20`): multiplier on how often Sentinels drop. Zero turns drops off.
-- `unlockAllSlots` (default on): gives every character the Sentinel Controller and powers all three slots. With it
-  off, a character gets the Controller by picking it up from the first Sentinel Cache. A character that opened that
-  cache with version 0.2.1 or earlier but left the Controller on the ground needs this setting on.
-- `empowermentScale` (default `1`, range `0–5`): multiplier on what Empowerment does to an enemy.
-- `rewardChanceScale` (default `1`, range `0–10`): multiplier on the reward modifiers' chances.
+- `dropRate`（默认 `1`，范围 `0–20`）：哨兵掉落频率的倍率。设为 0 则关闭掉落。
+- `unlockAllSlots`（默认开启）：让每个角色直接获得哨兵控制器并点亮全部三个槽位。关闭后，角色需要通过拾取第一个哨兵宝箱中的控制器来获得它。若角色在 0.2.1 或更早版本中开过那个宝箱但把控制器留在了地上，需要开启此项。
+- `empowermentScale`（默认 `1`，范围 `0–5`）：强化对敌人效果的倍率。
+- `rewardChanceScale`（默认 `1`，范围 `0–10`）：奖励词缀概率的倍率。
 
-## Mod estimates
+## 模组估算值
 
-GGG never published these values. Every number below is ours and may change.
+GGG 从未公布这些数值，以下均为本模组的估算，可能会调整。
 
-- **Drop rate**: about one Sentinel per 600 normal monsters before item quantity. Magic monsters drop one 3 times as
-  often, rare monsters 12 times and unique monsters 25 times. Item quantity counts up to 20 times. A dropped Sentinel
-  is normal at 55%, magic at 33% and rare at 12%.
-- **Empowerment**: per point, the enemy gets 1% monster toughness, 0.5% damage, 1% item rarity, 0.5% item quantity and
-  1% experience.
-- **League rewards**: a Sentinel reward is a unique Sentinel at 3%, and a Power Core or Recombinator at 35%. Among
-  those, a plain Power Core weighs 60, each specialised core 10 and each Recombinator 3.
-- **Power Cores**: a special base, a tier upgrade and an added modifier at 5% each. The Transforming core raises the
-  special base to 40%, the Amplifying core the tier upgrade and the Augmenting core the added modifier. The Sentinel's
-  item level is the inputs' average plus two, at most the higher input's.
-- **Recombinators**: a modifier moves a tier at 10%, and a recombinator-only modifier is added at 2% (the wiki's
-  estimate) when its side has room.
-- **Chaining**: a chain hops 35 grid cells before chaining range modifiers.
-- **Apex level rewards** (3.18.0e): Apex Sentinels give rare and unique enemies 0.4% more rewards per monster level.
-- **Beams**: a beam shows for 0.5 seconds from a Stalker, 0.8 from a Pandemonium and 1.2 from an Apex Sentinel.
-- **Drones**: a Stalker beams every 0.3 seconds, a Pandemonium bursts after 0.8 seconds and an Apex beams every 1.2
-  seconds (their beam skills' cast times). A drone keeps 9 grid cells behind you and 5 to the side.
-- **Controller nodes**: the Stalker's duplicate is another of the enemy's kind beside it, empowered too; an enemy it
-  upgrades to Rare can be duplicated as well. The Pandemonium's packs are two of four to six Normal monsters of the
-  kinds in the area's packs (also once the area is cleared), 25 grid cells away, before its burst; a cleared area the
-  server draws no packs for gets none. Less common
-  rewards: each reward chance below the Sentinel's highest moves to the geometric mean of the two, keeping their total.
-- **The Infested**: its worms (the client's Blood Worms, at most five, no items or experience) come out where each
-  enemy it empowered dies. The worms of at most two deaths come each tick, and at most twelve deaths wait.
-- **Turning the mod off**: the monsters the Sentinels brought (packs, worms and copies) leave the area, and the
-  enemies they empowered lose their Empowerment and the Apex's Sap.
-- **Reward symbols**: 60% of the client's size and raised above the enemy, matched to 3.18 league footage.
+- **掉落概率**：在物品数量加成前，约每 600 只普通怪物掉落一个哨兵。魔法怪掉落概率为 3 倍，稀有怪 12 倍，传奇怪 25 倍。物品数量最多计入 20 倍。掉落的哨兵中普通占 55%、魔法 33%、稀有 12%。
+- **强化**：每 1 点强化，使敌人获得 1% 怪物坚韧、0.5% 伤害、1% 物品稀有度、0.5% 物品数量与 1% 经验。
+- **联赛奖励**：哨兵奖励中 3% 为传奇哨兵，35% 为能量核心或重组器。其中普通能量核心权重 60，每种专精核心权重 10，每种重组器权重 3。
+- **能量核心**：特殊基底、提升阶位与新增词缀各为 5%。转化核心使特殊基底提升至 40%，增幅核心对应阶位提升，增强核心对应新增词缀。哨兵的物品等级为双方物品等级平均值加 2，且不超过较高一方的物品等级。
+- **重组器**：词缀提升阶位概率 10%，加入重组器专属词缀概率 2%（wiki 的估算），前提是该侧有空余词缀。
+- **连锁**：连锁在一次跳跃 35 格后结束，连锁范围词缀可延长。
+- **巅峰等级奖励**（3.18.0e）：巅峰哨兵使稀有与传奇敌人每怪物等级额外获得 0.4% 奖励。
+- **光束**：潜伏者光束持续 0.5 秒，狂乱 0.8 秒，巅峰 1.2 秒。
+- **无人机**：潜伏者每 0.3 秒发射一次光束，狂乱在 0.8 秒后爆发，巅峰每 1.2 秒发射一次（对应光束技能的施法时间）。无人机会跟在身后 9 格、侧方 5 格。
+- **控制器节点**：潜伏者的复制会在敌人身旁再生成一只同类敌人，同样被强化；被它升级为稀有的敌人也可被复制。狂乱的怪群是在爆发前从区域怪群类型中生成的两群 4~6 只普通怪物（区域已清空时也会生成），位于 25 格之外；服务端不再抽怪群的已清空区域则不会生成。较不常见奖励：低于该哨兵最高奖励概率的每种奖励概率会向两者的几何平均值移动，并保持总概率不变。
+- **受感染**：其血虫（客户端的血虫，最多五只，不掉物品也不给经验）会从每个被它强化的敌人死亡处钻出。每个 tick 最多处理两次死亡，最多允许十二次死亡排队等待。
+- **关闭模组时**：哨兵带来的怪物（怪群、血虫与复制体）会离开区域，被强化的敌人会失去强化与巅峰的汲取效果。
+- **奖励符号**：大小为客户端默认的 60% 并抬高到敌人头顶，参照 3.18 赛季实机画面调整。
 
-## Client half
+## 客户端部分
 
-The client half is optional and needs LocalExile-ClientExtender (LECE) 1.7.0 or later. It adds:
+客户端部分是可选的，需要 LocalExile-ClientExtender（LECE）1.7.0 或更高版本。它会提供：
 
-- **The assembly window** (`sentinel.Client.dll`): the 3.29 client has no Sentinel assembly window of its own.
-  Without it, right-clicking a Power Core or a Recombinator lists the candidates in chat, and
-  `/assemble <first> <second>` combines two of them.
-- **The 14 Sentinel modifiers the 3.29 client no longer has** (`patches/sentinel.datpatch.json`), with their 3.18.0
-  values: Hostile, Insistent and Combative (aggro radius), Ample to Capacious (+1 to +10 charges), of Reprieve, of
-  Solace and of Serenity (reduced Empowerment), and of Mystery (Sentinel reward chance). The server rolls them only
-  when its own client has the patch merged; then every player needs the client half. A Sentinel keeps these
-  modifiers apart from its others, so it still loads without the mod or the patch and only lacks them until both
-  return.
+- **组装窗口**（`sentinel.Client.dll`）：3.29 客户端自身没有哨兵组装窗口。没有它时，右键点击能量核心或重组器会在聊天栏列出候选，并用 `/assemble <第一个> <第二个>` 组合两者。
+- **3.29 客户端不再保留的 14 种哨兵词缀**（`patches/sentinel.datpatch.json`），采用其 3.18.0 数值：敌对（Hostile）、坚守（Insistent）与好战（Combative）（仇恨范围），充沛至宽宏（Ample to Capacious，充能 +1 到 +10），缓解（of Reprieve）、慰藉（of Solace）与宁静（of Serenity）（降低强化），以及谜团（of Mystery）（哨兵奖励概率）。只有当服务端自身的客户端已合入该补丁时，服务端才会洗出这些词缀；此时所有玩家都需要安装客户端部分。哨兵会把这些词缀与其他词缀分开保存，因此即使没有模组或补丁仍能加载，只是暂时缺少这些词缀，直到两者都恢复。
 
-## Other leagues
+## 其他联盟
 
-The mod runs only in leagues that list it. To add Sentinels to another league, add the mod in
-`data/league-modules.json` and restart the servers, for example:
+本模组只在列明它的联盟中运行。若要为其他联盟加入哨兵，请在 `data/league-modules.json` 中加入本模组并重启服务端，例如：
 
 ```json
 { "Standard": { "add": ["sentinel"] } }
 ```
 
-## Compatibility
+## 兼容性
 
-Requires a LocalExile build whose item serializer sends the SentinelDrone item component
-([LocalExile#2347](https://github.com/LocalExile/LocalExile/pull/2347)) and whose charge grants can name their own
-duration ([LocalExile#2417](https://github.com/LocalExile/LocalExile/pull/2417)).
+需要一个物品序列化器会发送 SentinelDrone 物品组件的 LocalExile 构建（[LocalExile#2347](https://github.com/LocalExile/LocalExile/pull/2347)），以及充能授予可以指定自身持续时间的构建（[LocalExile#2417](https://github.com/LocalExile/LocalExile/pull/2417)）。
 
-Because this mod adds the `Sentinel` league, installing, enabling, or disabling it requires restarting the LocalExile
-servers.
+由于本模组新增了 `Sentinel` 联盟，安装、启用或禁用后都需要重启 LocalExile 服务端。

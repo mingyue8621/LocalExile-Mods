@@ -1,7 +1,7 @@
 {
   "id": "uniquetracker",
-  "name": "Unique Collection Tracker",
-  "description": "Highlights dropped unique items missing from your Unique Stash Tab with configurable ground beams, minimap icons, and chat alerts (English & Chinese).",
+  "name": "传奇收集追踪",
+  "description": "在地图中为「传奇仓库页尚未收集」的传奇装备掉落添加地面光柱、小地图图标与聊天播报，样式均可配置（支持中英文）。",
   "author": "opcck",
   "version": "1.0.2",
   "compatibleClientVersions": [

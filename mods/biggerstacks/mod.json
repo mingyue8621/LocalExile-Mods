@@ -1,7 +1,7 @@
 {
   "id": "biggerstacks",
-  "name": "Bigger Stacks",
-  "description": "Raises per-cell stack limits in the player inventory and normal stash tabs for ordinary stackable item types.",
+  "name": "更大堆叠",
+  "description": "提高玩家背包与普通仓库页中常规可堆叠物品的单格堆叠上限。",
   "author": "Qblolz",
   "version": "1.0.2",
   "compatibleClientVersions": [

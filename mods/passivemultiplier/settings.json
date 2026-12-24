@@ -7,8 +7,8 @@
       "min": 1,
       "max": 100,
       "format": "multiplier",
-      "label": "Passive skill tree",
-      "description": "Multiplies passive skill points from character levels and quest/generic Books of Skill. 1 keeps the live values."
+      "label": "被动技能树",
+      "description": "倍增来自角色等级与任务/通用技能之书的被动天赋点。设为 1 保持原数值。"
     },
     "ascendancy": {
       "type": "integer",
@@ -16,8 +16,8 @@
       "min": 1,
       "max": 100,
       "format": "multiplier",
-      "label": "Ascendancy (Labyrinth)",
-      "description": "Multiplies the points from the four Labyrinth ascendancy awards. 1 keeps the live values."
+      "label": "升华（迷宫）",
+      "description": "倍增四次迷宫升华奖励给予的天赋点。设为 1 保持原数值。"
     },
     "atlas": {
       "type": "integer",
@@ -25,8 +25,8 @@
       "min": 1,
       "max": 100,
       "format": "multiplier",
-      "label": "Atlas passive tree",
-      "description": "Multiplies every Atlas passive point source: normal, unique and Nightmare map bonus objectives, Maven invitations, and pinnacle/memory Atlas Books of Skill. 1 keeps the live values."
+      "label": "异界图鉴天赋树",
+      "description": "倍增所有异界图鉴天赋点来源：普通、传奇与梦魇地图的额外目标，塑界者邀请，以及巅峰/记忆技能之书。设为 1 保持原数值。"
     },
     "wildwood": {
       "type": "integer",
@@ -34,8 +34,8 @@
       "min": 1,
       "max": 100,
       "format": "multiplier",
-      "label": "Wildwood ascendancy",
-      "description": "Multiplies the Wildwood descendancy layer's points (Primalist, Warden of the Maji, Warlock of the Mists). 1 keeps the live values."
+      "label": "荒野升华",
+      "description": "倍增荒野血统层（Primalist、Warden of the Maji、Warlock of the Mists）的天赋点。设为 1 保持原数值。"
     },
     "genesis": {
       "type": "integer",
@@ -43,8 +43,8 @@
       "min": 1,
       "max": 100,
       "format": "multiplier",
-      "label": "Genesis Tree",
-      "description": "Multiplies the Genesis Tree points and unlock caps from Breach quests and gifts across all four sub-trees. 1 keeps the live values."
+      "label": "创世之树",
+      "description": "倍增来自裂隙任务与赠礼的创世之树天赋点与解锁上限（涵盖全部四个子树）。设为 1 保持原数值。"
     }
   }
 }

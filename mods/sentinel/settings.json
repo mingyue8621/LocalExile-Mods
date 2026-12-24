@@ -7,14 +7,14 @@
       "min": 0,
       "max": 20,
       "format": "multiplier",
-      "label": "Sentinel Drop Rate",
-      "description": "How often monsters drop Sentinels. GGG never published the rate; the default is about one Sentinel per 600 normal monsters before item quantity (magic monsters 3x, rare 12x, unique 25x)."
+      "label": "哨兵掉率倍率",
+      "description": "怪物掉落哨兵的频率倍率。GGG 从未公布掉率；默认约每 600 只普通怪物掉落一个哨兵（魔法怪 3 倍、稀有怪 12 倍、传奇怪 25 倍，均以物品数量前的数值计）。"
     },
     "unlockAllSlots": {
       "type": "bool",
       "default": true,
-      "label": "Unlock All Sentinel Slots",
-      "description": "Gives every character the Sentinel Controller and lets all three Sentinel slots deploy whatever the Controller's tree powers. Turn it off to play as the league did: a slot deploys only once the Controller has been used and filaments power that slot."
+      "label": "解锁全部哨兵槽位",
+      "description": "让每个角色直接获得哨兵控制器，并允许三个哨兵槽位直接部署（不受控制器天赋树是否点亮限制）。关闭则按原赛季规则：先使用控制器，并祈祷丝线点亮对应槽位后才能部署。"
     },
     "empowermentScale": {
       "type": "number",
@@ -22,8 +22,8 @@
       "min": 0,
       "max": 5,
       "format": "multiplier",
-      "label": "Empowerment Strength",
-      "description": "Scales what Empowerment does to an enemy. Per point of Empowerment the enemy gains 1% monster toughness, 0.5% damage, 1% item rarity, 0.5% item quantity and 1% experience. These amounts are estimates, not retail values."
+      "label": "强化强度",
+      "description": "缩放强化对敌人的效果。强化每提高 1 点，敌人获得 1% 怪物坚韧、0.5% 伤害、1% 物品稀有度、0.5% 物品数量与 1% 经验。这些数值为估算值，并非官方数据。"
     },
     "rewardChanceScale": {
       "type": "number",
@@ -31,8 +31,8 @@
       "min": 0,
       "max": 10,
       "format": "multiplier",
-      "label": "Reward Chance",
-      "description": "Scales the chance of each Sentinel reward modifier (currency, uniques, maps, and others) to drop an extra reward from an empowered enemy."
+      "label": "奖励概率倍率",
+      "description": "缩放每种哨兵奖励词缀的触发概率，使被强化的敌人额外掉落一份对应奖励（通货、传奇、地图等）。"
     }
   }
 }

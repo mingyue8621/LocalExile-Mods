@@ -1,12 +1,12 @@
-# Bigger Stacks
+# 更大堆叠
 
-Raises the per-cell stack limit of ordinary stackable item types in the player inventory and normal stash tabs.
+提高玩家背包与普通仓库页中常规可堆叠物品的单格堆叠上限。
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `maxStack` | 65535 | per-cell stack limit, up to the wire maximum; types whose live limit is higher keep their own |
-| `belowStack` | 1000 | only item types whose live stack size is below this are raised (2 to 65,535; set 65,535 to cover every ordinary type) |
+| `maxStack` | 65535 | 单格堆叠上限，最高到协议上限；本身上限更高的物品类型保留自身上限 |
+| `belowStack` | 1000 | 只提升当前堆叠上限低于该值的物品类型（2 到 65,535；设为 65,535 可覆盖所有常规类型） |
 
-Types that turn into another item when full (shards, splinters) keep their own live limit so their conversion still happens at the stock threshold. High-cap types at or above `belowStack` (Rogue's Markers, Expedition artifacts, lifeforce, gold and the other 1,000/5,000/25,000/50,000 stacks) keep their own limits. Special stash tabs keep their own stack limits.
+装满后会转换为其他物品的类型（碎片、裂片）保留自身当前的上限，因此仍会在原本的阈值进行转换。上限达到或高于 `belowStack` 的高容量物品（盗贼印记、远征文物、生命之力、金币及其他 1,000/5,000/25,000/50,000 堆叠物品）保留各自的上限。特殊仓库页保留各自的堆叠上限。
 
-The setting applies to the player inventory and normal stash tabs through LocalExile's existing `ItemCatalog.RegisterOverlay` catalog overlays; existing stacks above a lowered limit stay as they are until split or moved. No chat commands. Uses no new LocalExile API and works with the latest release, 0.9.1-beta.
+该设置通过 LocalExile 现成的 `ItemCatalog.RegisterOverlay` 目录覆盖机制作用于玩家背包与普通仓库页；调低上限后，已有的超出堆叠保持原样，直到被拆分或移动。无聊天命令。不使用新的 LocalExile API，兼容最新版本 0.9.1-beta。

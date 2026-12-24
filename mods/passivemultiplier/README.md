@@ -1,23 +1,23 @@
-# Passive Multiplier
+# 天赋点倍率
 
-Separate multipliers for every source of passive points:
+为每一类天赋点来源分别设置倍率：
 
-- **Passive skill tree:** character levels and quest/generic Books of Skill.
-- **Ascendancy (Labyrinth):** the four Labyrinth ascendancy awards.
-- **Atlas tree:** normal/unique/Nightmare map bonus objectives, Maven invitations, and pinnacle/memory Atlas Books of Skill.
-- **Wildwood ascendancy:** the Wildwood descendancy layer's points (Primalist, Warden of the Maji, Warlock of the Mists).
-- **Genesis Tree:** Breach quest and gift points for all four sub-trees, including their unlock caps.
+- **被动技能树：** 角色等级与任务/通用技能之书（Books of Skill）。
+- **升华（迷宫）：** 四次迷宫升华奖励。
+- **异界图鉴：** 普通/传奇/梦魇地图的额外目标、玛文（Maven）邀请，以及巅峰/记忆异界技能之书。
+- **荒野升华：** 荒野血统层的天赋点（荒野原始主义者 Primalist、玛吉守望者 Warden of the Maji、迷雾术士 Warlock of the Mists）。
+- **创世之树：** 四个子树的裂隙任务与赠礼天赋点，包括各自的解锁上限。
 
-| Setting | Default | |
+| 设置 | 默认 | |
 |---|---|---|
-| `passive` | 2 | passive skill points from levels and Books of Skill (1 to 100; 1 keeps the live values) |
-| `ascendancy` | 2 | Labyrinth ascendancy points (1 to 100) |
-| `atlas` | 2 | all Atlas passive point sources (1 to 100) |
-| `wildwood` | 2 | Wildwood descendancy points (1 to 100) |
-| `genesis` | 2 | Genesis Tree points and caps (1 to 100) |
+| `passive` | 2 | 等级与技能之书提供的被动技能点（1 到 100；1 保持原数值） |
+| `ascendancy` | 2 | 迷宫升华天赋点（1 到 100） |
+| `atlas` | 2 | 所有异界图鉴天赋点来源（1 到 100） |
+| `wildwood` | 2 | 荒野血统天赋点（1 到 100） |
+| `genesis` | 2 | 创世之树天赋点与上限（1 到 100） |
 
-Each multiplier applies independently to all players in every league. Existing online characters are refreshed when the mod loads or reloads; new characters and later point gains use the current multipliers immediately. Existing saved Atlas points are raised to the multiplied earned total, never lowered.
+各倍率独立生效，对所有联盟的全部玩家生效。模组加载或重载时，在线角色立即刷新；新建角色与之后获得的天赋点直接按当前倍率计算。已保存的异界图鉴天赋点只会提升到按倍率计算后的已获得总值，不会被降低。
 
-No chat commands. Hot reload updates the hooks and the online passive trees, Atlas points and Genesis Tree state; unloading restores the live hooks and level points.
+无聊天命令。热重载会更新钩子与在线角色的天赋树、异界图鉴点数及创世之树状态；卸载时恢复原来的钩子与按等级计算的天赋点。
 
-Requires LocalExile 0.9.0-beta or later (for the passive, ascendancy, Atlas, Wildwood descendancy and Genesis Tree point hooks).
+需要 LocalExile 0.9.0-beta 或更高版本（用于被动、升华、异界图鉴、荒野血统与创世之树的天赋点钩子）。

@@ -9,8 +9,8 @@
       "max": 100,
       "step": 1,
       "unit": "%",
-      "label": "Captive Djinn Chance",
-      "description": "Chance for a map to hold a captive djinn guarded by Rotheld Wardens (Varashta's Wishes and a Mirage of the map). -1: the game's chance (3.30): 5% in the Atlas's maps, 8% in older and tierless maps, 3% in Ruthless, none in unique maps. 0 to 100: that chance in every map. A map's map_mirage_chance_+% increases it."
+      "label": "被囚灯神出现概率",
+      "description": "地图出现被囚灯神的概率；灯神由罗瑟尔德守卫（Rotheld Wardens）看守（击败后获得瓦拉斯塔的愿望并进入本地图的蜃景）。-1：采用游戏原始概率（3.30）：异界图鉴地图 5%，旧版与无阶层地图 8%，无情模式 3%，传奇地图不出现。0 到 100：每张地图都按该概率。地图词缀 map_mirage_chance_+% 可提高它。"
     },
     "wish_rounds": {
       "type": "integer",
@@ -18,8 +18,8 @@
       "min": 1,
       "max": 5,
       "step": 1,
-      "label": "Wishes per Captive Djinn",
-      "description": "How many wishes Varashta grants: after each one a new window opens without the wishes already chosen, and the Mirage has all of them. A map's map_mirage_additional_wishes adds more."
+      "label": "每个被囚灯神的愿望数",
+      "description": "瓦拉斯塔给予的愿望次数：每选完一个愿望会打开新的窗口（不再包含已选过的愿望），蜃景会同时拥有全部已选愿望。地图词缀 map_mirage_additional_wishes 可增加次数。"
     },
     "wish_choices": {
       "type": "integer",
@@ -27,8 +27,8 @@
       "min": 1,
       "max": 3,
       "step": 1,
-      "label": "Cards per Wish",
-      "description": "Wishes to choose from in each window. A map's map_mirage_additional_wish_choices adds more, up to the window's three places."
+      "label": "每个愿望的选择数",
+      "description": "每次愿望窗口中可供选择的愿望数量。地图词缀 map_mirage_additional_wish_choices 可增加，最多到窗口的三个位置。"
     },
     "wish_effect": {
       "type": "integer",
@@ -37,8 +37,8 @@
       "max": 500,
       "step": 10,
       "unit": "%",
-      "label": "Increased Effect of Wishes",
-      "description": "Increases the percentages of the wishes (Wealth, Foreknowledge, Scarabs, Hordes, Gold, Knowledge). A map's map_mirage_wish_effect_+% adds to it."
+      "label": "愿望效果提高",
+      "description": "提高愿望中各类百分比数值（财富、预知、圣甲虫、兽群、金币、知识）。地图词缀 map_mirage_wish_effect_+% 会叠加。"
     },
     "zarokh_anomalies": {
       "type": "integer",
@@ -46,19 +46,19 @@
       "min": 0,
       "max": 40,
       "step": 1,
-      "label": "Zarokh Anomalies per Mirage",
-      "description": "Anomalies in each Mirage. One wakes when a player comes near, with a pack of Zarokh's monsters. The Wish for Meddling adds 12 more; a map's map_mirage_astral_anomalies_+% increases them (40 at most)."
+      "label": "每处蜃景的扎罗赫异象",
+      "description": "每处蜃景中的异象数量。玩家靠近时其中一个会苏醒，化为一群扎罗赫的怪物。「干涉」愿望额外增加 12 个；地图词缀 map_mirage_astral_anomalies_+% 可增加（最多 40）。"
     },
     "anomaly_rarity": {
       "type": "choice",
       "default": "normal",
       "options": [
-        { "value": "normal", "label": "As the pack has them" },
-        { "value": "magic", "label": "At least Magic" },
-        { "value": "rare", "label": "At least Rare" }
+        { "value": "normal", "label": "与怪物群原本一致" },
+        { "value": "magic", "label": "至少魔法" },
+        { "value": "rare", "label": "至少稀有" }
       ],
-      "label": "Anomaly Monsters",
-      "description": "The least rarity of the anomalies' monsters. A map's map_mirage_astral_anomaly_monsters_are_at_least_magic (or _rare) raises it."
+      "label": "异象怪物",
+      "description": "异象怪物的最低稀有度。地图词缀 map_mirage_astral_anomaly_monsters_are_at_least_magic（或 _rare）可提高。"
     },
     "cache_chance": {
       "type": "integer",
@@ -67,8 +67,8 @@
       "max": 100,
       "step": 5,
       "unit": "%",
-      "label": "Djinn's Cache Chance",
-      "description": "Chance for each anomaly to leave a Bronze, Silver or Golden Djinn's Cache. A map's map_mirage_djinn_cache_chance_+% increases it."
+      "label": "灯神宝箱概率",
+      "description": "每个异象掉落青铜、白银或黄金灯神宝箱的概率。地图词缀 map_mirage_djinn_cache_chance_+% 可提高。"
     },
     "chain_caches": {
       "type": "integer",
@@ -76,8 +76,8 @@
       "min": 0,
       "max": 5,
       "step": 1,
-      "label": "Caches for Breaking the Chain",
-      "description": "Djinn's Caches beside the Astral Chain once its wardens are dead. A map's map_mirage_additional_chain_caches adds more."
+      "label": "击碎星链的宝箱数",
+      "description": "星链的守卫全部被击败后，在星链旁出现的灯神宝箱数量。地图词缀 map_mirage_additional_chain_caches 可增加。"
     },
     "empowered_chance": {
       "type": "integer",
@@ -86,8 +86,8 @@
       "max": 100,
       "step": 1,
       "unit": "%",
-      "label": "Empowered Mirage Map Chance",
-      "description": "Chance for a dropped map without an implicit or an enchantment to carry \"Area contains an Empowered Mirage which covers the entire Map\". Such a map always holds a captive djinn, and its Mirage has no border: the whole map."
+      "label": "强化蜃景地图概率",
+      "description": "掉落的、且没有基底词缀或附魔的地图获得附魔「区域包含一个覆盖整张地图的强化蜃景」的概率。这类地图必定有被囚灯神，且蜃景没有边界：整张地图都是蜃景。"
     },
     "afarud_packs": {
       "type": "integer",
@@ -95,14 +95,14 @@
       "min": 0,
       "max": 12,
       "step": 1,
-      "label": "Afarud Packs per Mirage",
-      "description": "Packs of Afarud Shieldbearers and Bladedancers in each Mirage. Afarud monsters can drop the Afarud uniques; the Mirage's Astral monsters, its Astral Wardens and Ridan can drop the Restored Maraketh uniques."
+      "label": "每处蜃景的法鲁丁怪群数",
+      "description": "每处蜃景中法鲁丁持盾者与刃舞者的怪群数量。法鲁丁怪物可掉落法鲁丁传奇；蜃景中的星界怪物、星界守卫与里丹可掉落复原玛拉克斯传奇。"
     },
     "wish_offer": {
       "type": "text",
       "default": "",
-      "label": "Offered Wishes (testing)",
-      "description": "For testing: wish names separated by commas (for example \"Prosperity, Rust, Fortune\"). Each window offers the first ones of the list not chosen yet, whatever the area's level. Empty: random wishes."
+      "label": "指定愿望（测试用）",
+      "description": "仅供测试：用逗号分隔的愿望名称（例如 \"Prosperity, Rust, Fortune\"）。每个窗口会依次提供列表中尚未选择的愿望，不受区域等级影响。留空则为随机愿望。"
     }
   }
 }

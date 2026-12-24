@@ -1,164 +1,113 @@
-# Mirage
+# 蜃景（Mirage）
 
-The Mirage league of Path of Exile 3.28 (Faridun), with the encounter flow of 3.30, as content for every league and
-Standard. Later, the Mirage clusters of the 3.30 Atlas passive tree, once LocalExile-ClientExtender lets mods add Atlas
-nodes.
+《流放之路》3.28（法里顿）的蜃景赛季（Mirage），采用 3.30 的遭遇流程，作为内容加入所有联盟与标准模式。之后的 3.30 异界图鉴天赋树中的蜃景集群，会在 LocalExile-ClientExtender 支持模组添加图鉴节点后加入。
 
-**Status:** first playable version. Needs LocalExile with the instance copy, loading screen and instance hold
-hand-overs (`PendingTransfer.CopyOf`, `PendingTransfer.LoadingScreen` and `PendingTransfer.HoldsPrevious`).
+**状态：** 首个可玩版本。需要支持实例复制、加载画面与实例保持交接的 LocalExile（`PendingTransfer.CopyOf`、`PendingTransfer.LoadingScreen` 与 `PendingTransfer.HoldsPrevious`）。
 
-## The encounter
+## 遭遇
 
-- **A captive djinn in maps.** Each map rolls a captive djinn at the game's chance (3.30's own table: 5% in the
-  Atlas's maps, 8% in older and tierless maps, 3% in Ruthless, none in unique maps; maps only, not the campaign, not
-  maps with "no extra content"). She is held by two Rotheld Wardens with a pack of Faridun soldiers around them.
-- **Varashta and her Wishes.** Kill the wardens and Varashta, the Winter Sekhema, emerges next to the captive. Her
-  dialogue opens the client's own wish window with three wishes. The choice belongs to the map: one wish per map by
-  default. With more wishes (the `wish_rounds` setting, or a map stat below) a new window of other wishes opens after
-  each choice, and the Mirage has every wish chosen.
-- **The Mirage of the map.** After the wish a Djinn portal opens below the captive. It leads to a Mirage of the same
-  map: the same layout, the mirage look and loading screen, the minimap revealed, the map's modifiers plus the wish.
-  You arrive where the captive stood in the map. The party shares one Mirage per map.
-- **The Mirage's border.** As in 3.30, only part of the map is the Mirage: a golden border closes off the rest, around
-  the way from where you arrive to the chain, the anomalies, and the strongboxes and essences on the way. The map's
-  league encounters are copied with the map. The Mirage holds no way into another area (Vaal side areas, trials and
-  other doors refuse); the way back, towns, hideouts and resurrecting still work.
-- **Empowered Mirage maps.** A dropped map (2% by default) can carry the 3.28 enchantment "Area contains an Empowered
-  Mirage which covers the entire Map". Such a map always holds the captive djinn, and its Mirage has no border: the whole
-  map is the Mirage, with the chain and the anomalies anywhere in it. Unique maps and maps with an implicit or an
-  enchantment of their own (guardian, Vaal Temple, blighted and the like) do not get it.
-- **The Astral Chain.** The Mirage holds an Astral Chain held by beams from three anchors, each guarded by an Astral
-  Warden. Each warden's death lets its beam go; kill the three and the chain shatters ("MIRAGE COMPLETE"); a Bronze,
-  Silver or Golden Djinn's Cache of random items appears where it stood. Back in the map, Varashta tells you the chain
-  is broken ("The Astral Chain is broken.") when you come to her.
-- **Zarokh's anomalies.** Each Mirage holds 14 of Zarokh's anomalies. One wakes when you come near: it bursts into a
-  pack of Zarokh's monsters (Zarokh speaks at the first) and may leave a Bronze, Silver or Golden Djinn's Cache
-  (currency, jewellery, weapons, armour or miscellaneous items).
-- **The shockwave.** Your first step in a Mirage sends out a shockwave that stuns the monsters near you and pushes
-  them back.
-- **Afarud.** Each Mirage holds four packs of Afarud soldiers (Shieldbearers and Bladedancers). Afarud monsters can drop
-  the Afarud uniques (Fleshrender, Khatal's Weeping, Saresh's Darkness, The Bane of Hope, The Desecrated Chalice).
-  Zarokh's monsters, the Astral Wardens and Ridan can drop the Restored Maraketh uniques (Skysunder, Khatal's Geyser,
-  Solerai's Radiance, The Flame of Hope, The Sacred Chalice) in a Mirage. The chances are estimates.
-- **The Mirage's league encounters.** The Mirage carries 3.30's Faridun area stats. With the LocalExile change that
-  acts on them (LocalExile#2440), LocalExile applies them: two packs of Afarud guard each strongbox ("Guarded by 2
-  packs of Afarud Monsters" on a magic or rare one), a strongbox may be an Opalescent Strongbox (jewels), a shrine may
-  be an Afarud Shrine, and the map's boss is Astral-touched: it casts a ring nova and slowing astral mines. Without that
-  LocalExile change those plays as in an ordinary map. The other league changes from that same LocalExile change are:
-  - Essence: an essence monster may also hold an Essence of Desolation.
-  - Abyss: no Abyssal Depths.
-  - Beyond: a demon portal may bring one more demon.
-  - Ritual: a favour may be an Astral Lich, Conjuror of Rot or Adherent of Zarokh corpse.
-  - Tormented spirits: a spirit may be the Tormented Deserter.
-  - Blight: one lane is the Afarud lane, with its own chest (oils and a Cord Belt).
-  - Delirium: the mirror stands by the Mirage's entrance, and the fog has more spawners of Astral monsters.
-  - Breach: Vruun is Astral-touched.
-  - Harvest: the Sacred Grove is rerolled (other crops and monsters than the map's).
-  - Legion (the Afarud faction), the Rogue Exiles of the Afarud, Expedition, Ultimatum and the rest of
-    3.30's Mirage modifiers already act in LocalExile.
-- **The way back** is a portal labelled with the map's name, where the Djinn portal stands in the map. The HUD's
-  "Return to Mirage Portal" skill (F7) takes you back to the entrance from anywhere in the Mirage. Portal scrolls do not
-  open in a Mirage. The map stays open while its Mirage does, however long you stay in the Mirage.
-- **Again.** The Djinn portal stays open. A Mirage whose instance closed is made again; once its chain was broken, it
-  has the map's monsters but no chain, anomalies or caches.
+- **地图中被囚的灯神。** 每张地图按游戏原始概率出现被囚灯神（3.30 自身表格：异界图鉴地图 5%，旧版与无阶层地图 8%，无情模式 3%，传奇地图不出现；仅限地图，不含战役，也不出现在「没有额外内容」的地图中）。她由两名罗瑟尔德守卫（Rotheld Wardens）看守，周围有一群法里顿士兵。
+- **瓦拉斯塔与她的愿望。** 击败守卫后，冬之女祭司瓦拉斯塔（Varashta, the Winter Sekhema）会在被囚者身旁现身。她的对话会打开客户端自带的愿望窗口，提供三个愿望。选择属于整张地图：默认每张地图一个愿望。愿望次数更多时（通过 `wish_rounds` 设置或地图词缀），每次选择后会打开其他愿望的新窗口，蜃景会拥有所有已选愿望。
+- **地图的蜃景。** 许愿后，被囚者下方会打开一个灯神传送门，通往同一张地图的蜃景：相同布局、蜃景外观与加载画面、小地图已揭示、地图原有词缀加上所选愿望。你会出现在地图中被囚者所在的位置。队伍每张地图共享同一处蜃景。
+- **蜃景的边界。** 与 3.30 相同，只有部分地图是蜃景：一道金色边界将其余部分隔开，圈住从入口到星链、异象，以及沿途的保险箱与精华。地图的联盟遭遇会随地图一并复制。蜃景内没有通往其他区域的入口（瓦尔支线区域、试炼与其他门均无法使用）；返回原地图、回城、藏身处与复活仍可正常使用。
+- **强化蜃景地图。** 掉落的地图（默认 2% 概率）可带有 3.28 附魔「区域包含一个覆盖整张地图的强化蜃景」。这类地图必定有被囚灯神，且蜃景没有边界：整张地图都是蜃景，星链与异象可出现在任意位置。传奇地图以及自带基底词缀或附魔的地图（守卫、瓦尔神庙、枯萎等）不会获得。
+- **星链。** 蜃景中有一道星链，由三个锚点的光束维系，每个锚点由一名星界守卫（Astral Warden）看守。每击败一名守卫，其光束便断开；击败三人后星链碎裂（提示「MIRAGE COMPLETE」），原地出现一个内含随机物品的青铜、白银或黄金灯神宝箱。回到地图后，走近瓦拉斯塔她会告诉你星链已断（「The Astral Chain is broken.」）。
+- **扎罗赫的异象。** 每处蜃景有 14 个扎罗赫的异象。靠近时其中一个会苏醒：爆出一群扎罗赫的怪物（第一个异象会触发扎罗赫的语音），并可能留下青铜、白银或黄金灯神宝箱（通货、珠宝、武器、护甲或杂项物品）。
+- **冲击波。** 踏入蜃景后的第一步会发出一道冲击波，眩晕附近的怪物并将其推开。
+- **法鲁丁。** 每处蜃景有四群法鲁丁士兵（持盾者与刃舞者）。法鲁丁怪物可掉落法鲁丁传奇（Fleshrender、Khatal's Weeping、Saresh's Darkness、The Bane of Hope、The Desecrated Chalice）。扎罗赫的怪物、星界守卫与里丹（Ridan）在蜃景中可掉落复原玛拉克斯传奇（Skysunder、Khatal's Geyser、Solerai's Radiance、The Flame of Hope、The Sacred Chalice）。概率为估算值。
+- **蜃景的联盟遭遇。** 蜃景带有 3.30 的法里顿区域词缀。在会处理这些词缀的 LocalExile 改动（LocalExile#2440）下，LocalExile 会使以下内容生效：每个保险箱由两群法鲁丁守卫看守（魔法或稀有保险箱带「由 2 群法鲁丁怪物看守」）；保险箱可能变为蛋白石保险箱（珠宝）；神殿可能变为法鲁丁神殿；地图首领为星界触摸（Astral-touched）：会施放环形新星与减速的星界地雷。若没有该 LocalExile 改动，则按普通地图运行。同一改动带来的其他联盟变化包括：
+  - 精华：精华怪物可能同时带有荒芜精华（Essence of Desolation）。
+  - 深渊：不会出现深渊深处。
+  - 超越：恶魔传送门可能额外带来一只恶魔。
+  - 仪式：贡品奖励可能出现星界巫妖、腐化咒术师或扎罗赫信徒的尸体。
+  - 折磨之魂：灵魂可能为受折磨的逃兵。
+  - 枯萎：其中一条路线为法鲁丁路线，带专属宝箱（油与腰带）。
+  - 谵妄：镜子位于蜃景入口旁，迷雾会生成更多星界怪物。
+  - 裂隙：弗伦（Vruun）为星界触摸。
+  - 丰收：圣林会被重随（作物与怪物不同于原地图）。
+  - 军团（法鲁丁派系）、法鲁丁盗贼流亡者、远征、最后通牒以及 3.30 的其他蜃景词缀在 LocalExile 中已经生效。
+- **返回之路** 是位于地图中灯神传送门位置的传送门，标有地图名称。HUD 的「返回蜃景传送门」技能（F7）可从蜃景任意位置回到入口。传送卷轴无法在蜃景中开启。只要蜃景存在，原地图就会一直保持开启，无论你在蜃景中停留多久。
+- **再来一次。** 灯神传送门会保持开启。若蜃景实例已关闭，可重新生成；一旦星链已被击碎，重新生成的蜃景只有地图怪物，不再有星链、异象或宝箱。
 
-### Wishes
+### 愿望（Wishes）
 
-| Wish | Effect in the Mirage |
+| 愿望 | 蜃景中的效果 |
 |---|---|
-| Foes | Rare monsters have 2 additional modifiers |
-| Troves | Contains a unique strongbox (and one strongbox more, so a map that rolled none has it) |
-| Wealth | 100% more currency drop chance |
-| Foreknowledge | 100% more divination card drop chance |
-| Scarabs | 80% more scarab drop chance |
-| Hordes | 20% increased pack size |
-| Gold | 80% increased gold found |
-| Meddling | 12 more of Zarokh's anomalies |
-| Knowledge | 50% increased experience gain |
-| Souls | Players consume the souls of nearby monsters |
-| Jewels | A Bronze, Silver or Golden Jewel Cache where the chain stood, once it breaks (instead of its Djinn's Cache) |
-| Fishes | A Fishing Rod in a cache at the broken chain |
-| Rebirth | Monsters have a 20% chance to rise again once where they died |
-| Glittering | Skill and support gems drop with random quality (1–20%) |
-| Horizons | 100% more map drop chance |
-| Treasures | 80% increased item rarity |
-| Titans | An additional pack of Atlas bosses (two of them) |
-| Risk | 12 additional packs of the Atlas's hardest monsters (at least magic) |
-| Prosperity | A fountain of wealth: click it for gold, and the volatiles it wakes |
-| Uncertainty | The effects of 10 random scarabs |
-| Hindrance | Monsters are chilled and hindered |
-| Pursuit | Monsters have a 4% chance to release an Opulent Volatile on death (its kill drops much more gold) |
-| Oases | Patches of Oasis ground that regenerate life and mana |
-| Rust | Ridan and his guard come to the broken chain (area level 81 and above); Ridan drops a Black Barya |
-| Providence | The Nameless Seer comes to the broken chain and gives one unique of three ("Choose Gift") |
-| Reflection | The Reflecting Mist comes to the broken chain: it reflects a rare ring or amulet, and you keep one of the pair |
-| Godhood | Echoing and Divine shrine buffs while in the Mirage |
-| Power | Your kills explode for 10% of the monster's life as a random element |
-| Momentum | Onslaught and Adrenaline while in the Mirage |
-| Elements | Blessing of the Storm while in the Mirage |
-| Wisps | Wildwood wisps (as the scarab) |
-| Croaks | 5 additional packs of toads |
-| Glyphs | Scrolls of Wisdom and Portal drop as other currency |
-| Trinkets | Rings, amulets and belts drop as jewels |
-| Terror | A pinnacle boss (Shaper, Elder, Venarius, Sirus or the Incarnation of Dread) comes to the broken chain (area level 81 and above) |
-| Eminence | A unique jewel in a cache at the broken chain |
-| Avarice, Betrayal, Phantoms | Allflame packs (gold, betrayal, cleansed) |
-| Fortune, Skittering, Augury | A cache of currency, of scarabs, of Stacked Decks at the broken chain |
-| Distant Horizons, Strange Horizons | A cache of maps, of a unique map at the broken chain |
-| Flame, Tides, Sands | A Coin of Power, of Knowledge, of Skill in a cache at the broken chain |
+| 敌群（Foes） | 稀有怪物额外拥有 2 条词缀 |
+| 宝库（Troves） | 包含一个传奇保险箱（并额外多一个保险箱，因此未掉落保险箱的地图也会有） |
+| 财富（Wealth） | 通货掉落概率提高 100% |
+| 预知（Foreknowledge） | 命运卡掉落概率提高 100% |
+| 圣甲虫（Scarabs） | 圣甲虫掉落概率提高 80% |
+| 兽群（Hordes） | 怪群数量提高 20% |
+| 金币（Gold） | 金币掉落提高 80% |
+| 干涉（Meddling） | 扎罗赫异象增加 12 个 |
+| 知识（Knowledge） | 经验获取提高 50% |
+| 灵魂（Souls） | 玩家会吸收附近怪物的灵魂 |
+| 珠宝（Jewels） | 星链击碎时，原地出现一个青铜、白银或黄金珠宝宝箱（替代原本的灯神宝箱） |
+| 鱼（Fishes） | 星链击碎处的宝箱中有一根鱼竿 |
+| 重生（Rebirth） | 怪物死亡后有一次 20% 概率原地复生 |
+| 璀璨（Glittering） | 技能与辅助宝石掉落时带随机品质（1–20%） |
+| 地平线（Horizons） | 地图掉落概率提高 100% |
+| 珍藏（Treasures） | 物品稀有度提高 80% |
+| 泰坦（Titans） | 额外出现一群异界首领（两只） |
+| 风险（Risk） | 额外出现 12 群异界最凶险的怪物（至少为魔法） |
+| 繁荣（Prosperity） | 财富之泉：点击获得金币，并唤醒其中的易爆物 |
+| 不确定（Uncertainty） | 随机获得 10 种圣甲虫的效果 |
+| 阻碍（Hindrance） | 怪物被冰缓并受到阻碍 |
+| 追猎（Pursuit） | 怪物死亡时有 4% 概率释放一个「富饶易爆物」（击杀它掉落大量额外金币） |
+| 绿洲（Oases） | 出现可恢复生命与魔力的绿洲地面 |
+| 锈蚀（Rust） | 里丹（Ridan）与他的守卫来到星链击碎处（区域等级 81 及以上）；里丹掉落一枚黑巴里亚（Black Barya） |
+| 天意（Providence） | 无名先知来到星链击碎处，让你从三件传奇中选择一件（「Choose Gift」） |
+| 倒影（Reflection） | 倒影迷雾来到星链击碎处：复制一枚稀有戒指或项链，你可在成对的两件中保留一件 |
+| 神性（Godhood） | 身处蜃景时获得回响神殿与神圣神殿的增益 |
+| 力量（Power） | 你的击杀会爆炸，造成怪物生命 10% 的随机元素伤害 |
+| 势头（Momentum） | 身处蜃景时获得猛攻与肾上腺素 |
+| 元素（Elements） | 身处蜃景时获得风暴祝福 |
+| 灵火（Wisps） | 荒野灵火（效果同圣甲虫） |
+| 蛙鸣（Croaks） | 额外出现 5 群蟾蜍 |
+| 符文（Glyphs） | 智慧卷轴与传送卷轴会像其他通货一样掉落 |
+| 饰物（Trinkets） | 戒指、项链与腰带会以珠宝形式掉落 |
+| 恐惧（Terror） | 一位巅峰首领（塑界者、长老、维纳利斯、希鲁斯或恐惧化身）来到星链击碎处（区域等级 81 及以上） |
+| 杰出（Eminence） | 星链击碎处的宝箱中有一枚传奇珠宝 |
+| 贪婪、背叛、幻影（Avarice, Betrayal, Phantoms） | 万灵焰怪群（金币、背叛、净化） |
+| 幸运、爬行、占卜（Fortune, Skittering, Augury） | 星链击碎处分别出现通货、圣甲虫、叠放牌堆宝箱 |
+| 遥远地平线、奇异地平线（Distant Horizons, Strange Horizons） | 星链击碎处分别出现地图、传奇地图宝箱 |
+| 烈焰、潮汐、沙砾（Flame, Tides, Sands） | 星链击碎处的宝箱中有力量、知识、技能硬币 |
 
-Each wish belongs to a djinn (Kelari, Navira or Ruzhan), whose sigil adds to the Mirage: Kelari's gives Zarokh's
-monsters 500% increased gold, Navira's makes them at least magic, Ruzhan's doubles the anomalies. Every Mirage also has
-3.30's fixed Mirage modifiers.
+每个愿望对应一位灯神（凯拉里 Kelari、纳维拉 Navira 或鲁赞 Ruzhan），其印记会附加到蜃景中：凯拉里的使扎罗赫的怪物金币掉落提高 500%，纳维拉的使它们至少为魔法，鲁赞的使异象数量翻倍。每处蜃景还带有 3.30 的固定蜃景词缀。
 
-The numbers are the wishes' 3.28 values where known (some are estimates: Wisps, Croaks, the Allflame packs, Oases'
-strength, Uncertainty, the Seer's three uniques). The campaign wishes and the Ruthless and hard-mode ones are not
-offered. A Mirage with the Wish for Reflection loads the Lake of Kalandra's ruleset beside its own, as the Mist's window
-lives in it. The wish caches come in an inner ring around the broken
-chain. Wishes that act through the map's modifiers (Wealth, Foreknowledge, Scarabs, Gold, Treasures, and the
-modifier-based wishes such as Foes, Hordes, Knowledge, Souls, Power and Troves) need a map opened in the Map Device (a
-map entered by a dev teleport has no map run); Horizons is also applied by the mod itself and works there too.
+数值在有据可查时采用愿望的 3.28 数值（部分为估算：灵火、蛙鸣、万灵焰怪群、绿洲强度、不确定、先知的三种传奇）。战役愿望以及无情/硬核模式的愿望不会出现。选择「倒影」愿望的蜃景会同时加载卡兰德之湖的规则集（迷雾的窗口位于其中）。愿望宝箱在星链击碎处周围的内圈出现。通过地图词缀生效的愿望（财富、预知、圣甲虫、金币、珍藏，以及基于词缀的敌群、兽群、知识、灵魂、力量、宝库等）需要用地图装置开启地图（开发者传送进入的地图没有地图运行状态）；地平线由模组自身直接生效，在那里同样有效。
 
-## Not yet
+## 尚未实现
 
-- The Mirage clusters of the Atlas passive tree (needs Atlas node support in LocalExile-ClientExtender).
-- Some of 3.30's league changes in a Mirage: the Abyss pit that opens instead of leading outside, Breach's special
-  modifiers, the Ritual favour multiplier for altars left outside, Delirium's hybrid cluster jewels, the Thaumaturgic
-  Hourglass, and the Sentinels and Beyond evocators by the entrance. League encounters outside
-  the border stay where the map put them, closed off.
-- The Ruthless and hard-mode wishes and the campaign wishes.
-- Ridan's own fight (his skills are the 3.29 client's). The Astral-touched boss's spells are LocalExile's estimate of
-  3.30's (their radius, timing and damage).
-- The wish window has three places, so more than three cards are not offered.
+- 异界图鉴天赋树中的蜃景集群（需要 LocalExile-ClientExtender 支持图鉴节点）。
+- 3.30 中部分联盟在蜃景内的变化：替代通往外部的深渊陷坑、裂隙的特殊词缀、留在边界外的仪式祭坛的贡品倍率、谵妄的混合星团珠宝、奇术沙漏，以及入口处的哨兵与超越唤灵师。边界外的联盟遭遇保持地图生成时的位置，被边界隔开。
+- 无情与硬核模式的愿望，以及战役愿望。
+- 里丹的完整战斗（其技能来自 3.29 客户端）。星界触摸首领的法术是 LocalExile 依据 3.30 的估算（半径、时机与伤害）。
+- 愿望窗口只有三个位置，因此不会提供超过三张卡牌。
 
-## Chat commands
+## 聊天命令
 
-None.
+无。
 
-## Settings
+## 设置
 
-| Setting | Default | Effect | Map stat that adds to it |
+| 设置 | 默认 | 效果 | 可叠加的地图词缀 |
 |---|---|---|---|
-| `mirage_chance` | -1 (the game's: 5% / 8% / 3% Ruthless) | Chance for a map to hold a captive djinn; 0 to 100 sets it for every map | `map_mirage_chance_+%` (increased) |
-| `wish_rounds` | 1 | Wishes Varashta grants, one window each (5 at most) | `map_mirage_additional_wishes` |
-| `wish_choices` | 3 | Cards in each wish window (3 at most) | `map_mirage_additional_wish_choices` |
-| `wish_effect` | 0% | Increased effect of the wishes' percentages | `map_mirage_wish_effect_+%` |
-| `zarokh_anomalies` | 14 | Zarokh's anomalies in each Mirage (Meddling adds 12) | `map_mirage_astral_anomalies_+%` (increased, 40 at most) |
-| `anomaly_rarity` | normal | Least rarity of the anomalies' monsters (normal, magic, rare) | `map_mirage_astral_anomaly_monsters_are_at_least_magic`, `..._at_least_rare` |
-| `cache_chance` | 50% | Chance for each anomaly to leave a Djinn's Cache | `map_mirage_djinn_cache_chance_+%` (increased) |
-| `chain_caches` | 1 | Djinn's Caches for breaking the Astral Chain (5 at most) | `map_mirage_additional_chain_caches` |
-| `afarud_packs` | 4 | Packs of Afarud soldiers in each Mirage (12 at most) | — |
-| `wish_offer` | (empty) | Testing: the wishes each window offers, by name (the first ones not chosen yet) | — |
-| `empowered_chance` | 2% | Chance for a dropped map to be an Empowered Mirage map | — (the map then has `map_is_overrun_by_faridun`, which makes `mirage_chance` 100%) |
+| `mirage_chance` | -1（游戏原始值：5% / 8% / 无情 3%） | 地图出现被囚灯神的概率；0 到 100 时所有地图都采用该值 | `map_mirage_chance_+%`（提高） |
+| `wish_rounds` | 1 | 瓦拉斯塔给予的愿望次数，每次打开一个窗口（最多 5） | `map_mirage_additional_wishes` |
+| `wish_choices` | 3 | 每个愿望窗口的卡牌数（最多 3） | `map_mirage_additional_wish_choices` |
+| `wish_effect` | 0% | 提高愿望中各类百分比数值 | `map_mirage_wish_effect_+%` |
+| `zarokh_anomalies` | 14 | 每处蜃景中扎罗赫的异象数量（「干涉」增加 12） | `map_mirage_astral_anomalies_+%`（提高，最多 40） |
+| `anomaly_rarity` | normal | 异象怪物的最低稀有度（normal、magic、rare） | `map_mirage_astral_anomaly_monsters_are_at_least_magic`、`..._at_least_rare` |
+| `cache_chance` | 50% | 每个异象留下灯神宝箱的概率 | `map_mirage_djinn_cache_chance_+%`（提高） |
+| `chain_caches` | 1 | 击碎星链获得的灯神宝箱数（最多 5） | `map_mirage_additional_chain_caches` |
+| `afarud_packs` | 4 | 每处蜃景中法鲁丁士兵的怪群数（最多 12） | — |
+| `wish_offer` | （空） | 测试用：每个窗口提供的愿望，按名称指定（依次提供尚未选过的第一个） | — |
+| `empowered_chance` | 2% | 掉落的地图成为强化蜃景地图的概率 | —（该类地图随后带有 `map_is_overrun_by_faridun`，使 `mirage_chance` 为 100%） |
 
-The map stats are read from the map's own stats, so an Atlas passive tree, a map modifier or another mod that puts them
-on a map changes the Mirage there with nothing to change in this mod. `map_mirage_chance_+%` is 3.30's Atlas stat; the
-others are this mod's names. The 3.29 client has none of them: they are server-only stats until a client table adds
-them.
+地图词缀读取自地图自身的词缀，因此异界图鉴天赋树、地图词缀或其他模组把它们加到地图上时，无需修改本模组即可改变此处的蜃景。`map_mirage_chance_+%` 是 3.30 的异界图鉴词缀；其余是模组自定义名称。3.29 客户端没有这些词缀：在客户端数据表加入之前，它们是仅服务端可用的词缀。
 
-## Works with
+## 兼容性
 
-LocalExile 0.9.0-beta (the instance copy and hold hand-overs) with the LocalExile change that acts on the Faridun area
-stats (LocalExile#2440) for the Mirage's league encounters listed above; without it those play as in an ordinary map.
-Path of Exile 3.29.3c and 3.29.3d. No client mod is needed: the 3.29 client already has Faridun's objects, monsters,
-chests and wish window.
+LocalExile 0.9.0-beta（实例复制与保持交接），要获得上述蜃景联盟遭遇还需要处理法里顿区域词缀的 LocalExile 改动（LocalExile#2440）；没有该改动时这些遭遇按普通地图运行。支持《流放之路》3.29.3c 与 3.29.3d。不需要客户端模组：3.29 客户端已经带有法里顿的物件、怪物、宝箱与愿望窗口。

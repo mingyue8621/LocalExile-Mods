@@ -1,47 +1,45 @@
-# Unique Collection Tracker
+# 传奇收集追踪
 
-Highlights dropped unique items that are missing from your Unique Stash Tab using native ground beam effects, invisible minimap icons, and chat alerts — without modifying your loot filters or the dropped items themselves.
+使用客户端原生的地面光柱、小地图图标与聊天播报，高亮掉落中「传奇仓库页尚未收集」的传奇装备——无需修改掉落过滤器，也不会改动掉落物本身。
 
-Supports both English and Chinese (`auto`, `en`, `zh`) for chat alerts and commands, with bilingual English/Chinese labels in `settings.json`.
+聊天播报与命令支持中英文（`auto`、`zh`、`en`），`settings.json` 中的选项为英中双语标注。
 
-Works with LocalExile **0.8.0-beta**, **0.9.0-beta** and **0.9.1-beta**.
+兼容 LocalExile **0.8.0-beta**、**0.9.0-beta** 与 **0.9.1-beta**。
 
-## Features
+## 功能
 
-- **Ground Beam (`beam`)**: Spawns a persistent native client filter beam (11 colors) at the drop location and removes it immediately when the item is picked up. Does not require any loot filter edits.
-- **Minimap Icon (`minimapIcon`)**: Spawns an invisible, non-blocking, non-targetable marker with any of the 396 native `LootFilter*` minimap icons (11 colors × 12 shapes × 3 sizes) and hides/removes it when picked up.
-- **Chat Alert (`chat`)**: Announces unowned unique drops in chat, with an option to reveal the unique item's name while unidentified or only show its base type.
-- **Ownership Scope (`collection`)**: Checks only your Unique Stash Tab(s) by default; optionally check all visible stash tabs and/or items currently carried in your character inventory.
-- **Independently Toggleable**: Beam, minimap icon, and chat alert can each be enabled or disabled in any combination.
+- **地面光柱（`beam`）**：在掉落位置生成常驻的原生客户端过滤光柱（11 种颜色），拾取后立即移除，无需任何过滤器改动。
+- **小地图图标（`minimapIcon`）**：生成隐形、不阻挡操作、不可选中的标记，可使用全部 396 种原生 `LootFilter*` 小地图图标（11 种颜色 × 12 种形状 × 3 种尺寸），拾取时隐藏并移除。
+- **聊天播报（`chat`）**：在聊天栏播报未拥有的传奇掉落；可选在未鉴定时直接显示传奇名称，或只显示基底类型。
+- **拥有判定范围（`collection`）**：默认只检查传奇仓库页；可另外选择检查所有可见仓库页，以及当前角色背包中携带的物品。
+- **独立开关**：光柱、小地图图标与聊天播报可任意组合开关。
 
-## Commands
+## 命令
 
-| Command | Description |
+| 命令 | 说明 |
 |---|---|
-| `/uniques` | Show your Unique Stash collection progress (`collected / total`, percentage) and active tracker settings. |
-| `/uniques test` | Spawn an 8-second preview of your configured beam, minimap icon, and chat alert at your feet. |
+| `/uniques` | 显示传奇仓库页收集进度（`已收集 / 总数` 与百分比）及当前追踪设置。 |
+| `/uniques test` | 在脚下预览当前配置的光柱、小地图图标与聊天播报（持续 8 秒后消失）。 |
 
-## Settings
+## 设置
 
-| Setting | Default | Description |
+| 设置 | 默认 | 说明 |
 |---|---|---|
-| `language` | `auto` | Chat & command language: `auto` (detects Chinese locale / extracted Chinese client files), `zh`, or `en`. |
-| `beam.enabled` | `true` | Enable or disable ground beam effects on unowned unique drops. |
-| `beam.color` | `Cyan` | Beam color (`Cyan`, `Red`, `Green`, `Blue`, `White`, `Brown`, `Yellow`, `Grey`, `Orange`, `Pink`, `Purple`). |
-| `minimapIcon.enabled` | `true` | Enable or disable minimap/overlay map icons on unowned unique drops. |
-| `minimapIcon.color` | `Cyan` | Icon color (same 11 colors as `beam.color`). |
-| `minimapIcon.shape` | `Star` | Icon shape (`Star`, `Circle`, `Diamond`, `Hexagon`, `Square`, `Triangle`, `Cross`, `Moon`, `Raindrop`, `Kite`, `Pentagon`, `UpsideDownHouse`). |
-| `minimapIcon.size` | `Large` | Icon size (`Large`, `Medium`, `Small`). |
-| `chat.enabled` | `true` | Enable or disable chat alerts when an unowned unique drops. |
-| `chat.revealName` | `true` | Reveal the unique's name even while unidentified; turn off to display only the base type. |
-| `collection.checkAllStashTabs` | `false` | Off: only check Unique Stash Tab(s). On: check all visible stash tabs in the league. |
-| `collection.checkInventory` | `false` | When enabled, uniques currently in your character inventory are also treated as owned. |
+| `language` | `auto` | 聊天与命令语言：`auto`（按系统区域设置或已提取的汉化客户端文件自动识别中文）、`zh` 或 `en`。 |
+| `beam.enabled` | `true` | 是否在未拥有的传奇掉落上显示地面光柱。 |
+| `beam.color` | `Cyan` | 光柱颜色（`Cyan`、`Red`、`Green`、`Blue`、`White`、`Brown`、`Yellow`、`Grey`、`Orange`、`Pink`、`Purple`）。 |
+| `minimapIcon.enabled` | `true` | 是否在未拥有的传奇掉落上显示小地图/大地图图标。 |
+| `minimapIcon.color` | `Cyan` | 图标颜色（与 `beam.color` 相同的 11 种颜色）。 |
+| `minimapIcon.shape` | `Star` | 图标形状（`Star`、`Circle`、`Diamond`、`Hexagon`、`Square`、`Triangle`、`Cross`、`Moon`、`Raindrop`、`Kite`、`Pentagon`、`UpsideDownHouse`）。 |
+| `minimapIcon.size` | `Large` | 图标尺寸（`Large`、`Medium`、`Small`）。 |
+| `chat.enabled` | `true` | 是否有未拥有的传奇掉落时在聊天栏播报。 |
+| `chat.revealName` | `true` | 未鉴定时也显示传奇名称；关闭则只显示基底类型。 |
+| `collection.checkAllStashTabs` | `false` | 关：只检查传奇仓库页；开：检查本联盟内所有可见仓库页。 |
+| `collection.checkInventory` | `false` | 开启后，当前角色背包中携带的传奇也视为已拥有。 |
 
 ---
 
-## 中文说明
+## 兼容性
 
-自动识别地图中掉落的“传奇仓库页尚未收集”的传奇装备，无需修改过滤器，也不会改动装备本身任何属性：
-- **地面光柱 / 小地图图标 / 聊天播报**三项均可自由独立开关与组合，光柱和图标在装备拾取后自动清除。
-- 默认仅检查**传奇仓库页**，可选开启“检查全部仓库页”与“包含当前角色背包”。
-- 游戏内输入 `/uniques` 查看收集进度与状态，输入 `/uniques test` 在脚下预览当前样式（8 秒后自动消失）。
+- 适用于 LocalExile **0.8.0-beta**、**0.9.0-beta**、**0.9.1-beta**。
+- 游戏内输入 `/uniques` 查看收集进度与状态，输入 `/uniques test` 在脚下预览当前样式。

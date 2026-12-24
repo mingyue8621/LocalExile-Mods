@@ -1,7 +1,7 @@
 {
   "id": "mirage",
-  "name": "Mirage",
-  "description": "The Mirage league (3.28): Faridun's captive djinn, Wishes and mirage areas in maps, in every league and Standard.",
+  "name": "蜃景",
+  "description": "《流放之路》3.28（法里顿）的蜃景赛季（Mirage）：被囚禁的灯神、愿望（Wishes）与地图中的蜃景区域，在所有联盟与标准模式中开放。",
   "author": "ShadowGhost31",
   "version": "0.2.1",
   "compatibleClientVersions": [
