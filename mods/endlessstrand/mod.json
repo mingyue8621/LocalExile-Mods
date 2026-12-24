@@ -3,9 +3,11 @@
   "name": "无尽长滩",
   "description": "没有剧情的联赛：从 1 级到 100 级就一张图，每次选择都叠加到你死为止，另有契约、熔炉、无尽跑与转世。",
   "author": "EveryDayEngineering",
-  "version": "0.2.0",
+  "version": "0.3.1",
   "compatibleClientVersions": [
-    "0.8.0-beta"
+    "0.8.0-beta",
+    "0.9.0-beta",
+    "0.9.1-beta"
   ],
   "depends": [
     "Game"

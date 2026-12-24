@@ -3,14 +3,16 @@
   "name": "启动器工具接口",
   "description": "让启动器里的工具不必经过客户端控制桥就能接进游戏：物品制作器就是靠它把物品送进游戏的。",
   "author": "Waypoint",
-  "version": "1.2.0",
+  "version": "1.2.2",
   "compatibleClientVersions": [
     "0.6.1-beta",
     "0.7.0-beta",
     "0.7.1-beta",
     "0.7.2-beta",
     "0.7.3-beta",
-    "0.8.0-beta"
+    "0.8.0-beta",
+    "0.9.0-beta",
+    "0.9.1-beta"
   ],
   "kind": "feature",
   "depends": [

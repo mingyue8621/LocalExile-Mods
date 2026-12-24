@@ -3,7 +3,7 @@
   "name": "宠物拾取",
   "description": "跟宠会替你捡指定的通货，可按角色分别配置，也有一个立即暂停的开关。",
   "author": "zj1022",
-  "version": "1.4.0",
+  "version": "1.4.2",
   "compatibleClientVersions": [
     "0.6.0-beta",
     "0.6.1-beta",
@@ -11,7 +11,9 @@
     "0.7.1-beta",
     "0.7.2-beta",
     "0.7.3-beta",
-    "0.8.0-beta"
+    "0.8.0-beta",
+    "0.9.0-beta",
+    "0.9.1-beta"
   ],
   "kind": "feature",
   "depends": [

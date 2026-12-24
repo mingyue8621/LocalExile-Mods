@@ -3,17 +3,39 @@
   "name": "菲西亚升华",
   "description": "先祖菲西亚的替换升华职业与菲西亚联赛（同时还需要神像模组）。",
   "author": "shimonshi",
-  "version": "1.2.0",
+  "version": "1.4.2",
   "compatibleClientVersions": [
     "0.7.0-beta",
     "0.7.1-beta",
     "0.7.2-beta",
     "0.7.3-beta",
-    "0.8.0-beta"
+    "0.8.0-beta",
+    "0.9.0-beta",
+    "0.9.1-beta"
   ],
   "kind": "feature",
   "leagues": "listed",
   "depends": [
     "Game"
-  ]
+  ],
+  "nativeClient": {
+    "required": false,
+    "sdkVersionRange": ">=1.7.0 <2.0.0",
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
+    "payloadDir": "client-assets",
+    "overlays": [],
+    "replaces": [
+      "Metadata/AlternateSkillGraphs/CustomAscendancyPassiveSkillGraph.psg"
+    ],
+    "rawAccess": false,
+    "serverHalf": {
+      "id": "phreciaascendancies",
+      "minVersion": "1.4.0",
+      "supportsGracefulFallback": true,
+      "channelName": "phreciaascendancies"
+    }
+  }
 }

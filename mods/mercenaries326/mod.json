@@ -3,9 +3,11 @@
   "name": "3.26 佣兵",
   "description": "把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、十次遭遇的决斗淘汰属性、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。",
   "author": "mrnamwen",
-  "version": "1.2.1",
+  "version": "1.2.4",
   "compatibleClientVersions": [
-    "0.8.0-beta"
+    "0.8.0-beta",
+    "0.9.0-beta",
+    "0.9.1-beta"
   ],
   "kind": "feature",
   "depends": [

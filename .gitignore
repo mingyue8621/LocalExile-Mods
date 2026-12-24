@@ -19,7 +19,7 @@ obj/
 .DS_Store
 Thumbs.db
 data/
-Mods/
+/Mods/
 
 # Local-only mod kept out of the repository (title overlay / playertitle).
 mods/playertitle/

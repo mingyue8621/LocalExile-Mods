@@ -4,15 +4,19 @@ using LocalExile.Client.Sdk.Engine;
 namespace LocalExile.Mods.EndlessStrand.Client;
 
 // Server -> client (camelCase JSON from the endlessstrand script mod).
-public sealed record StrandState(int Depth, int Best, string Next, int Portals, bool CanReroll, int Lilly, bool Cleared = false, PickLine[]? Picks = null, string[]? Prestige = null, TreeState? Tree = null, ForgeState? Forge = null, EndlessLine? Endless = null, int PickWait = 0, MapPickState? Maps = null, FocusHud? Focus = null);
+public sealed record StrandState(int Depth, int Best, string Next, int Portals, bool CanReroll, int Lilly, bool Cleared = false, PickLine[]? Picks = null, string[]? Prestige = null, TreeState? Tree = null, ForgeState? Forge = null, EndlessLine? Endless = null, int PickWait = 0, MapPickState? Maps = null, FocusHud? Focus = null, int Mon = 0, string Lang = "en");   // v42: Lang = en | zh | ru   // v41: Monastery square (0 none, 1 hideout, 2 in the Monastery, 3 locked)
 public sealed record FocusHud(string M = "", int L = 0, bool Rep = false, bool Here = false, int Pct = 50, ForgeFocusCard[]? C = null, int N = 5);   // v36.2; C: v37.2; N: v37.3
 public sealed record MapPickState(string Cur, MapCardLine[]? List = null);   // v35: favorite map (null = locked)
 public sealed record MapCardLine(string Id, string N, string I = "", string H = "");   // id, name, map icon, hideout picture
 public sealed record EndlessLine(int Mode = 0, int Best = 0, int Zone = 0, RecordLine[]? Records = null, int Pick = 0, string Me = "", string[]? Cl = null);   // Cl (v40.1): Endless uniques already claimed   // Me (v40): your character, lit on the Records tab   // Pick (v22): rewards to take before the next zone
 //
 public sealed record RecordLine(string N, int Z, int L = 0, string C = "");   // v17.4: Endless records board row (name, best zone, level, ascendancy)   // v17: 1 = Start Endless button (hideout), 2 = in an Endless run
-public sealed record ForgeState(int Fuel, ForgeRowLine[]? Rows = null, ForgeBoostLine[]? Boosts = null, long Gold = 0, int Melt = 0, int BuyA = 10, int BuyB = 50, int Price = 500, ForgePactLine[]? Pacts = null, ForgeFocus? Focus = null);
+public sealed record ForgeState(int Fuel, ForgeRowLine[]? Rows = null, ForgeBoostLine[]? Boosts = null, long Gold = 0, int Melt = 0, int BuyA = 10, int BuyB = 50, int Price = 500, ForgePactLine[]? Pacts = null, ForgeFocus? Focus = null, ForgeCraft? Craft = null);
 // v36: the Focus tab (server Focus.cs FocusJson).
+// v43: the Crafting tab (server EndlessStrand.Crafting.cs).
+public sealed record ForgeCraft(int S = -1, int[]? T = null, int U = 0, string[]? Slots = null, string[]? Tags = null, int[]? Lk = null, ForgeCraftNode[]? N = null, int Rs = 0, int Rt = 0, int Rh = 0, int Inf = -1, string[]? Infs = null, bool Iu = false, int Ri = 0, int Iml = 68);   // v43.2: retarget cost in Chaos, Chaos held
+public sealed record ForgeCraftNode(string Id = "", string Nm = "", string D = "", string I = "", int R = 0, int Max = 0, string Now = "", string Next = "", bool Live = false, ForgeCraftCost[]? C = null, bool On = false);
+public sealed record ForgeCraftCost(string M = "", string A = "", int C = 0, int H = 0);
 public sealed record ForgeFocus(string M = "", int L = 0, bool Rep = false, bool Here = false, string A = "", string B = "", string K = "", int Cost = 40, int Rc = 5, int Pct = 50, int N = 5, int Tier = 1, bool Roll = false, ForgeFocusOffer[]? O = null, ForgeFocusCard[]? C = null, string Rev = "");
 public sealed record ForgeFocusOffer(string M, string A = "", string B = "", string K = "", bool On = false, ForgeFocusCard[]? C = null);
 public sealed record ForgeFocusCard(string N, int S = 1, string R = "", string K = "", int X = 1, string A = "", string F = "", string E = "", int T = 0, bool Lock = false, string Rc = "");   // v37; Rc = the art's rectangle in its sheet A (v37.1)
@@ -51,6 +55,7 @@ public sealed record PickSlot(string T, bool On = false);
 public sealed record PickClose();
 public sealed record PickRequest(int Id, bool Later = false, bool Reroll = false);
 public sealed record PickOpenRequest();
+public sealed record MonasteryRequest();   // v41: hideout <-> Monastery of the Keepers (Genesis Tree)
 public sealed record MapPickRequest(string Id);   // v35   // v31.2: the pick square
 
 /// <summary>Endless Strand HUD, v19 (bottom centre: icon row in the hideout, a one-line panel above it that opens upward: Prestige, Forge, Endless and Strand menus; Collect Haul on the Haul stash tab): LECE overlay windows (drawn over the game, fixed spots).
@@ -113,6 +118,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         ("S", ["Art/2DItems/Maps/Map32.dds", "Art/2DItems/Maps/AtlasMaps/Strand2.dds"]),
         ("H", ["Art/2DItems/Currency/CurrencyPortal.dds"]),   // v20: Portal Home (a Portal Scroll)
         ("?", ["Art/2DItems/Currency/CurrencyIdentify.dds"]),
+        ("G", ["Art/2DItems/Currency/Chayula/BreachFruit5.dds", "Art/2DItems/Maps/BossKeyBrequel.dds"]),   // v41: Monastery (a Wombgift)
         ("M", ["Art/2DItems/Maps/Atlas2Maps/New/Strand.dds", "Art/2DItems/Maps/Map32.dds"]),   // v35: favorite map   // v34: help (a Scroll of Wisdom)
     ];
     double _messageLeft, _confirmLeft, _liveIn = -1;
@@ -121,6 +127,7 @@ public sealed class EndlessStrandClientMod : IClientMod
     public void Load(IClientContext context)
     {
         _ctx = context;
+        Lang.Log = Log;   // v42
         // v38.4: the game's own Fontin Small Caps for the Prestige window: ImGui 1.92 renders a pushed font at the asked size,
         // so text stays sharp at any resolution (the default font scaled up looked soft at 4K).
         try
@@ -139,6 +146,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             if (_state?.Forge?.Focus?.Rev != s.Forge?.Focus?.Rev) _focusAsk = -1;
             if (!s.Cleared) _clearedDepth = 0;
             _state = s;
+            SetLanguage(s.Lang);   // v42
             _buyWait = 0;
             _forgeWait = 0;
             if (!s.CanReroll) _confirmLeft = 0;
@@ -157,7 +165,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         try { context.TrackDisposable(game.Input.OnKey(OnKeyEsc, -10)); Log("escape hook on"); }   // v40.4
         catch (Exception e) { Log($"escape hook failed: {e.Message}"); }
         if (game.Lifecycle.CurrentArea is not null) _liveIn = SettleSeconds;
-        Log("loaded v40.12 (new text measured a frame before it draws)");
+        Log("loaded v48 (languages: en, zh, ru; Crafting tab, drawn icons)");
     }
 
     public void Unload()
@@ -168,8 +176,16 @@ public sealed class EndlessStrandClientMod : IClientMod
             ctx.Game.Lifecycle.AreaLeft -= OnAreaLeft;
             ctx.Game.Lifecycle.AreaEntered -= OnAreaEntered;
             ctx.Game.Lifecycle.Disconnected -= OnDisconnected;
+            try
+            {
+                var ov = ctx.Game.Overlay;
+                foreach (var f in new[] { _prLang, _nameLang, _langFont }) if (f.IsValid) ov.DestroyFont(f);
+            }
+            catch { }
         }
         _ctx = null;
+        Lang.Set("en");
+        Lang.Log = null;
         OnAreaLeft("");
         _icons.Clear();
         _art.Clear();
@@ -179,6 +195,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         _measured.Clear();
         _iconsTried = _helpChecked = false;
         _prFont = _nameFont = default;
+        _prLang = _nameLang = _langFont = default; _fontLang = "en";   // v42
         _glyphWarm = _helpWarm = 0;
         _helpWrap = null;
     }
@@ -190,7 +207,7 @@ public sealed class EndlessStrandClientMod : IClientMod
     {
         Interlocked.Increment(ref _areaGeneration);
         OpenOnly();
-        _panelW = _clearedAge = _pickWait = _pickSend = _mapSend = _claimWait = _prSend = 0;
+        _panelW = _clearedAge = _pickWait = _pickSend = _monSend = _mapSend = _claimWait = _prSend = 0;
         _live = _haulShown = _forgeHeld = _clearedHome = _clearedStrand = false;
         _escAt = _liveIn = -1;
         _escCheck = _clearedDepth = 0;
@@ -271,6 +288,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (_removeLeft > 0 && (_removeLeft -= dt) <= 0) _removeAsk = "";
         if (_pactAskLeft > 0 && (_pactAskLeft -= dt) <= 0) _pactAsk = -1;
         if (_pickSend > 0) _pickSend -= dt;
+        if (_monSend > 0) _monSend -= dt;
         if (_mapSend > 0) _mapSend -= dt;
         if (_respecLeft > 0) _respecLeft -= dt;
         if (_prSend > 0) _prSend -= dt;
@@ -296,16 +314,24 @@ public sealed class EndlessStrandClientMod : IClientMod
         try
         {
             WarmSizes(ui);
-            foreach (var f in new[] { _prFont, _nameFont })
+            WarmLang(ui);
+            foreach (var f in new[] { PrF, NameF })
             {
                 if (!f.IsValid) continue;
                 ui.PushFont(f, 32f);
-                try { WarmSizes(ui); }
+                try { WarmSizes(ui); WarmLang(ui); }
                 finally { ui.PopFont(); }
             }
         }
         finally { ui.EndScreenDraw(); }
         if (++_glyphWarm == GlyphWarmFrames) Log("glyphs warmed (default, Fontin Small Caps, Fontin Regular)");
+    }
+
+    // v42: the language's own characters (every one the UI translations use) at the font's base size, where text is measured.
+    static void WarmLang(IOverlayDraw ui)
+    {
+        string c = Lang.Chars;
+        for (int i = 0; i < c.Length; i += 120) ui.DrawText(0f, 0f, 0x01FFFFFFu, c.Substring(i, Math.Min(120, c.Length - i)), 1f);
     }
 
     // v40.11: the base size, then every whole-pixel line height CardText can draw at (9-64 px).
@@ -317,7 +343,16 @@ public sealed class EndlessStrandClientMod : IClientMod
         for (int px = 9; px <= 64; px++) ui.DrawText(0f, 0f, 0x01FFFFFFu, GlyphSet, px / hy);
     }
 
+    // v42: in Chinese or Russian every default-font line draws in the game's own font for that language (Fontin has neither).
     void Draw(IOverlayDraw ui)
+    {
+        bool lf = Lang.On && _langFont.IsValid;
+        if (lf) ui.PushFont(_langFont, 13f);
+        try { DrawAll(ui); }
+        finally { if (lf) ui.PopFont(); }
+    }
+
+    void DrawAll(IOverlayDraw ui)
     {
         if (_ctx is null) return;
         DrawBanner(ui);   // v17.2: its own window, shown even before the HUD settles
@@ -326,12 +361,13 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (st.DisplayWidth == 0 || st.DisplayHeight == 0) return;
         WarmGlyphs(ui);
         float k = st.DisplayHeight / 1600f;
-        // v19: bottom centre (design spot, between the flasks and the skills): clear of the inventory and the stash.
+        // v19: bottom centre (between the flasks and the skills): clear of the inventory and the stash.
         float cx = st.DisplayWidth / 2f + CentreX * k, bottom = st.DisplayHeight - BottomY * k;
         bool hideout = s.Endless is { Mode: 1 };   // the squares are hideout only: in a map a click to walk down must not open a window
         if (!hideout) { _endlessOpen = _treeOpen = _forgeOpen = _helpOpen = _mapsOpen = false; }
         else if (!_helpChecked) FirstHelp();
         else if (DrawRow(ui, s, k, cx, bottom, st.DisplayHeight)) bottom -= (Square + Gap) * k;
+        if (!hideout && s.Mon == 2) { DrawMonasteryHome(ui, k, cx, bottom, st.DisplayHeight); bottom -= (Square + Gap) * k; }   // v41
         DrawCollect(ui, k, st.DisplayHeight);
         if (s.Focus is { M.Length: > 0 } fh) DrawFocusHud(ui, fh, k, st.DisplayHeight);   // v36.2
         if (_clearedDepth > 0 && _offer is null) DrawCleared(ui, s, k, st.DisplayWidth, st.DisplayHeight);
@@ -373,16 +409,16 @@ public sealed class EndlessStrandClientMod : IClientMod
             // The panel grows upward, so the title line with the fold button comes last and stays put.
             bool folded = _collapsed || _ctx?.Game.Screens.ActiveStashTab is not null;   // v32: folded while the stash is open (it covered the tab list)
             if (!folded) DrawGroups(ui, s);
-            if (_message.Length > 0) ui.TextWrapped(_message, Gold);   // shown folded too: these replace the chat lines
+            if (_message.Length > 0) ui.TextWrapped(Lang.T(_message), Gold);   // shown folded too: these replace the chat lines
             if (!folded || _message.Length > 0) ui.Separator();
             bool run = s.Endless is { Mode: 2 };
-            ui.TextColored(Gold, run ? "Endless" : "Strand");
+            ui.TextColored(Gold, Lang.T(run ? "Endless" : "Strand"));
             ui.SameLine(0f, 16f * k);
-            ui.TextColored(White, run ? $"Zone {s.Endless!.Zone}" : $"Depth {s.Depth}");
+            ui.TextColored(White, Lang.T(run ? $"Zone {s.Endless!.Zone}" : $"Depth {s.Depth}"));
             ui.SameLine(0f, 16f * k);
-            ui.TextColored(Dim, $"Best {(run ? s.Endless!.Best : s.Best)}");
+            ui.TextColored(Dim, Lang.T($"Best {(run ? s.Endless!.Best : s.Best)}"));
             ui.SameLine(w - 24f * k);
-            if (ui.SmallButton((_collapsed ? "+" : "-") + "###es_fold")) { _collapsed = !_collapsed; Log(_collapsed ? "tracker folded" : "tracker opened"); }
+            if (ui.SmallButton(Lang.T((_collapsed ? "+" : "-") + "###es_fold"))) { _collapsed = !_collapsed; Log(_collapsed ? "tracker folded" : "tracker opened"); }
             var wp = ui.GetWindowPos(); var ws = ui.GetWindowSize();
             _panelX = wp.X; _panelY = wp.Y; _panelW = ws.X; _panelH = ws.Y;
         }
@@ -505,10 +541,10 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (lines.Count == 0) return;
         ui.PushStyleColor(OverlayStyleColor.Text, head);
         ui.PushStyleColor(OverlayStyleColor.Separator, Fade(head, 0.35f));
-        ui.SeparatorText(title);
+        ui.SeparatorText(Lang.T(title));
         ui.PopStyleColor(2);
         ui.Indent(8f);
-        foreach (var t in lines) ui.TextWrapped(t, line);
+        foreach (var t in lines) ui.TextWrapped(Lang.T(t), line);
         ui.Unindent(8f);
     }
 
@@ -519,7 +555,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         ui.PushStyleColor(OverlayStyleColor.Button, colour);
         ui.PushStyleColor(OverlayStyleColor.ButtonHovered, hover);
         ui.PushStyleColor(OverlayStyleColor.ButtonActive, hover);
-        bool hit = ui.Button(id, w, h);
+        bool hit = ui.Button(Lang.T(id), w, h);
         ui.PopStyleColor(3);
         return hit;
     }
@@ -544,19 +580,19 @@ public sealed class EndlessStrandClientMod : IClientMod
 
     static void CardText(IOverlayDraw ui, float x, float y, float height, float maxW, uint colour, string text, float align)
     {
-        var size = ui.CalcTextSize(text);
+        var size = ui.CalcTextSize(Lang.T(text));
         if (size.X <= 0 || size.Y <= 0) return;
         if (_measured.Add(text))   // first frame: drawn invisible only (whatever the overlay needs to measure it right)
         {
             if (_measured.Count > 6000) { _measured.Clear(); _measured.Add(text); }
-            ui.DrawText(x, y, 0x01FFFFFFu, text, Math.Clamp(Math.Min(height / size.Y, maxW / size.X), 0.25f, 4f));
+            ui.DrawText(x, y, 0x01FFFFFFu, Lang.T(text), Math.Clamp(Math.Min(height / size.Y, maxW / size.X), 0.25f, 4f));
             return;
         }
         float scale = Math.Clamp(Math.Min(height / size.Y, maxW / size.X), 0.25f, 4f);
         scale = MathF.Max(1f, MathF.Floor(size.Y * scale)) / size.Y;   // v40.11: whole-pixel sizes only (all built at load: WarmGlyphs)
         float tx = MathF.Round(x - size.X * scale * align), ty = MathF.Round(y + (height - size.Y * scale) / 2f);
-        ui.DrawText(tx + 1f, ty + 2f, Fade(0xFF000000u, (colour >> 24) / 255f * 0.8f), text, scale);   // shadow
-        ui.DrawText(tx, ty, colour, text, scale);
+        ui.DrawText(tx + 1f, ty + 2f, Fade(0xFF000000u, (colour >> 24) / 255f * 0.8f), Lang.T(text), scale);   // shadow
+        ui.DrawText(tx, ty, colour, Lang.T(text), scale);
     }
 
     static uint Fade(uint abgr, float a) => (abgr & 0x00FFFFFFu) | ((uint)((abgr >> 24) * Math.Clamp(a, 0f, 1f)) << 24);
@@ -597,6 +633,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (s.Forge is { } f) squares.Add(("F", $"Strand Forge ({f.Fuel} Fuel)", _forgeOpen));
         if (s.Endless is { Mode: 1 }) squares.Add(("E", "Endless", _endlessOpen));
         if (s.Maps is { } mp) squares.Add(("M", $"Favorite map: {MapName(mp)}", _mapsOpen)); else _mapsOpen = false;
+        if (s.Mon is 1 or 3) squares.Add(("G", s.Mon == 1 ? "Monastery of the Keepers (Genesis Tree)" : "Monastery of the Keepers: complete a Breach to unlock", false));   // v41
         squares.Add(("?", "How Endless Strand works", _helpOpen));
         if (s.PickWait > 0 && _offer is null) squares.Add(("K", s.PickWait > 1 ? $"Choose your pick ({s.PickWait} waiting)" : "Choose your pick", false));
         float side = Square * k, gap = SquareGap * k, font = Math.Clamp(dh / 1080f, 1f, 2.5f);
@@ -630,11 +667,11 @@ public sealed class EndlessStrandClientMod : IClientMod
                 ui.PushStyleColor(OverlayStyleColor.Button, open ? BtnHover : Btn);
                 bool hit = _icons.TryGetValue(key, out var icon)
                     ? ui.ImageButton("###es_sq_" + key, icon.Tex, side - 8f, side - 8f, uv1X: icon.U)
-                    : ui.Button(key + "###es_sq_" + key, side, side);
+                    : ui.Button(Lang.T(key + "###es_sq_" + key), side, side);
                 ui.PopStyleColor(2);
                 ui.PushStyleVar(OverlayStyleVar.WindowPadding, 10f, 8f);
                 ui.BeginItemTooltip();
-                ui.Text(tip);
+                ui.Text(Lang.T(tip));
                 ui.EndTooltip();
                 ui.PopStyleVar(1);
                 if (hit) clicked = key;
@@ -644,7 +681,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             ui.PushStyleColor(OverlayStyleColor.Button, free ? BtnGreen : Btn);
             ui.PushStyleColor(OverlayStyleColor.ButtonHovered, free ? OverlayColors.Rgba(46, 98, 56, 245) : BtnHover);
             ui.PushStyleColor(OverlayStyleColor.ButtonActive, free ? OverlayColors.Rgba(46, 98, 56, 245) : BtnHover);
-            strand = ui.Button("###es_strand", StrandW * k, side);
+            strand = ui.Button(Lang.T("###es_strand"), StrandW * k, side);
             ui.PopStyleColor(4);
         }
         finally
@@ -674,12 +711,12 @@ public sealed class EndlessStrandClientMod : IClientMod
         {
             string n = points > 99 ? "99" : points.ToString();
             float r = 15f * k, bx = left + 4f * k, cy = top + 4f * k;
-            var size = ui.CalcTextSize(n);
+            var size = ui.CalcTextSize(Lang.T(n));
             ui.BeginScreenDraw(OverlayDrawLayer.Foreground);
             try
             {
                 ui.DrawCircle(bx, cy, r, Gold, true);
-                ui.DrawText(bx - size.X * font / 2f, cy - size.Y * font / 2f, BadgeText, n, font);
+                ui.DrawText(bx - size.X * font / 2f, cy - size.Y * font / 2f, BadgeText, Lang.T(n), font);
             }
             finally { ui.EndScreenDraw(); }
         }
@@ -689,9 +726,9 @@ public sealed class EndlessStrandClientMod : IClientMod
         {
             string n = s.PickWait > 9 ? "9+" : s.PickWait.ToString();
             float r = 15f * k, bx = left + pickAt * (side + gap) + 4f * k, cy = top + 4f * k;
-            var size = ui.CalcTextSize(n);
+            var size = ui.CalcTextSize(Lang.T(n));
             ui.BeginScreenDraw(OverlayDrawLayer.Foreground);
-            try { ui.DrawCircle(bx, cy, r, Green, true); ui.DrawText(bx - size.X * font / 2f, cy - size.Y * font / 2f, BadgeText, n, font); }
+            try { ui.DrawCircle(bx, cy, r, Green, true); ui.DrawText(bx - size.X * font / 2f, cy - size.Y * font / 2f, BadgeText, Lang.T(n), font); }
             finally { ui.EndScreenDraw(); }
         }
         switch (clicked)
@@ -699,6 +736,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             case "K": if (_pickSend <= 0 && _ctx is { } pc) { _pickSend = 2f; OpenOnly(); pc.Net.Send(new PickOpenRequest()); } break;
             case "P": OpenOnly(tree: !_treeOpen); break;
             case "?": OpenOnly(help: !_helpOpen); break;
+            case "G": MonasteryGo(); break;   // v41
             case "M": OpenOnly(maps: !_mapsOpen); Log(_mapsOpen ? "maps opened" : "maps closed"); break;
             case "F": OpenOnly(forge: !_forgeOpen); if (_forgeOpen) { _forgeHeld = false; ForgeRefresh(); } break;
             case "E": OpenOnly(endless: !_endlessOpen); Log(_endlessOpen ? "endless opened" : "endless closed"); break;
@@ -708,6 +746,55 @@ public sealed class EndlessStrandClientMod : IClientMod
     }
 
     // One window at a time: opening one closes the others and any menu.
+    // v41: one square in the Monastery of the Keepers, in the row's first spot: back to the hideout.
+    void DrawMonasteryHome(IOverlayDraw ui, float k, float cx, float bottom, float dh)
+    {
+        LoadIcons();
+        float side = Square * k, font = Math.Clamp(dh / 1080f, 1f, 2.5f);
+        float left = cx - (HudW * k + 16f) / 2f, top = bottom - side;
+        bool hit = false;
+        ui.SetNextWindowPos(left - 4f, top - 4f, OverlayCond.Always, 0f, 0f);
+        ui.PushStyleVar(OverlayStyleVar.WindowPadding, 4f, 4f);
+        ui.PushStyleVar(OverlayStyleVar.FramePadding, 4f, 4f);
+        ui.PushStyleVar(OverlayStyleVar.FrameBorderSize, 1f);
+        ui.PushStyleColor(OverlayStyleColor.Button, Btn);
+        ui.PushStyleColor(OverlayStyleColor.ButtonHovered, BtnHover);
+        ui.PushStyleColor(OverlayStyleColor.ButtonActive, BtnHover);
+        ui.PushStyleColor(OverlayStyleColor.Text, Gold);
+        ui.PushStyleColor(OverlayStyleColor.Border, Rim);
+        ui.BeginWindow("Endless Strand monastery###endlessstrand_mon",
+            NoKeys | OverlayWindowFlags.NoTitleBar | OverlayWindowFlags.NoResize | OverlayWindowFlags.NoMove | OverlayWindowFlags.NoCollapse | OverlayWindowFlags.NoBackground
+            | OverlayWindowFlags.NoScrollbar | OverlayWindowFlags.AlwaysAutoResize | OverlayWindowFlags.NoSavedSettings);
+        try
+        {
+            ui.SetWindowFontScale(font * 1.5f);
+            hit = _icons.TryGetValue("H", out var icon)
+                ? ui.ImageButton("###es_mon_home", icon.Tex, side - 8f, side - 8f, uv1X: icon.U)
+                : ui.Button(Lang.T("H###es_mon_home"), side, side);
+            ui.PushStyleVar(OverlayStyleVar.WindowPadding, 10f, 8f);
+            ui.BeginItemTooltip();
+            ui.Text(Lang.T("Back to your hideout"));
+            ui.EndTooltip();
+            ui.PopStyleVar(1);
+        }
+        finally
+        {
+            ui.EndWindow();
+            ui.PopStyleColor(5);
+            ui.PopStyleVar(3);
+        }
+        if (hit) MonasteryGo();
+    }
+
+    void MonasteryGo()
+    {
+        if (_monSend > 0 || _ctx is not { } ctx) return;
+        _monSend = 2f;
+        OpenOnly();
+        ctx.Net.Send(new MonasteryRequest());
+        Log("monastery sent");
+    }
+
     void OpenOnly(bool tree = false, bool forge = false, bool help = false, bool maps = false, bool endless = false)
     {
         _focusAsk = -1;
@@ -798,7 +885,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             {
                 Art(ui, "Art/2DItems/Divination/InventoryIcon.dds", x + 8f * k, y + 6f * k, 38f * k, 1f);
                 float tx = x + 54f * k, tw = w - 54f * k - 130f * k;
-                CardText(ui, tx, y + 10f * k, 28f * k, tw, f.Here ? Green : Gold, $"Focus: {f.M}", 0f);
+                CardText(ui, tx, y + 10f * k, 28f * k, tw, f.Here ? Green : Gold, f.M, 0f);   // v48: was "Focus: {map}", long names shrank to half size
                 if (f.Rep) CardText(ui, tx, y + 44f * k, 21f * k, tw, Green, "Repeat on", 0f);
                 CardText(ui, x + w - 42f * k, y + 6f * k, 40f * k, 84f * k, f.L > 0 ? Gold : Curse, count, 1f);
             }
@@ -869,7 +956,7 @@ public sealed class EndlessStrandClientMod : IClientMod
 
     // v17.4: Endless records, left edge like the Forge window. Columns by SameLine offsets.
     // v34: how the league works, one tab per system. Plain text for now (art later). Opens by itself the first time
-    // the hideout HUD shows after the plugin loads, then from the ? square.
+    // the hideout HUD shows on this PC (help-seen.txt beside the DLL), then from the ? square.
     static readonly (string Tab, string Title, string[] Lines)[] HelpPages =
     [
         ("Start", "Welcome to the Endless Strand", [
@@ -933,8 +1020,18 @@ public sealed class EndlessStrandClientMod : IClientMod
     void FirstHelp()
     {
         _helpChecked = true;
-        OpenOnly(help: true);
-        _helpTab = 0;
+        try
+        {
+            string dir = Path.GetDirectoryName(typeof(EndlessStrandClientMod).Assembly.Location) ?? "";
+            if (dir.Length == 0) dir = Path.Combine(Environment.CurrentDirectory, "Mods", "endlessstrand");
+            string seen = Path.Combine(dir, "help-seen.txt");
+            if (File.Exists(seen)) return;
+            OpenOnly(help: true);
+            _helpTab = 0;
+            File.WriteAllText(seen, "Endless Strand help shown once. Delete this file to see it again on the next start.");
+            Log($"help shown first time ({seen})");
+        }
+        catch (Exception e) { Log("help first-time check failed: " + e.Message); }
     }
 
     // Wraps one help line at maxW pixels (at the window's font scale fs); later lines get a hanging indent.
@@ -942,9 +1039,9 @@ public sealed class EndlessStrandClientMod : IClientMod
     {
         var lines = new List<string>();
         string line = "";
-        foreach (var word in text.Split(' '))
+        foreach (var (word, sp) in Lang.Words(Lang.T(text)))   // v42: translated first; Chinese wraps per character
         {
-            string next = line.Length == 0 ? word : line + " " + word;
+            string next = line.Length == 0 ? word : line + (sp ? " " : "") + word;
             if (line.Length > 0 && ui.CalcTextSize(next).X * fs > maxW) { lines.Add(line); line = word; }
             else line = next;
         }
@@ -974,8 +1071,8 @@ public sealed class EndlessStrandClientMod : IClientMod
         ui.BeginScreenDraw(OverlayDrawLayer.Background);
         try
         {
-            bool bgFont = _prFont.IsValid;
-            if (bgFont) ui.PushFont(_prFont, 32f);
+            bool bgFont = PrF.IsValid;
+            if (bgFont) ui.PushFont(PrF, 32f);
             try
             {
                 if (MathF.Abs(sc - _helpFitSc) > 0.001f)   // one size for every page: the tallest page sets it (measured in the font it draws in)
@@ -1050,7 +1147,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             }
             ui.SetCursorPosX(w - (CloseSize + 16f) * sc);
             ui.SetCursorPosY(16f * sc);
-            close = ui.Button("###es_help_close2", CloseSize * sc, CloseSize * sc);
+            close = ui.Button(Lang.T("###es_help_close2"), CloseSize * sc, CloseSize * sc);
         }
         finally
         {
@@ -1060,8 +1157,8 @@ public sealed class EndlessStrandClientMod : IClientMod
         }
 
         ui.BeginScreenDraw(OverlayDrawLayer.Foreground);
-        bool font = _prFont.IsValid;
-        if (font) ui.PushFont(_prFont, 32f);
+        bool font = PrF.IsValid;
+        if (font) ui.PushFont(PrF, 32f);
         try
         {
             CardText(ui, x + w - (CloseSize / 2f + 16f) * sc, y + 26f * sc, 36f * sc, CloseSize * sc, White, "X", 0.5f);
@@ -1129,7 +1226,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (cards.Length == 0) { _mapsOpen = false; return; }
         int cols = (int)MapCols, rows = (cards.Length + cols - 1) / cols;
         float w = (MapPad * 2f + cols * MapCardW + (cols - 1) * MapGap) * k, h = (MapHead + rows * (MapCardH + MapGap) - MapGap + MapPad) * k;
-        float x = MathF.Round((dw - w) / 2f), y = 150f * k;
+        float x = LeftOfInventory(dw, w, k), y = 150f * k;
         float CardX(int i) => MapPad + (i % cols) * (MapCardW + MapGap);
         float CardY(int i) => MapHead + (i / cols) * (MapCardH + MapGap);
         float imgH = MapCardH - MapNameH;
@@ -1226,7 +1323,7 @@ public sealed class EndlessStrandClientMod : IClientMod
                 bool cur = c.Id == maps.Cur;
                 float cx = x + CardX(i) * k, ny = y + (CardY(i) + imgH) * k + (MapNameH * k - nameH) / 2f;
                 CardText(ui, cx + 12f * k, ny, nameH, (MapCardW - 24f) * k, cur ? Gold : Parch, c.N, 0f);
-                if (cur) CardText(ui, cx + (MapCardW - 12f) * k, ny, nameH * 0.8f, 140f * k, Green, "Current", 1f);
+                if (cur) CardText(ui, cx + (MapCardW - 12f) * k, ny, nameH * 0.8f, 140f * k, Green, Lang.On ? Lang.T("Current map") : "Current", 1f);   // v42: "Current" alone is the Prestige branch
             }
         }
         finally { ui.EndScreenDraw(); }
@@ -1274,7 +1371,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         try
         {
             var tex = _ctx!.Game.Overlay.LoadGameTexture(path);
-            if (tex.IsValid && _ctx.Game.Overlay.TryGetTextureSize(tex, out uint tw, out uint th) && tw > 0 && th > 0) t = (tex, (float)tw, (float)th, true);
+            if (tex.IsValid && _ctx!.Game.Overlay.TryGetTextureSize(tex, out uint tw, out uint th) && tw > 0 && th > 0) t = (tex, (float)tw, (float)th, true);
             else t = (tex, 1f, 1f, tex.IsValid);
         }
         catch { t = default; }
@@ -1326,7 +1423,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (flav.Count * fs * 1.2f > room) { fs = Math.Max(14f * sc, room / (flav.Count * 1.2f)); flav = HelpWrap(ui, c.F, 360f * sc, fs / Math.Max(1f, ui.CalcTextSize("Ag").Y)); }
         foreach (var line in flav) { CardText(ui, mid, top, fs, 370f * sc, OverlayColors.Rgba(175, 96, 37), line, 0.5f); top += fs * 1.2f; }
     }
-    static readonly string[] ForgeTabs = ["Boosts", "Pacts", "Focus"];
+    static readonly string[] ForgeTabs = ["Boosts", "Pacts", "Focus", "Crafting"];
     const float TabY = 70f, TabW = 160f, TabH = 42f, PactStep = 182f, PactH = 174f, PactLineX = 596f, PactSmallX = 944f, PactSmallW = 86f, PactUpX = 1132f, PactUpW = 222f, PactUpH = 46f;
     static float PactLineY(int j) => 34f + j * 66f;
     static float PactUpY(int j) => 10f + j * 54f;
@@ -1339,6 +1436,102 @@ public sealed class EndlessStrandClientMod : IClientMod
         "jackpot" => OverlayColors.Rgba(120, 222, 130), _ => Gold,
     };
 
+    // v47: Crafting icons drawn at runtime: a medallion and overlays from draw calls, the game's own item art and influence
+    // symbols between them, read from the player's client (the mod ships no images). Coordinates are fractions of the box.
+    const string InflSheet = "Art/Textures/Interface/2D/2DArt/UIImages/InGame/16.dds";   // Art/UIImages1.txt: *ItemSymbol
+    void CraftIcon(IOverlayDraw ui, string key, float x, float y, float side, float a)
+    {
+        string id = key.StartsWith("es:craft_", StringComparison.Ordinal) ? key[9..] : "";
+        if (id.Length == 0) { Art(ui, key, x, y, side, a); return; }
+        float X(float f) => x + f * side;
+        float Y(float f) => y + f * side;
+        float S(float f) => f * side;
+        uint white = Fade(0xFFFFFFFFu, a), gold = Fade(Gold, a), dark = Fade(0xFF000000u, a * 0.75f);
+        uint acc = CraftColour(id);
+        // the medallion: a dark disc lit from the centre in the node's colour, gold rims
+        float cx = X(0.5f), cy = Y(0.5f);
+        for (int i = 0; i < 6; i++)
+        {
+            float t = i / 5f;   // 0 = rim, 1 = centre
+            uint c = Lerp(OverlayColors.Rgba(13, 8, 5), Lerp(OverlayColors.Rgba(26, 15, 10), acc, 0.42f), t);
+            ui.DrawCircle(cx, cy - S(0.03f) * t, S(0.46f) * (1f - 0.62f * t), Fade(c, a), true, 1f, 48);
+        }
+        ui.DrawCircle(cx, cy, S(0.46f), Fade(Rim, a), false, MathF.Max(1.5f, S(0.035f)), 48);
+        ui.DrawCircle(cx, cy, S(0.477f), gold, false, MathF.Max(1f, S(0.012f)), 48);
+        ui.DrawCircle(cx, cy, S(0.42f), Fade(Gold, a * 0.5f), false, MathF.Max(1f, S(0.008f)), 48);
+        void Stroke(float x0, float y0, float x1, float y1, float w)
+        {
+            ui.DrawLine(X(x0), Y(y0), X(x1), Y(y1), dark, MathF.Max(1.5f, S(w * 1.8f)));
+            ui.DrawLine(X(x0), Y(y0), X(x1), Y(y1), gold, MathF.Max(1f, S(w)));
+        }
+        void Sheet(string rc, float x0, float y0, float x1, float y1) => CardSub(ui, InflSheet, rc, X(x0), Y(y0), X(x1), Y(y1), white);
+        void Tooltip(float x0, float y0, float x1, float y1)   // an item tooltip: dark panel, gold frame, header band
+        {
+            ui.DrawRect(X(x0), Y(y0), X(x1), Y(y1), Fade(OverlayColors.Rgba(10, 8, 8), a * 0.95f), true, 1f, 0f);
+            ui.DrawRect(X(x0), Y(y0), X(x1), Y(y1), Fade(Rim, a), false, MathF.Max(1f, S(0.016f)), 0f);
+            ui.DrawRect(X(x0 + 0.016f), Y(y0 + 0.016f), X(x1 - 0.016f), Y(y0 + (y1 - y0) * 0.16f), Fade(Gold, a * 0.35f), true, 1f, 0f);
+        }
+        void Bar(float x0, float y, float w, uint c, float th) => ui.DrawLine(X(x0), Y(y), X(x0 + w), Y(y), c, MathF.Max(1f, S(th)));
+        switch (id)
+        {
+            case "slot":   // a helmet in the cross hairs
+                CardSub(ui, "Art/2DItems/Armours/Helmets/BoneHelm.dds", "", X(0.217f), Y(0.229f), X(0.783f), Y(0.795f), white);
+                ui.DrawCircle(cx, cy, S(0.30f), dark, false, MathF.Max(1.5f, S(0.032f)), 48);
+                ui.DrawCircle(cx, cy, S(0.30f), gold, false, MathF.Max(1f, S(0.018f)), 48);
+                Stroke(0.5f, 0.11f, 0.5f, 0.28f, 0.018f); Stroke(0.5f, 0.72f, 0.5f, 0.89f, 0.018f);
+                Stroke(0.11f, 0.5f, 0.28f, 0.5f, 0.018f); Stroke(0.72f, 0.5f, 0.89f, 0.5f, 0.018f);
+                break;
+            case "tag":    // a mod tooltip with one line picked out and tagged
+            {
+                Tooltip(0.20f, 0.24f, 0.70f, 0.76f);
+                uint blue = Fade(OverlayColors.Rgba(136, 136, 255), a * 0.55f), hi = Fade(OverlayColors.Rgba(168, 190, 255), a);
+                ui.DrawRect(X(0.22f), Y(0.405f), X(0.68f), Y(0.49f), Fade(OverlayColors.Rgba(136, 136, 255), a * 0.28f), true, 1f, 0f);
+                Bar(0.26f, 0.365f, 0.36f, blue, 0.031f);
+                Bar(0.26f, 0.447f, 0.30f, hi, 0.031f);
+                Bar(0.26f, 0.535f, 0.38f, blue, 0.031f);
+                Bar(0.26f, 0.623f, 0.26f, blue, 0.031f);
+                // the tag, pinned to the picked line
+                float[] tx = [X(0.62f), X(0.79f), X(0.85f), X(0.79f), X(0.62f)], ty = [Y(0.40f), Y(0.40f), Y(0.447f), Y(0.494f), Y(0.494f)];
+                ui.DrawConvexPolyFilled(tx, ty, Fade(OverlayColors.Rgba(51, 61, 148), a));
+                for (int i = 0; i < 5; i++) ui.DrawLine(tx[i], ty[i], tx[(i + 1) % 5], ty[(i + 1) % 5], gold, MathF.Max(1f, S(0.014f)));
+                ui.DrawCircle(X(0.785f), Y(0.447f), S(0.018f), gold, true, 1f, 12);
+                break;
+            }
+            case "tiers":  // an amulet with three rising tier bars
+                CardSub(ui, "Art/2DItems/Amulets/OnyxAmuletAlt.dds", "", X(0.146f), Y(0.246f), X(0.654f), Y(0.754f), white);
+                for (int i = 0; i < 3; i++)
+                {
+                    float x0 = 0.62f + i * 0.075f, h = 0.12f + i * 0.08f;
+                    ui.DrawRect(X(x0), Y(0.70f - h), X(x0 + 0.05f), Y(0.70f), Fade(Gold, a * (0.55f + i * 0.2f)), true, 1f, 0f);
+                    ui.DrawRect(X(x0), Y(0.70f - h), X(x0 + 0.05f), Y(0.70f), dark, false, MathF.Max(1f, S(0.01f)), 0f);
+                }
+                Stroke(0.60f, 0.27f, 0.69f, 0.19f, 0.02f); Stroke(0.69f, 0.19f, 0.78f, 0.27f, 0.02f);
+                break;
+            case "count":  // a mod tooltip gaining one more line, and a +1
+            {
+                Tooltip(0.18f, 0.22f, 0.64f, 0.80f);
+                uint pale = Fade(OverlayColors.Rgba(255, 255, 120), a * 0.6f);
+                for (int i = 0; i < 4; i++) Bar(0.24f, 0.394f + i * 0.0754f, i % 2 == 0 ? 0.34f : 0.28f, pale, 0.031f);
+                ui.DrawRect(X(0.20f), Y(0.655f), X(0.62f), Y(0.735f), Fade(Gold, a * 0.30f), true, 1f, 0f);
+                Bar(0.24f, 0.695f, 0.32f, gold, 0.031f);
+                CardText(ui, X(0.80f), Y(0.17f), S(0.27f), S(0.40f), gold, "+1", 0.5f);
+                break;
+            }
+            case "infl":   // Shaper | Elder halves, the conquerors' marks beneath
+                Sheet("1126,1791,1147,1834", 0.207f, 0.147f, 0.5f, 0.733f);
+                Sheet("1681,1789,1703,1832", 0.5f, 0.147f, 0.793f, 0.733f);
+                Sheet("1872,1789,1915,1832", 0.272f, 0.692f, 0.448f, 0.868f);
+                Sheet("283,1787,326,1830", 0.412f, 0.692f, 0.588f, 0.868f);
+                Sheet("1226,1789,1269,1832", 0.552f, 0.692f, 0.728f, 0.868f);
+                ui.DrawLine(cx, Y(0.18f), cx, Y(0.70f), Fade(Gold, a * 0.8f), MathF.Max(1f, S(0.01f)));
+                break;
+        }
+    }
+    static uint Lerp(uint c0, uint c1, float t)
+    {
+        uint Ch(int s) => (uint)Math.Clamp((int)MathF.Round(((c0 >> s) & 0xFF) * (1f - t) + ((c1 >> s) & 0xFF) * t), 0, 255) << s;
+        return Ch(0) | Ch(8) | Ch(16) | Ch(24);
+    }
     bool Art(IOverlayDraw ui, string path, float x, float y, float side, float a)
     {
         if (path.Length == 0) return false;
@@ -1348,7 +1541,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             {
                 var tex = _ctx!.Game.Overlay.LoadGameTexture(path);
                 float u = 1f;
-                if (tex.IsValid && _ctx.Game.Overlay.TryGetTextureSize(tex, out uint tw, out uint th) && th > 0 && tw > th * 1.4f) u = (float)th / tw;
+                if (tex.IsValid && _ctx!.Game.Overlay.TryGetTextureSize(tex, out uint tw, out uint th) && th > 0 && tw > th * 1.4f) u = (float)th / tw;
                 t = (tex, u, tex.IsValid);
             }
             catch { t = default; }
@@ -1362,7 +1555,7 @@ public sealed class EndlessStrandClientMod : IClientMod
 
     // v31: picks and Pacts as cards (server EndlessStrand.Cards.cs). Take (a Pact: click twice); Later keeps the pick waiting.
     PickOffer? _offer;
-    float _offerAge, _pactAskLeft, _pickSend;
+    float _offerAge, _pactAskLeft, _pickSend, _monSend;
     int _pactAsk = -1;
     const float PickCardMax = 450f, PickGap = 14f, PickPad = 22f, PickHead = 92f, PickBody = 470f, PickFoot = 128f,
         PickIn = 14f, PickBoonTop = 86f, PickLineH = 26f, PickNoteH = 23f, PickBtnH = 52f, PickSlotW = 150f, PickLaterW = 200f;
@@ -1384,7 +1577,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (probe <= 0) return height;
         foreach (var t in texts)
         {
-            float tw = ui.CalcTextSize(t).X * (height / probe);
+            float tw = ui.CalcTextSize(Lang.T(t)).X * (height / probe);
             if (tw > 0) fit = Math.Min(fit, maxW / tw);
         }
         return height * Math.Clamp(fit, 0.5f, 1f);
@@ -1408,9 +1601,9 @@ public sealed class EndlessStrandClientMod : IClientMod
         if (probe.Y <= 0 || text.Length == 0) { if (text.Length > 0) lines.Add(text); return lines; }
         float scale = height / probe.Y;
         string cur = "";
-        foreach (var word in text.Split(' '))
+        foreach (var (word, sp) in Lang.Words(Lang.T(text)))   // v42
         {
-            string next = cur.Length == 0 ? word : cur + " " + word;
+            string next = cur.Length == 0 ? word : cur + (sp ? " " : "") + word;
             if (cur.Length > 0 && ui.CalcTextSize(next).X * scale > maxW) { lines.Add(cur); cur = word; }
             else cur = next;
         }
@@ -1423,18 +1616,16 @@ public sealed class EndlessStrandClientMod : IClientMod
         var cards = of.Cards ?? [];
         if (cards.Length == 0 || _ctx is not { } ctx) return;
         bool pact = of.K == "pact";
-        float PickCardW = Math.Clamp((dw * 0.96f / k - 2f * PickPad - (cards.Length - 1) * PickGap) / cards.Length, 300f, PickCardMax);   // v31.3: wide enough for one line per bonus
+        float PickCardW = Math.Clamp((dw / k - InvClear - 20f - 2f * PickPad - (cards.Length - 1) * PickGap) / cards.Length, 280f, PickCardMax);   // v31.3: wide enough for one line per bonus; v48: fits left of the inventory
         var slots = pact ? of.Slots ?? [] : [];
         float slotW = PickSlotW;   // v31.4: narrower when the reroll button needs the room
         float e = Math.Clamp(_offerAge / 0.2f, 0f, 1f);
         e = 1f - (1f - e) * (1f - e);
-        float W = PickPad * 2f + cards.Length * PickCardW + (cards.Length - 1) * PickGap, H = PickHead + PickBody + PickFoot;
-        float w = W * k, h = H * k, x = MathF.Round((dw - w) / 2f), y = MathF.Round(Math.Max(8f, (dh - h) / 2f - 40f * k));
+        float W = PickPad * 2f + cards.Length * PickCardW + (cards.Length - 1) * PickGap;
         float CardX(int i) => PickPad + i * (PickCardW + PickGap);
-        const float CardTop = PickHead + 14f, CardH = PickBody - 28f;
+        const float CardTop = PickHead + 14f;
         float TextW = PickCardW - 2f * PickIn - 16f;
         if (pact && of.Reroll is not null) slotW = Math.Clamp((W - 2f * PickPad - PickLaterW - 12f - 270f - 12f - 3f * 8f) / 4f, 80f, PickSlotW);
-        float btnY = CardTop + CardH - PickIn - PickBtnH, footY = PickHead + PickBody + PickFoot - PickBtnH - 14f, hintY = PickHead + PickBody + 12f;
 
         // Layout: wrapped lines per card (pixel sizes).
         var boons = new List<string>[cards.Length];
@@ -1453,7 +1644,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             for (int i = 0; i < cards.Length; i++)
                 foreach (var t in boons[i].Concat(curses[i]))
                 {
-                    float tw = ui.CalcTextSize(t).X * (21f * k / probeY);
+                    float tw = ui.CalcTextSize(Lang.T(t)).X * (21f * k / probeY);
                     if (tw > 0) fit = Math.Min(fit, TextW * k / tw);
                 }
         if (fit < 0.85f)   // v31.6: too long for one line at a readable size: wrap every line at full size instead
@@ -1469,6 +1660,17 @@ public sealed class EndlessStrandClientMod : IClientMod
         float BoonH(int i) => 16f + boons[i].Count * LineStep;
         float CurseTop(int i) => PickBoonTop + BoonH(i) + 12f;
         float CurseH(int i) => 16f + 24f + curses[i].Count * LineStep;
+        // v48: the window grows when a card's boxes and notes need more room (they ran into each other on long Greed and Pact cards).
+        float body = PickBody;
+        for (int i = 0; i < cards.Length; i++)
+        {
+            float end = curses[i].Count > 0 ? CurseTop(i) + CurseH(i) : PickBoonTop + (boons[i].Count > 0 ? BoonH(i) : 0f);
+            if (cards[i].Icon.Length > 0) end = MathF.Max(end, PickBoonTop + (boons[i].Count > 0 ? BoonH(i) : 0f) + 26f + 96f + 8f);
+            body = MathF.Max(body, 28f + end + 12f + notes[i].Count * PickNoteH + 10f + PickBtnH + PickIn);
+        }
+        float CardH = body - 28f, H = PickHead + body + PickFoot;
+        float w = W * k, h = H * k, x = LeftOfInventory(dw, w, k), y = MathF.Round(Math.Max(8f, (dh - h) / 2f - 40f * k));
+        float btnY = CardTop + CardH - PickIn - PickBtnH, footY = PickHead + body + PickFoot - PickBtnH - 14f, hintY = PickHead + body + 12f;
         uint Accent(PickCard c) => c.Cur ? Gold : pact ? PactHue : PickBoonText;
 
         // Panel and cards.
@@ -1479,7 +1681,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             ui.DrawRect(x, y, x + w, y + h, Fade(OverlayColors.Rgba(16, 10, 8, 246), e), true, 1f, 6f * k);
             for (int b = 0; b < 8; b++)
                 ui.DrawRect(x + 3f * k, y + (3f + b * 9f) * k, x + w - 3f * k, y + (12f + b * 9f) * k, Fade(pact ? OverlayColors.Rgba(80, 50, 120) : OverlayColors.Rgba(122, 62, 24), e * 0.42f * (1f - b / 8f)), true, 1f, 0f);
-            ui.DrawRect(x + 3f * k, y + (PickHead + PickBody) * k, x + w - 3f * k, y + h - 3f * k, Fade(OverlayColors.Rgba(28, 20, 16), e * 0.9f), true, 1f, 0f);
+            ui.DrawRect(x + 3f * k, y + (PickHead + body) * k, x + w - 3f * k, y + h - 3f * k, Fade(OverlayColors.Rgba(28, 20, 16), e * 0.9f), true, 1f, 0f);
             for (int i = 0; i < cards.Length; i++)
             {
                 var c = cards[i];
@@ -1646,9 +1848,12 @@ public sealed class EndlessStrandClientMod : IClientMod
 
         bool pactTab = _forgeTab == 1;
         bool focusTab = _forgeTab == 2;
+        bool craftTab = _forgeTab == 3;   // v43
+        var craft = craftTab ? forge.Craft : null;
+        if (!craftTab) _craftPick = -1;
         if (!focusTab) _cardHover = null;
         var focus = focusTab ? forge.Focus : null;
-        var boosts = pactTab || focusTab ? [] : forge.Boosts ?? [];
+        var boosts = pactTab || focusTab || craftTab ? [] : forge.Boosts ?? [];
         var pacts = pactTab ? forge.Pacts ?? [] : [];
         float e = Math.Clamp(_forgeAge / 0.2f, 0f, 1f);
         e = 1f - (1f - e) * (1f - e);
@@ -1711,6 +1916,7 @@ public sealed class EndlessStrandClientMod : IClientMod
                     ui.DrawRect(rx, ry, rx + 6f * k, ry + fRowH * k, Fade(i == 0 ? Green : i < 4 ? Boon : Gold, e * (i == 0 && !cur ? 0.35f : 0.75f)), true, 1f, 3f * k);
                     if (i < 4) ui.DrawRect(rx + 18f * k, ry + (12f + fOff) * k, rx + 90f * k, ry + (84f + fOff) * k, Fade(0xFF000000u, e * 0.5f), true, 1f, 5f * k);
                 }
+            if (craft is not null) CraftBg(ui, craft, x, y, k, e, FW, bodyH);
         }
         finally { ui.EndScreenDraw(); }
 
@@ -1766,6 +1972,7 @@ public sealed class EndlessStrandClientMod : IClientMod
                 ui.PopStyleColor(1);
             }
             if (tab != _forgeTab) { _forgeTab = tab; _focusAsk = -1; _removeAsk = ""; _meltConfirm = 0f; Log($"forge tab {ForgeTabs[tab]}"); }
+            if (craft is not null) CraftButtons(ui, craft, k, FW, bodyH, busy, ref act, ref hint);
             if (focus is not null)
             {
                 var fo = focus.O ?? [];
@@ -1796,7 +2003,7 @@ public sealed class EndlessStrandClientMod : IClientMod
                     hint = "Repeat: renews the same Focus when it runs out, paid from your stash";
                     ui.PushStyleVar(OverlayStyleVar.WindowPadding, 10f, 8f);
                     ui.BeginItemTooltip();
-                    ui.Text(repTip);
+                    ui.Text(Lang.T(repTip));
                     ui.EndTooltip();
                     ui.PopStyleVar(1);
                 }
@@ -1857,8 +2064,8 @@ public sealed class EndlessStrandClientMod : IClientMod
 
         // Frame, art, text (Fontin when it loaded, like the Prestige window).
         ui.BeginScreenDraw(OverlayDrawLayer.Foreground);
-        bool font = _prFont.IsValid;
-        if (font) ui.PushFont(_prFont, 32f);
+        bool font = PrF.IsValid;
+        if (font) ui.PushFont(PrF, 32f);
         try
         {
             float mid = x + w / 2f;
@@ -1873,11 +2080,14 @@ public sealed class EndlessStrandClientMod : IClientMod
             CardText(ui, x + (FW - 39f) * k, y + 22f * k, 34f * k, 40f * k, Fade(Gold, e), "X", 0.5f);
             for (int j = 0; j < ForgeTabs.Length; j++)
                 CardText(ui, x + (ForgePad + j * (TabW + 8f) + TabW / 2f) * k, y + (TabY + 8f) * k, 26f * k, (TabW - 20f) * k, Fade(_forgeTab == j ? Gold : Dim, e), ForgeTabs[j], 0.5f);
-            if (!pactTab && !focusTab) for (int j = 0; j < 3; j++) CardText(ui, x + (BtnX(j) + ForgeBtnW / 2f) * k, y + 122f * k, 22f * k, ForgeBtnW * k, Fade(Dim, e), ForgeSizes[j], 0.5f);   // v40.9: under the tab row
+            if (!pactTab && !focusTab && !craftTab) for (int j = 0; j < 3; j++) CardText(ui, x + (BtnX(j) + ForgeBtnW / 2f) * k, y + 122f * k, 22f * k, ForgeBtnW * k, Fade(Dim, e), ForgeSizes[j], 0.5f);   // v40.9: under the tab row
             if (pactTab && pacts.Length == 0)
                 CardText(ui, mid, y + (ForgeHead + bodyH / 2f - 20f) * k, 30f * k, w - 200f * k, Fade(Parch, e), "No Pacts yet. You pick one at every 5th Depth.", 0.5f);
             if (focusTab && focus is null)
                 CardText(ui, mid, y + (ForgeHead + bodyH / 2f - 20f) * k, 30f * k, w - 200f * k, Fade(Parch, e), "Focus is off.", 0.5f);
+            if (craftTab && craft is null)
+                CardText(ui, mid, y + (ForgeHead + bodyH / 2f - 20f) * k, 30f * k, w - 200f * k, Fade(Parch, e), "Crafting is off.", 0.5f);
+            if (craft is not null) CraftText(ui, craft, x, y, k, e, FW, bodyH);
             if (focus is not null)
             {
                 const string CardArt = "Art/2DItems/Divination/InventoryIcon.dds";
@@ -1906,12 +2116,13 @@ public sealed class EndlessStrandClientMod : IClientMod
                         if (fit.N < 6)
                         {
                             List<(string T, float P, float W)> got;
-                            float w1 = NameW(ui, p1, cd.N);
-                            if (w1 <= nw * 0.97f) got = [(cd.N, p1, w1)];
+                            string nt = Lang.T(cd.N);
+                            float w1 = NameW(ui, p1, nt);
+                            if (w1 <= nw * 0.97f) got = [(nt, p1, w1)];
                             else
                             {
-                                var nl = NameWrap(ui, p2, nw * 0.97f, cd.N);
-                                if (nl.Count > 2) nl = [nl[0], string.Join(" ", nl.Skip(1))];
+                                var nl = NameWrap(ui, p2, nw * 0.97f, nt);
+                                if (nl.Count > 2) nl = [nl[0], string.Join(Lang.Cjk ? "" : " ", nl.Skip(1))];
                                 got = nl.Select(t => { float wt = NameW(ui, p2, t), pt = wt > nw ? MathF.Floor(p2 * nw / wt) : p2; return (t, pt, wt > nw ? wt * pt / p2 : wt); }).ToList();   // a single long word: shrink just that line
                             }
                             fit = (fit.L is null || got.Count >= fit.L.Count ? got : fit.L, fit.N + 1);
@@ -2031,8 +2242,8 @@ public sealed class EndlessStrandClientMod : IClientMod
             bool fresh = _message.Length > 0 && (hint.Length == 0 || _messageLeft > MessageSeconds - 3);   // a result shows over the hover text for 3 s
             string line = busy ? "Working..." : fresh ? _message : hint;   // v40.8: hover text and results only
             if (line.Length > 0) CardText(ui, mid, hy + 2f * k, 22f * k, w - 40f * k, Fade(busy ? White : fresh ? Gold : White, e), line, 0.5f);
-            string note = focusTab ? "A Focus swaps your Strands' divination cards for one map's. Buying again replaces it." : pactTab ? "Upgrades last until you retire. Each one costs more the next time." : "Boosts last one Strand, and so do the monster buffs. Buying again rerolls it, up or down.";   // v40.8: stays right of the tabs
-            TabNote(ui, x + (ForgePad + 3f * (TabW + 8f) + 16f) * k, x + (FW - ForgePad) * k, y + TabY * k, TabH * k, 22f * k, Fade(Dim, e), note);
+            string note = craftTab ? "Shapes the Strand's non-unique gear drops. Kept through Prestige." : focusTab ? "A Focus swaps your Strands' divination cards for one map's. Buying again replaces it." : pactTab ? "Upgrades last until you retire. Each one costs more the next time." : "Boosts last one Strand, and so do the monster buffs. Buying again rerolls it, up or down.";   // v40.8: stays right of the tabs
+            TabNote(ui, x + (ForgePad + ForgeTabs.Length * (TabW + 8f) + 16f) * k, x + (FW - ForgePad) * k, y + TabY * k, TabH * k, 22f * k, Fade(Dim, e), note);
             float fy = y + footY * k;
             Art(ui, "Art/2DItems/Currency/Heist/HeistCoinCurrency.dds", x + (ForgePad + 8f) * k, fy + 5f * k, 52f * k, e);
             CardText(ui, x + (ForgePad + 72f) * k, fy + 5f * k, 30f * k, 180f * k, Fade(Gold, e), $"{forge.Fuel:N0}", 0f);
@@ -2063,6 +2274,185 @@ public sealed class EndlessStrandClientMod : IClientMod
         else if (act is not null) { _meltConfirm = 0f; ForgeSend(act); }
     }
 
+
+    // v43: the Crafting tab (server EndlessStrand.Crafting.cs): target filters on top, upgrade cards below. A filter box
+    // opens its list in the cards' place (no popups: the foreground list would draw over them). Fixed boxes and text sizes.
+    // v44: a 5th filter box (Influence) and a 5th node: cards are 2 x 3 and compact (button 60 tall).
+    int _craftPick = -1;   // -1 the cards, 0 the slot list, 1-3 a tag list, 4 the influence list
+    const float CraftLabelY = 10f, CraftBoxY = 40f, CraftBoxH = 62f, CraftTop = 122f, CraftGap = 12f, CraftOptH = 56f, CraftOptGap = 10f, CraftBtnH = 60f;
+    const int CraftCols = 4, CraftBoxes = 5, CraftRows = 3;
+    static uint CraftColour(string id) => id switch
+    {
+        "slot" => OverlayColors.Rgba(255, 200, 80), "tag" => OverlayColors.Rgba(140, 160, 255), "tiers" => OverlayColors.Rgba(230, 128, 56),
+        "count" => OverlayColors.Rgba(255, 244, 130), "infl" => OverlayColors.Rgba(190, 120, 255), _ => Gold,
+    };
+    static (float X, float Y, float W, float H) CraftBox(int i, float FW)
+    {
+        float bw = (FW - 2f * ForgePad - (CraftBoxes - 1) * CraftGap) / CraftBoxes;
+        return (ForgePad + i * (bw + CraftGap), ForgeHead + CraftBoxY, bw, CraftBoxH);
+    }
+    static (float X, float Y, float W, float H) CraftCard(int i, float FW, float bodyH)
+    {
+        float cw = (FW - 2f * ForgePad - CraftGap) / 2f, ch = (bodyH - CraftTop - (CraftRows - 1) * CraftGap) / CraftRows;
+        return (ForgePad + (i % 2) * (cw + CraftGap), ForgeHead + CraftTop + (i / 2) * (ch + CraftGap), cw, ch);
+    }
+    static (float X, float Y, float W, float H) CraftOpt(int j, float FW)
+    {
+        float bw = (FW - 2f * ForgePad - (CraftCols - 1) * CraftOptGap) / CraftCols;
+        return (ForgePad + (j % CraftCols) * (bw + CraftOptGap), ForgeHead + CraftTop + (j / CraftCols) * (CraftOptH + CraftOptGap), bw, CraftOptH);
+    }
+    // The list a filter box opens: "Any" first, then the names (value -1, 0, 1 ...).
+    static string[] CraftOptions(ForgeCraft c, int pick) => ["Any", .. (pick == 0 ? c.Slots ?? [] : pick == 4 ? c.Infs ?? [] : c.Tags ?? [])];
+    static int CraftLock(ForgeCraft c, int tagSlot) => c.Lk is { } lk && tagSlot < lk.Length ? lk[tagSlot] : tagSlot * 2 + 1;
+    static bool CraftOpen(ForgeCraft c, int box) => box == 0 || (box == 4 ? c.Iu : box <= c.U);
+    static int CraftValue(ForgeCraft c, int box) => box == 0 ? c.S : box == 4 ? c.Inf : box - 1 < (c.T ?? []).Length ? c.T![box - 1] : -1;
+    static int CraftCost(ForgeCraft c, int box) => box == 0 ? c.Rs : box == 4 ? c.Ri : c.Rt;
+    static bool CraftTaken(ForgeCraft c, int box, int v) => box is >= 1 and <= 3 && v >= 0 && (c.T ?? []).Where((tv, ti) => ti != box - 1).Contains(v);
+    static string CraftAct(int box, int v) => box == 0 ? $"craftslot:{v}" : box == 4 ? $"crafttag:inf:{v}" : $"crafttag:{box - 1}:{v}";
+
+    void CraftBg(IOverlayDraw ui, ForgeCraft c, float x, float y, float k, float e, float FW, float bodyH)
+    {
+        ui.DrawRect(x + ForgePad * k, y + ForgeHead * k, x + (FW - ForgePad) * k, y + (ForgeHead + CraftTop - CraftGap) * k, Fade(OverlayColors.Rgba(29, 20, 15), e * 0.95f), true, 1f, 5f * k);
+        if (_craftPick >= 0) return;
+        var nodes = c.N ?? [];
+        for (int i = 0; i < nodes.Length && i < 2 * CraftRows; i++)
+        {
+            var (cx, cy, cw, ch) = CraftCard(i, FW, bodyH);
+            var n = nodes[i];
+            bool on = n.R > 0;
+            float rx = x + cx * k, ry = y + cy * k;
+            ui.DrawRect(rx, ry, rx + cw * k, ry + ch * k, Fade(on ? OverlayColors.Rgba(44, 34, 22) : OverlayColors.Rgba(29, 20, 15), e * 0.95f), true, 1f, 5f * k);
+            ui.DrawRect(rx, ry, rx + 6f * k, ry + ch * k, Fade(CraftColour(n.Id), e * (on ? 1f : 0.55f)), true, 1f, 3f * k);
+            ui.DrawRect(rx + 16f * k, ry + 12f * k, rx + 84f * k, ry + 80f * k, Fade(0xFF000000u, e * 0.5f), true, 1f, 5f * k);
+        }
+    }
+
+    void CraftButtons(IOverlayDraw ui, ForgeCraft c, float k, float FW, float bodyH, bool busy, ref string? act, ref string hint)
+    {
+        uint dead = OverlayColors.Rgba(24, 19, 17, 235), live = OverlayColors.Rgba(58, 38, 22, 240), liveHover = OverlayColors.Rgba(104, 66, 30, 250),
+            have = OverlayColors.Rgba(34, 58, 36, 240), off = OverlayColors.Rgba(62, 50, 42);
+        for (int i = 0; i < CraftBoxes; i++)
+        {
+            var (bx, by, bw, bh) = CraftBox(i, FW);
+            bool open = CraftOpen(c, i), picking = _craftPick == i;
+            ui.PushStyleColor(OverlayStyleColor.Border, picking ? Gold : open ? Rim : off);
+            bool hit = CardButton(ui, $"###es_fc_box{i}", bx * k, by * k, bw * k, bh * k, picking ? have : open ? live : dead, open ? liveHover : dead);
+            ui.PopStyleColor(1);
+            if (ui.IsItemHovered())
+                hint = !open ? (i == 4 ? "Influence opens at Influenced Bases rank 1" : $"Tag {i} opens at Tag Focus rank {CraftLock(c, i - 1)}")
+                    : picking ? "Click again to close the list"
+                    : i == 0 ? "Pick the equipment slot Equip Slot Focus aims for"
+                    : i == 4 ? $"Pick the influence Influenced Bases gives (Any: random), item level {c.Iml}+"
+                    : $"Pick tag {i}: the kind of mod Tag Focus aims for";
+            if (hit && open && !busy) { _craftPick = picking ? -1 : i; Log($"forge craft list {_craftPick}"); }
+        }
+        if (_craftPick >= 0)
+        {
+            var opts = CraftOptions(c, _craftPick);
+            int cur = CraftValue(c, _craftPick), cost = CraftCost(c, _craftPick);
+            for (int j = 0; j < opts.Length; j++)
+            {
+                int v = j - 1;
+                bool taken = CraftTaken(c, _craftPick, v), mine = v == cur;
+                bool broke = v >= 0 && !mine && c.Rh < cost;
+                var (ox, oy, ow, oh) = CraftOpt(j, FW);
+                ui.PushStyleColor(OverlayStyleColor.Border, mine ? Green : taken ? off : Rim);
+                bool hit = CardButton(ui, $"###es_fc_opt{j}", ox * k, oy * k, ow * k, oh * k, mine ? have : taken ? dead : live, taken ? dead : liveHover);
+                ui.PopStyleColor(1);
+                if (ui.IsItemHovered()) hint = taken ? $"{opts[j]} is already one of your tags" : mine ? $"{opts[j]} is your pick" : v < 0 ? "Any: no target"
+                    : broke ? $"Needs {cost} Chaos Orb to change a target" : $"Target {opts[j]}: {cost} Chaos Orb";
+                if (hit && !taken && !mine && !broke && !busy)
+                {
+                    act = CraftAct(_craftPick, v);
+                    _craftPick = -1;
+                }
+            }
+            return;
+        }
+        var nodes = c.N ?? [];
+        for (int i = 0; i < nodes.Length && i < 2 * CraftRows; i++)
+        {
+            var n = nodes[i];
+            var (cx, cy, cw, ch) = CraftCard(i, FW, bodyH);
+            bool maxed = n.R >= n.Max;
+            float ux = cx + cw - 16f - ForgeBtnW, uy = cy + ch - 14f - CraftBtnH;
+            ui.PushStyleColor(OverlayStyleColor.Border, maxed ? Green : n.On ? Rim : off);
+            bool hit = CardButton(ui, $"###es_fc_up{i}", ux * k, uy * k, ForgeBtnW * k, CraftBtnH * k, maxed ? have : n.On ? live : dead, n.On ? liveHover : maxed ? have : dead);
+            ui.PopStyleColor(1);
+            if (ui.IsItemHovered()) hint = maxed ? $"{n.Nm} is maxed" : n.On ? $"Click to buy rank {n.R + 1}" : $"Not enough currency in your stash for rank {n.R + 1}";
+            if (hit && n.On && !busy) act = $"craft:{n.Id}";
+        }
+    }
+
+    void CraftText(IOverlayDraw ui, ForgeCraft c, float x, float y, float k, float e, float FW, float bodyH)
+    {
+        for (int i = 0; i < CraftBoxes; i++)
+        {
+            var (bx, by, bw, bh) = CraftBox(i, FW);
+            bool open = CraftOpen(c, i), picking = _craftPick == i;
+            string label = i == 0 ? "Equip slot" : i == 4 ? "Influence" : $"Tag {i}";
+            CardText(ui, x + (bx + 6f) * k, y + (ForgeHead + CraftLabelY + 2f) * k, 20f * k, (bw - 12f) * k, Fade(i == 0 ? Gold : Dim, e), label, 0f);
+            int v = CraftValue(c, i);
+            string[] names = i == 0 ? c.Slots ?? [] : i == 4 ? c.Infs ?? [] : c.Tags ?? [];
+            string val = !open ? "Locked" : v >= 0 && v < names.Length ? names[v] : i == 0 ? "Any slot" : "Any";
+            uint col = !open ? Dim : picking ? Gold : v >= 0 ? Green : Parch;
+            CardText(ui, x + (bx + 14f) * k, y + (by + (bh - 24f) / 2f) * k, 24f * k, (bw - (open ? 50f : 100f)) * k, Fade(col, e), val, 0f);
+            if (!open) { CardText(ui, x + (bx + bw - 12f) * k, y + (by + (bh - 18f) / 2f) * k, 18f * k, 80f * k, Fade(Curse, e * 0.9f), $"Rank {(i == 4 ? 1 : CraftLock(c, i - 1))}", 1f); continue; }
+            float ax = x + (bx + bw - 24f) * k, ay = y + (by + bh / 2f) * k;   // a little arrow: down when closed, up when open
+            if (picking) ui.DrawTriangle(ax - 8f * k, ay + 5f * k, ax, ay - 5f * k, ax + 8f * k, ay + 5f * k, Fade(Gold, e), true);
+            else ui.DrawTriangle(ax - 8f * k, ay - 5f * k, ax + 8f * k, ay - 5f * k, ax, ay + 5f * k, Fade(Parch, e), true);
+        }
+        if (_craftPick >= 0)
+        {
+            var opts = CraftOptions(c, _craftPick);
+            int cur = CraftValue(c, _craftPick), cost = CraftCost(c, _craftPick);
+            for (int j = 0; j < opts.Length; j++)
+            {
+                int v = j - 1;
+                bool taken = CraftTaken(c, _craftPick, v);
+                var (ox, oy, ow, oh) = CraftOpt(j, FW);
+                bool paid = v >= 0 && v != cur && !taken && cost > 0;   // the price under every option you can switch to
+                CardText(ui, x + (ox + ow / 2f) * k, y + (oy + (paid ? 6f : (oh - 24f) / 2f)) * k, 24f * k, (ow - 20f) * k, Fade(v == cur ? Green : taken ? Dim : White, e), opts[j], 0.5f);
+                if (paid) CardText(ui, x + (ox + ow / 2f) * k, y + (oy + 33f) * k, 17f * k, (ow - 20f) * k, Fade(c.Rh >= cost ? Dim : Curse, e), $"{cost} Chaos Orb", 0.5f);
+            }
+            return;
+        }
+        var nodes = c.N ?? [];
+        for (int i = 0; i < nodes.Length && i < 2 * CraftRows; i++)
+        {
+            var n = nodes[i];
+            var (cx, cy, cw, ch) = CraftCard(i, FW, bodyH);
+            float rx = x + cx * k, ry = y + cy * k, tx = rx + 98f * k, tw = (cw - 98f - 16f) * k;   // v45.2: bigger icon and text
+            bool maxed = n.R >= n.Max;
+            uint nc = CraftColour(n.Id);
+            CraftIcon(ui, n.I, rx + 19f * k, ry + 15f * k, 62f * k, e * (n.R > 0 ? 1f : 0.7f));
+            ui.DrawRect(rx + 16f * k, ry + 12f * k, rx + 84f * k, ry + 80f * k, Fade(nc, e * (n.R > 0 ? 0.9f : 0.3f)), false, 1.5f, 5f * k);
+            CardText(ui, tx, ry + 8f * k, 34f * k, tw - 90f * k, Fade(nc, e), n.Nm, 0f);
+            CardText(ui, rx + (cw - 18f) * k, ry + 10f * k, 30f * k, 80f * k, Fade(maxed ? Green : White, e), $"{n.R}/{n.Max}", 1f);
+            CardText(ui, tx, ry + 48f * k, 22f * k, tw, Fade(Parch, e * 0.9f), n.D, 0f);
+            float ly = ry + 78f * k, lw = 70f * k, vw = (cw - 36f - ForgeBtnW - 16f) * k - lw;   // left of the button
+            CardText(ui, rx + 18f * k, ly, 24f * k, lw, Fade(Dim, e), "Now", 0f);
+            CardText(ui, rx + 18f * k + lw, ly, 24f * k, vw, Fade(n.Live ? Green : Dim, e), n.Now, 0f);
+            CardText(ui, rx + 18f * k, ly + 26f * k, 24f * k, lw, Fade(Dim, e), "Next", 0f);
+            CardText(ui, rx + 18f * k + lw, ly + 26f * k, 24f * k, vw, Fade(maxed ? Green : White, e), n.Next, 0f);
+            float ux = x + (cx + cw - 16f - ForgeBtnW) * k, uy = y + (cy + ch - 14f - CraftBtnH) * k;
+            // the price, left of the button
+            var costs = n.C ?? [];
+            float px = rx + 18f * k, py = uy + 12f * k;   // under the Now/Next lines, left of the button
+            foreach (var cc in costs.Take(2))
+            {
+                ui.DrawRect(px - 2f * k, py - 2f * k, px + 46f * k, py + 46f * k, Fade(0xFF000000u, e * 0.45f), true, 1f, 5f * k);
+                Art(ui, cc.A, px, py, 44f * k, e);
+                CardText(ui, px + 54f * k, py - 2f * k, 26f * k, 90f * k, Fade(cc.H >= cc.C ? Parch : Curse, e), $"x{cc.C}", 0f);
+                CardText(ui, px + 54f * k, py + 26f * k, 17f * k, 120f * k, Fade(cc.H >= cc.C ? Dim : Curse, e * 0.9f), $"{cc.H:N0} held", 0f);
+                px += 190f * k;
+            }
+            float bcx = ux + ForgeBtnW / 2f * k;
+            CardText(ui, bcx, uy + (maxed ? 17f : 6f) * k, 26f * k, (ForgeBtnW - 20f) * k, Fade(maxed ? Green : n.On ? White : Dim, e), maxed ? "Maxed" : n.R == 0 ? "Unlock" : "Upgrade", 0.5f);
+            if (!maxed) CardText(ui, bcx, uy + 34f * k, 19f * k, (ForgeBtnW - 20f) * k, Fade(n.On ? Parch : Curse, e), $"Rank {n.R + 1}", 0.5f);
+        }
+    }
+
     // v38: the Prestige window, redesigned (es-prestige-ui.md). Tabs Tree | History | Retire | Emblems.
     // Fixed design size, scaled by screen height and capped to the screen; placed left of the inventory panel and
     // clamped fully on screen. Every text line is fitted to its box. Layers like the map picker: panel and cards on the
@@ -2078,13 +2468,49 @@ public sealed class EndlessStrandClientMod : IClientMod
     const string PrFontPath = "Art/2DArt/Fonts/Fontin-SmallCaps.ttf";
     const float PrZoom = 1.25f;
     OverlayFontHandle _prFont, _nameFont;
+    // v42: the same fonts with the language's game font merged in (Chinese: DFPYuan GB, Russian: FrizQuadrata), and that font alone.
+    OverlayFontHandle _prLang, _nameLang, _langFont;
+    string _fontLang = "en";
+    OverlayFontHandle PrF => Lang.On && _prLang.IsValid ? _prLang : _prFont;
+    OverlayFontHandle NameF => Lang.On && _nameLang.IsValid ? _nameLang : _nameFont;
+
+    // v42: a language change from the server: load its fonts once, then rebuild every measured or frozen layout.
+    void SetLanguage(string? code)
+    {
+        string was = Lang.Code;
+        Lang.Set(code);
+        if (Lang.Code == was) return;
+        if (Lang.On && _fontLang != Lang.Code && _ctx is { } ctx)
+        {
+            string path = Lang.Cjk ? "Art/2DArt/Fonts/hkyt.ttf" : "Art/2DArt/Fonts/FrizQuadrataITC.ttf";
+            try
+            {
+                var ov = ctx.Game.Overlay;
+                foreach (var f in new[] { _prLang, _nameLang, _langFont }) if (f.IsValid) ov.DestroyFont(f);
+                _prLang = _nameLang = _langFont = default; _fontLang = "en";
+                _langFont = ov.LoadFontFromFile(path, 13f);
+                _prLang = ov.LoadFontFromFile(PrFontPath, 32f);
+                ov.LoadFontFromFile(path, 32f, OverlayFontGlyphRange.Default, mergeIntoPrevious: true);
+                _nameLang = ov.LoadFontFromFile(NameFontPath, 32f);
+                ov.LoadFontFromFile(path, 32f, OverlayFontGlyphRange.Default, mergeIntoPrevious: true);
+                _fontLang = Lang.Code;
+                Log($"language font {path}: {(_langFont.IsValid ? "loaded" : "not loaded")}, merged {(_prLang.IsValid && _nameLang.IsValid ? "yes" : "no")}");
+            }
+            catch (Exception e) { Log($"language font failed: {e.Message}"); }
+        }
+        _nameFit.Clear();
+        _measured.Clear();
+        _helpFitSc = -1f; _helpWrap = null; _helpWarm = 0;
+        _glyphWarm = 0;
+    }
     readonly Dictionary<string, (List<(string T, float P, float W)>? L, int N)> _nameFit = new(StringComparer.Ordinal);
     const string NameFontPath = "Art/2DArt/Fonts/Fontin-Regular.ttf";
 
     // v39.3: text at its real pixel size (the font rasterised at that size: crisp), centred on cx, with CardText's shadow.
+    // Callers pass text already translated by Lang.T so wrapped prefixes are never re-translated or memoised.
     float NameW(IOverlayDraw ui, float px, string t)
     {
-        var font = _nameFont.IsValid ? _nameFont : _prFont;
+        var font = NameF.IsValid ? NameF : PrF;
         if (!font.IsValid) return ui.CalcTextSize(t).X * px / Math.Max(1f, ui.CalcTextSize("Ag").Y);
         ui.PushFont(font, px);
         try { return ui.CalcTextSize(t).X; }
@@ -2092,8 +2518,17 @@ public sealed class EndlessStrandClientMod : IClientMod
     }
     void NameLine(IOverlayDraw ui, float cx, float y, float px, uint col, string t, float width)
     {
-        var font = _nameFont.IsValid ? _nameFont : _prFont;
-        if (!font.IsValid) { CardText(ui, cx, y, px, width, col, t, 0.5f); return; }
+        var font = NameF.IsValid ? NameF : PrF;
+        if (!font.IsValid)
+        {
+            var size = ui.CalcTextSize(t);
+            if (size.X <= 0 || size.Y <= 0) return;
+            float scale = Math.Clamp(Math.Min(px / size.Y, width / size.X), 0.25f, 4f);
+            float tx0 = MathF.Round(cx - size.X * scale * 0.5f), ty0 = MathF.Round(y + (px - size.Y * scale) / 2f);
+            ui.DrawText(tx0 + 1f, ty0 + 2f, Fade(0xFF000000u, (col >> 24) / 255f * 0.8f), t, scale);
+            ui.DrawText(tx0, ty0, col, t, scale);
+            return;
+        }
         ui.PushFont(font, px);
         try
         {
@@ -2107,9 +2542,9 @@ public sealed class EndlessStrandClientMod : IClientMod
     {
         var lines = new List<string>();
         string cur = "";
-        foreach (var word in t.Split(' '))
+        foreach (var (word, sp) in Lang.Words(t))   // v42
         {
-            string next = cur.Length == 0 ? word : cur + " " + word;
+            string next = cur.Length == 0 ? word : cur + (sp ? " " : "") + word;
             if (cur.Length > 0 && NameW(ui, px, next) > maxW) { lines.Add(cur); cur = word; }
             else cur = next;
         }
@@ -2142,6 +2577,10 @@ public sealed class EndlessStrandClientMod : IClientMod
         float y = MathF.Round(Math.Clamp(110f * k, 20f, MathF.Max(20f, dh - 20f - h)));
         return (x, y, w, h, sc);
     }
+
+    // v48: centred, but clear of the inventory panel when there's room (like PrRect), never off the left edge.
+    const float InvClear = 1010f;   // the inventory panel's width plus a gap, HUD units
+    static float LeftOfInventory(float dw, float w, float k) => MathF.Round(MathF.Max(MathF.Min((dw - w) / 2f, dw - InvClear * k - w), MathF.Min(20f * k, MathF.Max(0f, dw - w))));
 
     void PrSend(string a)
     {
@@ -2334,7 +2773,7 @@ public sealed class EndlessStrandClientMod : IClientMod
             }
             ui.SetCursorPosX(w - (CloseSize + 16f) * sc);
             ui.SetCursorPosY(16f * sc);
-            close = ui.Button("###es_tree_close", CloseSize * sc, CloseSize * sc);
+            close = ui.Button(Lang.T("###es_tree_close"), CloseSize * sc, CloseSize * sc);
         }
         finally
         {
@@ -2345,8 +2784,8 @@ public sealed class EndlessStrandClientMod : IClientMod
 
         // ---- foreground: text and emblems (in Fontin when it loaded)
         ui.BeginScreenDraw(OverlayDrawLayer.Foreground);
-        bool font = _prFont.IsValid;
-        if (font) ui.PushFont(_prFont, 32f);
+        bool font = PrF.IsValid;
+        if (font) ui.PushFont(PrF, 32f);
         try
         {
             CardText(ui, x + w - (CloseSize / 2f + 16f) * sc, y + 26f * sc, 36f * sc, CloseSize * sc, White, "X", 0.5f);
@@ -2546,7 +2985,7 @@ public sealed class EndlessStrandClientMod : IClientMod
     }
 
     const float CloseSize = 56f;   // HUD units
-    static bool CloseButton(IOverlayDraw ui, string id, float k) => ui.Button("X###" + id, CloseSize * k, CloseSize * k);
+    static bool CloseButton(IOverlayDraw ui, string id, float k) => ui.Button(Lang.T("X###" + id), CloseSize * k, CloseSize * k);
 
 
     // v17.2: a 5 s notice in the upper middle of the screen, large gold text, its own window (no input, no saved settings).
@@ -2565,7 +3004,7 @@ public sealed class EndlessStrandClientMod : IClientMod
         try
         {
             ui.SetWindowFontScale(Math.Clamp(st.DisplayHeight / 1080f, 1f, 2.5f) * 2.0f);
-            ui.TextColored(Gold, _banner.ToUpperInvariant());
+            ui.TextColored(Gold, Lang.T(_banner.ToUpperInvariant()));
         }
         finally
         {
@@ -2731,7 +3170,7 @@ public sealed class EndlessStrandClientMod : IClientMod
                 }
             ui.SetCursorPosX(w - (CloseSize + 16f) * sc);
             ui.SetCursorPosY(16f * sc);
-            close = ui.Button("###es_endless_close", CloseSize * sc, CloseSize * sc);
+            close = ui.Button(Lang.T("###es_endless_close"), CloseSize * sc, CloseSize * sc);
         }
         finally
         {
@@ -2743,8 +3182,8 @@ public sealed class EndlessStrandClientMod : IClientMod
 
         // ---- foreground: text and art (in Fontin when it loaded)
         ui.BeginScreenDraw(OverlayDrawLayer.Foreground);
-        bool font = _prFont.IsValid;
-        if (font) ui.PushFont(_prFont, 32f);
+        bool font = PrF.IsValid;
+        if (font) ui.PushFont(PrF, 32f);
         try
         {
             CardText(ui, x + w - (CloseSize / 2f + 16f) * sc, y + 26f * sc, 36f * sc, CloseSize * sc, White, "X", 0.5f);

@@ -46,6 +46,7 @@ works with. The maintainers publish the releases of the mods in this repository.
 | [afflictionrelics](mods/afflictionrelics/) | 把苦痛（Affliction）赛季的「That Which Was Taken」与荒野护符（Wildwood charm）恢复成自然掉落（护符插槽随荒野原始主义者一同提供）。 |
 | [autoidentify](mods/autoidentify/) | 魔法、稀有与传奇物品掉出来就是已鉴定的；哪几种稀有度要这样，在设置里勾。 |
 | [backpack](mods/backpack/) | 每个职业都可以选装一个 20 格的原生额外背包。 |
+| [biggerstacks](mods/biggerstacks/) | Raises per-cell stack limits in the player inventory and normal stash tabs for ordinary stackable item types. |
 | [cosmeticdrops](mods/cosmeticdrops/) | 把微交易与藏身处锁起来，只能靠击杀和保险箱，从首领、联赛内容、地图地形组里一点点挣到手（每件解锁的份数可配，/cosmetics 可查进度）。 |
 | [crucible](mods/crucible/) | 把 3.21 熔炉联赛搬回来：区域内引导熔炉装置点亮武器与盾牌的天赋树，售卖加成奖励、晶簇与遗迹，以及泰坦之熔炉的合成台。另带可选 LECE 客户端插件，恢复原生熔炉弹窗、分支选择、经验预览条、长按引导、完成高亮与奥术洗点。 (a league's mod) |
 | [currencyaura](mods/currencyaura/) | 像金币一样自动拾取你身边的通货，命运卡、圣甲虫与裂片可选，还能设一个延迟，让你先看到掉落落地。半径可调，也能设永不拾取名单；装备、药剂和宝石永远留在地上。 |
@@ -75,17 +76,20 @@ works with. The maintainers publish the releases of the mods in this repository.
 | [mapdrop](mods/mapdrop/) | 控制每次击杀掉多少地图：按怪物稀有度给概率，掉落与当前地图同阶（或固定阶数），首领必掉。 |
 | [mercenaries326](mods/mercenaries326/) | 把特拉斯的佣兵带给所有职业：永久佣兵、含胸甲在内的全部传奇装备位、十次遭遇的决斗淘汰属性、到达泥沼地后可选的全区域生成，以及默认开启、可逐项关闭的圣辉加成。 |
 | [minionsrebuffed](mods/minionsrebuffed/) | 提高召唤物属性与唤醒灵体等级，恢复「召唤物伤害辅助」的加成，把召唤物的击杀也算作你的击杀，并为通常召不起来的尸体加上 /spectre。 |
+| [mirage](mods/mirage/) | The Mirage league (3.28): Faridun's captive djinn, Wishes and mirage areas in maps, in every league and Standard. |
 | [namesmith](mods/namesmith/) | 给稀有掉落与稀有怪物起有主题的生成名字（可在 names.json 里自定），还能用 /rename 给鼠标上的任意物品起自定义名字。 |
 | [necropolis](mods/necropolis/) | 把亡者之城的尸体打造做成 2D 的 64 格太平间与棺木柜界面，带磁吸自动拾取与殡葬人阿里莫尔。 |
 | [nessadevelopmenttabs](mods/nessadevelopmenttabs/) | 在列出这个模组的联赛里，奈莎会卖觉醒宝石、卓越宝石、地图、起源地图与传奇地图。 (a league's mod) |
 | [overlay](mods/overlay/) | 由 LECE 1.5.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。 |
 | [passiveloadouts](mods/passiveloadouts/) | 每个角色可保存多套命名的天赋树，在天赋树页用标签（需 LECE）或 /tree 命令切换，和舆图保存多套天赋一个思路。 |
+| [passivemultiplier](mods/passivemultiplier/) | Separate multipliers for every passive point source: the passive skill tree, ascendancy, the Atlas tree, Wildwood ascendancy and the Genesis Tree. |
 | [petloot](mods/petloot/) | 跟宠会替你捡指定的通货，可按角色分别配置，也有一个立即暂停的开关。 |
 | [phreciaascendancies](mods/phreciaascendancies/) | 先祖菲西亚的替换升华职业与菲西亚联赛（同时还需要神像模组）。 (a league's mod) |
 | [playerbots](mods/playerbots/) | 由服务端驱动的角色，会自己跑剧情、进城，也能加入队伍，让一个服看起来有人在玩。 (a league's mod) |
 | [pob](mods/pob/) | 通过管理员配置好的外部 PoB 转换器，预览并导入一份角色配置。 |
 | [prestige](mods/prestige/) | 找娜瓦莉让角色退隐安享，换一项永久加成或一笔金币，再带着已开通的传送点和《生平之书》重开新的一生。 (a league's mod) |
 | [qol](mods/qol/) | 一堆体验优化动作，LECE 里有游戏内按钮，也能用 /qol 聊天命令：智能全部存入（专属页、亲和、命名页、图表柜）、开仓库默认最左页 / Shift 开通货页并自动收起页签、背包与仓库整理、全部鉴定（背包、仓库页，以及按 F4 过滤出的地面掉落）、交易页、3 合 1 地图升级、按过滤器拾取战利品（F5）、自动收金币、自动清除被过滤隐藏的掉落、自动存通货/碎片/圣甲虫、免卷轴的传送门快捷键、/qol recipes（解锁全部工艺台配方）、原生拾取价格弹窗（配合实时经济）、传奇副本溢出，以及可选的需求开关。 |
+| [sentinel](mods/sentinel/) | Restore the Sentinel league (3.18.0e): Stalker, Pandemonium and Apex Sentinels that drop from monsters, deploy from the league HUD, empower enemies and grant rewards, with the Sentinel Controller, Sentinel Caches, unique Sentinels, Power Cores and Recombinators, the 3.18.0 drop levels and modifier weights, and an optional LECE plugin for the assembly window (a league's mod) |
 | [siphon-orb](mods/siphon-orb/) | 新增「虹吸宝珠」与「充能虹吸宝珠」两种自制通货：带原生重组台风格的词缀选择界面（也可用 /siphon 指令），从一件魔法或稀有物品上偷走一条固定词缀，再赋到另一件物品上。 |
 | [skip-campaign](mods/skip-campaign/) | 在创建角色界面加入可选的「跳过剧情」开关（需 LECE，原 NativeMods），并提供 /skipcampaign 备用指令，让符合条件的角色直接进入卡鲁海岸开局，同时补齐剧情任务标记、天赋点书、奇塔弗惩罚、传送点、洗点与升华试炼。 |
 | [sockets](mods/sockets/) | 手动决定掉落装备的孔数与连接：孔数、几连都能设成区间随机或固定值，还能选只保底、只封顶，以及孔的颜色。 |
@@ -96,6 +100,7 @@ works with. The maintainers publish the releases of the mods in this repository.
 | [thirdringslot](mods/thirdringslot/) | 给每个角色开放第三个戒指位，也就是「无形之手」升华天赋原本给出的那个属性。 |
 | [toptieronly](mods/toptieronly/) | 让通货制作和/或地面掉落的词缀都 roll 到物品等级允许的最高阶；通货、地面掉落、工艺台、传奇、固定词缀、圣化宝珠与地面底子防御百分位各自独立拉满数值；地图不参与。 |
 | [trainingdummy](mods/trainingdummy/) | 回藏身处时脚边会立一扇「训练场」的门，点进去四档木桩（普通/魔法/稀有/传奇）已经分四组摆好，打完点旁边的门回藏身处；聊天窗口每两秒报 DPS、累计伤害与命中次数，也支持 /dummy 命令。 |
+| [uniquetracker](mods/uniquetracker/) | Highlights dropped unique items missing from your Unique Stash Tab with configurable ground beams, minimap icons, and chat alerts (English & Chinese). |
 | [vaalgemmax](mods/vaalgemmax/) | 用瓦尔宝珠腐化技能宝石时，按设置给出保证的结果（等级上限 +1、23% 品质、瓦尔版本）。 |
 | [waypoint-tools](mods/waypoint-tools/) | 让启动器里的工具不必经过客户端控制桥就能接进游戏：物品制作器就是靠它把物品送进游戏的。 |
 | [we](mods/we/) | 用你指定的光环词缀做出一颗守望之眼或崇高愿景：独特外观与名字、满滚动，命令 /we 与 /sv。 |
