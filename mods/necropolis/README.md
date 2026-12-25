@@ -68,6 +68,6 @@ Waypoint 偶尔只装服务端文件、漏掉客户端文件夹。如果游戏�
 
 ## 兼容性
 
-- **LocalExile：** `0.8.0-beta`（需要 [LocalExile #2236](https://github.com/LocalExile/LocalExile/pull/2236) 的原生装满棺木序列化）
+- **LocalExile：** `0.8.0-beta`、`0.9.0-beta`、`0.9.1-beta` 与 `0.10.0-beta`（需要 [LocalExile #2236](https://github.com/LocalExile/LocalExile/pull/2236) 的原生装满棺木序列化）
 - **客户端：** `3.29.3c`、`3.29.3d`
 - **LECE SDK：** `>=1.6.0 <2.0.0`（可选；停用时优雅降级）

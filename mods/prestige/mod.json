@@ -3,16 +3,30 @@
   "name": "转世轮回",
   "description": "找娜瓦莉让角色退隐安享，换一项永久加成或一笔金币，再带着已开通的传送点和《生平之书》重开新的一生。",
   "author": "evrydayjunglist",
-  "version": "0.3.2",
-  "compatibleClientVersions": ["0.7.1-beta", "0.7.2-beta", "0.7.3-beta", "0.8.0-beta", "0.9.0-beta", "0.9.1-beta"],
-  "depends": ["Game"],
+  "version": "0.3.3",
+  "compatibleClientVersions": [
+    "0.7.1-beta",
+    "0.7.2-beta",
+    "0.7.3-beta",
+    "0.8.0-beta",
+    "0.9.0-beta",
+    "0.9.1-beta",
+    "0.10.0-beta"
+  ],
+  "depends": [
+    "Game"
+  ],
   "leagues": "listed",
   "nativeClient": {
     "required": false,
     "sdkVersionRange": ">=1.3.0 <2.0.0",
-    "supportedBuilds": ["3.29.3d"],
+    "supportedBuilds": [
+      "3.29.3d"
+    ],
     "assembly": "prestige.Client.dll",
-    "customControls": ["PrestigeRankLine"],
+    "customControls": [
+      "PrestigeRankLine"
+    ],
     "rawAccess": false,
     "serverHalf": {
       "id": "prestige",

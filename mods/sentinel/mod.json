@@ -3,10 +3,9 @@
   "name": "哨兵",
   "description": "恢复哨兵（Sentinel）赛季（3.18.0e）：怪物掉落潜伏者、狂乱与巅峰哨兵（Stalker、Pandemonium、Apex），从赛季 HUD 部署、强化敌人并给予奖励；包含哨兵控制器、哨兵宝箱、传奇哨兵、能量核心与重组器（Recombinator），3.18.0 的掉落等级与词缀权重，以及可选的「组装窗口」LECE 插件。",
   "author": "ShadowGhost31",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "compatibleClientVersions": [
-    "0.9.0-beta",
-    "0.9.1-beta"
+    "0.10.0-beta"
   ],
   "kind": "feature",
   "leagues": "listed",

@@ -110,7 +110,7 @@ static class MirageRealm
         var player = area.Player;
         if (player.Instance is not { } instance || !MirageSource.IsMirage(player) || instance.ContentState.ContainsKey(KeyChain)) return;
         if (MirageSource.TakeLink(player.InstanceNumber) is { } link) instance.ContentState[KeyReturn] = link.ToString();
-        var rng = new Random(area.Seed ^ RealmSalt);
+        var rng = MirageRandom.Of(area.Seed, RealmSalt);
         var taken = new List<(int X, int Y)>(area.Taken);
         // Made again after its instance closed, its chain broken before: the map's layout and monsters, the chain's anchors
         // standing broken, and nothing more to win (no wardens, anomalies or caches).
@@ -121,7 +121,8 @@ static class MirageRealm
         // Inside the region (the client blocks the ground outside it): the chain far along the walk from the captive,
         // the rest spread out. Without a walk map, anywhere. A Jewels wish's cache comes with the chain's reward.
         var region = ReturnLink.Parse(Get(instance, KeyReturn))?.Entry is { } entry ? MirageRegion.Of(player, instance, entry) : null;
-        int wished = done ? 0 : MirageWishes.SpotsWanted(instance);
+        bool ridan = source is not null && MirageSource.RidanInMirage(source);
+        int wished = done ? 0 : MirageWishes.SpotsWanted(instance, ridan);
         var planned = region is null ? null : MirageRegion.Spots(player, region, 1 + anomalies + wished, rng);
         int next = 0;
         // The chain always stands somewhere (a Mirage without it could not be completed): a region too small for a spot
@@ -151,7 +152,7 @@ static class MirageRealm
         var wishSpots = new List<(int X, int Y)>();
         for (int i = 0; i < wished; i++)
             if (Spot() is { } s) wishSpots.Add(s);
-        MirageWishes.Plan(player, instance, wishSpots);
+        MirageWishes.Plan(player, instance, ridan, wishSpots);
         // A region too small for every spot leaves the last of them out (the Afarud packs first, then the wishes').
         if (spots.Count < anomalies || wishSpots.Count < wished)
             MirageMod.Log($"{CharacterName(player)}: the Mirage of {player.Layout.Id} had room for {spots.Count}/{anomalies} anomalies "
@@ -666,12 +667,15 @@ static class MirageRealm
         if (!MirageMod.IsCurrent(generation) || player.Closed || player.LeavingArea || !ReferenceEquals(player.Instance, instance)) return;
         var tuning = MirageTuning.WithSigils(MirageTuning.For(instance.KeptAreaStats),
             MirageSource.SourceOf(player.InstanceNumber) is { } source ? MirageSource.Chosen(source) : []);
-        var rng = new Random(AreaPopulation.PopulationSeed(player.Layout.Hash, player.Seed) ^ RealmSalt ^ (0x100 + anomaly.Index));
+        var rng = MirageRandom.Of(AreaPopulation.PopulationSeed(player.Layout.Hash, player.Seed), RealmSalt, 1 + anomaly.Index);
         int spawned = await MirageSource.SpawnPack(player, MirageData.ZarokhPacks[rng.Next(MirageData.ZarokhPacks.Length)], anomaly.At,
-            MirageSource.Level(player), rng, tuning.AnomalyRarity, MirageWishes.AnomalyIds(instance));
+            MirageSource.Level(player), rng, generation, tuning.AnomalyRarity, id =>
+            {
+                // Kept per spawn via CAS without calling StateOf(instance), so a reload mid-pack neither loses ids,
+                // clobbers new-load writes, nor leaks a State into States.
+                MirageWishes.KeepAnomaly(instance, id);
+            });
         if (!MirageMod.IsCurrent(generation)) return;
-        // Kept: a Kelari sigil's gold and the Restored Maraketh uniques know the Astral monsters by their ids.
-        if (spawned > 0) MirageWishes.KeepAnomalies(instance);
         string? chest = null;
         if (rng.Next(100) < tuning.CacheChance)
         {
@@ -942,13 +946,30 @@ static class MirageRealm
     // ── F7: Return to Mirage Portal ────────────────────────────────────────────────────────────────────────────
 
     /// <summary>The skill in every mirage (GameEvents.GrantedSkills: the skill list is built once per area).</summary>
-    /// The handler runs on every skill list and stat refresh: the skill is made once per catalog.
-    public static IReadOnlyList<GrantedSkill> Skills(Player player) =>
-        MirageSource.IsMirage(player)
+    /// The skill is made once per catalog.
+    public static IReadOnlyList<GrantedSkill> Skills(Player player, long generation) =>
+        MirageMod.IsCurrent(generation) && MirageSource.IsMirage(player)
             ? ReturnSkills.GetValue(SkillsFor(player), c => c.Find(MirageData.ReturnSkill, MirageData.ReturnEffect, 1) is { } s ? [s] : [])
             : [];
 
     static readonly ConditionalWeakTable<SkillCatalog, GrantedSkill[]> ReturnSkills = new();
+
+    /// <summary>
+    /// Puts the return skill on the client's skill bar inside a Mirage (the Crucible temporary-skill pattern): the
+    /// 3.29 client draws the bottom-right "Return to Mirage Portal" HUD button and binds F7 only for a skill on the bar.
+    /// If a player has all slots 3..12 bound to other skills, no slot is replaced; the way back portal still works.
+    /// </summary>
+    public static void OnSkillBarBuilding(Player player, ushort[] ids, long generation)
+    {
+        if (!MirageMod.IsCurrent(generation) || !MirageSource.IsMirage(player)
+            || Array.IndexOf(ids, MirageData.ReturnSkill) >= 0) return;
+        for (int i = 3; i < ids.Length; i++)
+            if (ids[i] == 0)
+            {
+                ids[i] = MirageData.ReturnSkill;
+                return;
+            }
+    }
 
     /// <summary>
     /// F7: a one-second cast on the spot (a move or a hit cancels it), then a fade to the entrance, where the players

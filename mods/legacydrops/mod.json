@@ -1,0 +1,17 @@
+{
+  "id": "legacydrops",
+  "name": "旧版掉落",
+  "description": "可选启用的旧版与按所有者设定的掉落规则：在首领身上恢复退环境或旧版传奇、深层与蜃景的替代掉落、航运特别掉落、枯萎地图上的腐烂军团，以及品质通货权重减半。",
+  "author": "Qblolz",
+  "version": "1.0.3",
+  "compatibleClientVersions": [
+    "0.10.0-beta"
+  ],
+  "kind": "feature",
+  "depends": [
+    "Game",
+    "Blight"
+  ],
+  "leagues": "all",
+  "enabled": false
+}

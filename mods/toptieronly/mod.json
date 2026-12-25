@@ -3,14 +3,17 @@
   "name": "只出最高阶",
   "description": "让通货制作和/或地面掉落的词缀都 roll 到物品等级允许的最高阶；通货、地面掉落、工艺台、传奇、固定词缀、圣化宝珠与地面底子防御百分位各自独立拉满数值；地图不参与。",
   "author": "FBecalli",
-  "version": "1.5.5",
+  "version": "1.5.6",
   "compatibleClientVersions": [
     "0.7.3-beta",
     "0.8.0-beta",
     "0.9.0-beta",
-    "0.9.1-beta"
+    "0.9.1-beta",
+    "0.10.0-beta"
   ],
-  "depends": ["Game"],
+  "depends": [
+    "Game"
+  ],
   "leagues": "all",
   "enabled": true
 }

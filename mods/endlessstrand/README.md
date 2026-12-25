@@ -7,7 +7,7 @@
 它自带一个联赛 **无尽长滩**（独立角色与仓库）。到那里建新角色。
 
 ## 需要
-- LocalExile **0.8.0-beta**，带 `InstancePacks` 钩子与联赛规则 `GemVendorsFollowLevel`、`QuestRewardsAtAnyNpc`、`AscendancyChoiceInHideout`（LocalExile PR #2181），以及走私者窖的修复（#2182）。
+- LocalExile **0.9.1-beta、0.10.0-beta**，带 `InstancePacks` 钩子与联赛规则 `GemVendorsFollowLevel`、`QuestRewardsAtAnyNpc`、`AscendancyChoiceInHideout`（LocalExile PR #2181），以及走私者窖的修复（#2182）。
 - LocalExile-ClientExtender（LECE）**1.6.0 或更高**，才有那些窗口（HUD、选择、熔炉、威望、无尽、帮助）。Waypoint 会随模组一起构建客户端半边。没有它，联赛照样跑，只是看不到窗口。
 
 ## 安装

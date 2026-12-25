@@ -53,6 +53,6 @@ Phrecia 时代的「神像」（3.25）：放在神像栏里就对你打开的�
 
 ## LocalExile 版本
 
-神像 1.3.0 面向 LocalExile `0.7.3-beta` 与 `0.8.0-beta`。它的地图词缀处理用到 `MapMods.ExplicitModKinds`，这是 `0.7.3-beta` 才加进来的。用 `0.7.0-beta`、`0.7.1-beta` 或 `0.7.2-beta` 请用神像 1.2.0。可选棋盘需要版本号一致的神像 1.3.0 客户端与服务端半边，以及 LECE `>=1.7.0 <2.0.0`，客户端 3.29.3c 或 3.29.3d。若 LocalExile 里还带 Legacy 模块，那个模块优先。
+神像 1.3.5 面向 LocalExile `0.7.3-beta`、`0.8.0-beta`、`0.9.0-beta`、`0.9.1-beta` 与 `0.10.0-beta`。它的地图词缀处理用到 `MapMods.ExplicitModKinds`，这是 `0.7.3-beta` 才加进来的。用 `0.7.0-beta`、`0.7.1-beta` 或 `0.7.2-beta` 请用神像 1.2.0。可选棋盘需要版本号一致的神像 1.3.0 客户端与服务端半边，以及 LECE `>=1.7.0 <2.0.0`，客户端 3.29.3c 或 3.29.3d。若 LocalExile 里还带 Legacy 模块，那个模块优先。
 
 `tests/` 里放着从 LocalExile 搬来的测试；它们依赖 LocalExile 的测试工程，这里还跑不起来。

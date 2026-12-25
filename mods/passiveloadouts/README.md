@@ -37,4 +37,4 @@
 
 ## 兼容性
 
-面向 LocalExile `0.8.0-beta`。服务端用到 `0.7.3-beta` 之后新增的 API。
+面向 LocalExile `0.8.0-beta`、`0.9.0-beta`、`0.9.1-beta` 与 `0.10.0-beta`。服务端用到 `0.7.3-beta` 之后新增的 API。

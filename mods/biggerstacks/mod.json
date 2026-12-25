@@ -3,14 +3,17 @@
   "name": "更大堆叠",
   "description": "提高玩家背包与普通仓库页中常规可堆叠物品的单格堆叠上限。",
   "author": "Qblolz",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "compatibleClientVersions": [
     "0.8.0-beta",
     "0.9.0-beta",
-    "0.9.1-beta"
+    "0.9.1-beta",
+    "0.10.0-beta"
   ],
   "kind": "feature",
-  "depends": ["Game"],
+  "depends": [
+    "Game"
+  ],
   "leagues": "all",
   "enabled": true
 }

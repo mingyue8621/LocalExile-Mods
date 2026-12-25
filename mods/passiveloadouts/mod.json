@@ -3,15 +3,25 @@
   "name": "天赋预设",
   "description": "每个角色可保存多套命名的天赋树，在天赋树页用标签（需 LECE）或 /tree 命令切换，和舆图保存多套天赋一个思路。",
   "author": "Tippz",
-  "version": "1.1.4",
-  "compatibleClientVersions": ["0.8.0-beta", "0.9.0-beta", "0.9.1-beta"],
+  "version": "1.1.5",
+  "compatibleClientVersions": [
+    "0.8.0-beta",
+    "0.9.0-beta",
+    "0.9.1-beta",
+    "0.10.0-beta"
+  ],
   "kind": "feature",
-  "depends": ["Game"],
+  "depends": [
+    "Game"
+  ],
   "leagues": "all",
   "nativeClient": {
     "required": false,
     "sdkVersionRange": ">=1.6.0 <2.0.0",
-    "supportedBuilds": ["3.29.3d", "3.29.3c"],
+    "supportedBuilds": [
+      "3.29.3d",
+      "3.29.3c"
+    ],
     "assembly": "passiveloadouts.Client.dll",
     "overlays": [],
     "replaces": [],

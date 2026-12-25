@@ -69,6 +69,7 @@ works with. The maintainers publish the releases of the mods in this repository.
 | [idols](mods/idols/) | 先祖菲西亚的神像：躺在神像仓里的物品带着地图词缀，会作用于你打开的每一张地图。另带可选 LECE 32 格神像棋盘。 (a league's mod) |
 | [itemquantity](mods/itemquantity/) | 每次击杀掉落的物品数量乘以 10。 |
 | [itemrarity](mods/itemrarity/) | 魔法、稀有与传奇装备各自提高出现率，倍率分开设置。 |
+| [legacydrops](mods/legacydrops/) | 可选启用的旧版与按所有者设定的掉落规则：在首领身上恢复退环境或旧版传奇、深层与蜃景的替代掉落、航运特别掉落、枯萎地图上的腐烂军团，以及品质通货权重减半。 |
 | [liveeconomy](mods/liveeconomy/) | 把浮士德的通货兑换做成一个实时市场：官方 Path of Exile 联赛的价格、买卖价差、深度，以及会随时间成交的挂单。 |
 | [lootfilter](mods/lootfilter/) | 自带剑心（七档）、一乐（八档，小结巴音效）、文子（六档，物价版）三套物品过滤器，都已换算成本服 3.29 的客户端数据（3.30 专属的「Fated 命运装备」条件块已剔除，老版类名与通配写法已按 3.29 展开，客户端认不出的隐藏/退役物品也剔掉了——比如空类下的 Growing Wombgift、Hidden Items 类下的 Random XXX Idol，留着会让整份过滤器读取失败）。只把文件装进客户端的过滤器目录，不替角色选档、不写客户端配置：用哪一档由玩家在「选项 → 游戏 → 物品过滤器」里自己定，客户端记住，下次上线还是那一档。 |
 | [loottools](mods/loottools/) | 结合物品过滤器的整套拾取工具：掉落磁吸、范围拾取、地面掉落原子合并、物品过滤器快速重载，可选 LECE 悬浮窗与快捷键，另有 /loottools 聊天指令备用。 |

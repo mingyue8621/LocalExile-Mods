@@ -4,7 +4,7 @@
 
 聊天播报与命令支持中英文（`auto`、`zh`、`en`），`settings.json` 中的选项为英中双语标注。
 
-兼容 LocalExile **0.8.0-beta**、**0.9.0-beta** 与 **0.9.1-beta**。
+兼容 LocalExile **0.8.0-beta**、**0.9.0-beta**、**0.9.1-beta** 与 **0.10.0-beta**。
 
 ## 功能
 
@@ -41,5 +41,5 @@
 
 ## 兼容性
 
-- 适用于 LocalExile **0.8.0-beta**、**0.9.0-beta**、**0.9.1-beta**。
+- 适用于 LocalExile **0.8.0-beta**、**0.9.0-beta**、**0.9.1-beta** 与 **0.10.0-beta**。
 - 游戏内输入 `/uniques` 查看收集进度与状态，输入 `/uniques test` 在脚下预览当前样式。
