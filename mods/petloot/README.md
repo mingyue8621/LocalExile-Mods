@@ -4,7 +4,7 @@
 `/mod_enable petloot` 或启动器打开。`/petloot off` 让这个角色暂停拾取（换区域、重启之后也仍然暂停）；
 `/petloot on` 恢复。卸载或禁用模组后，宠物就恢复成平常跟着玩家。
 
-1.2.5 适用 LocalExile v0.6.0-beta、v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta（与 1.2.3 同一份代码，那一版加了连续直接拾取）。
+宠物拾取 1.5.1 支持 [mod.json](mod.json) 里列出的 LocalExile 版本（从 v0.6.0-beta 到 v0.10.0-beta）。
 1.2.1-1.2.2 至少需要 v0.6.0-beta（`Player` 与 `GameEvents.AreaTick`）；1.1.0-1.2.0 需要 LocalExile v0.5.2-beta，那是第一个
 带移动速度钩子的版本（[LocalExile PR #1045](https://github.com/LocalExile/LocalExile/pull/1045)）；在 v0.5.1-beta 上它加载不了，
 那里该用 1.0.5。拾取在同时有 Game 与 Cosmetics 的联赛里生效。
@@ -24,11 +24,14 @@
 已有配置会保留常用通货预设与存下的覆盖规则。装备、宝石、任务物品与玩家自己丢下的物品永不被捡。
 
 一条显式规则会盖过预设：`0` 表示屏蔽这件物品；正整数是它在地面上的最少堆叠数。精确的 metadata id 优先于显示名；
-名字按不区分大小写匹配，不做子串匹配。用 `/petloot nearby` 查名字与稳定的 metadata id。拾取前会重新检查规则；
-改规则会取消当前目标。路被挡住会超时放弃，不会去捡远处的物品；背包满了就把那堆留在地上。
+名字按不区分大小写匹配，不做子串匹配。用 `/petloot nearby` 查名字与稳定的 metadata id。拾取前会重新检查规则。
+保存规则会取消当前目标；如果保存失败，宠物会保留当前目标与之前的规则。路被挡住会超时放弃，不会去捡远处的物品；
+背包满了就把那堆留在地上。
 这里关掉金币指的是**宠物拾取**关掉：游戏原本的走近拾金币不受影响。
 
 ## 命令
+
+命令选项与 `on`/`off` 值不区分大小写。
 
 - `/petloot` 或 `/petloot list`：当前设置、覆盖规则与帮助。
 - `/petloot on`、`/petloot off`、`/petloot toggle`：恢复或暂停这个角色的拾取。

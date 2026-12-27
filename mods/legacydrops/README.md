@@ -2,7 +2,7 @@
 
 LocalExile 的可选模组：让游戏默认掉落保持 3.29 原样，同时把按所有者设定的旧版与自定义掉落规则改为按需启用。它只改变运行时的注册与事件，因此停用或重载模组会移除所有规则，不会在世界数据库里留下任何记录。
 
-支持 LocalExile 0.10.0-beta（使用 LocalExile PR #2524 新增的 `GameEvents.RewardPool` 钩子）。
+1.0.4 需要 LocalExile 0.11.0-beta（使用 LocalExile PR #2697 新增的带随机数生成器的 `DropRoll.AddTransform` 重载）。模组使用击杀对应的随机序列决定增加哪些首领额外掉落；掉落预览使用自己的随机序列。
 
 ## 规则
 
