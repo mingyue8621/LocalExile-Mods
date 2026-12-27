@@ -5,7 +5,7 @@
 
 ## 兼容性
 
-- **LocalExile：** `0.7.3-beta`
+- **LocalExile：** `0.7.3-beta`、`0.8.0-beta`、`0.9.0-beta`、`0.9.1-beta`、`0.10.0-beta`
 - **依赖：** Game（取联赛专属的物品、阶位与传奇数据）
 - **联赛：** 全部（`"leagues": "all"`）
 - **热重载：** 支持（`/mod_reload toptieronly`、`/mod_disable toptieronly`）
@@ -68,3 +68,10 @@
 - **`maxRolls.maxBasePercentile`**（`bool`，默认 `true`）：用圣化宝珠时把底子防御百分位 roll 拉满（`DefenceBaseRoll = 31`）；
   开了地面掉落相关选项时，地面掉落也一样。
 - **`exclude.excludeMaps`**（`bool`，默认 `true`）：所有规则都不作用于地图。
+- **`language`**（`choice`，默认 `zh-Hans`）：`/tto` 与 `/tto_*` 的回复、用法提示和回环错误用什么语言：`en` 或 `zh-Hans`（本服默认简体中文）。`/commands` 的帮助行始终中英双语，不跟这个设置变。
+
+聊天切换立即生效，并保存到 `data/mods/toptieronly.json`。LocalExile 会监视该文件，文件改动后自动重载模组；`/mod_reload toptieronly` 也会重载它。
+
+## 语言
+
+服务器聊天回复、用法提示和回环错误默认简体中文（本服设置 `language` 为 `zh-Hans`）；想用英文就把 `language` 设成 `en`。设置项只提供这两个可选值；其它标记（例如 `zh-CN`、`zh-SG` 或 `zh-Hans-CN`）会在模组读取设置时被 `ModSettings` 拒绝并记录，然后回退到 `zh-Hans`。`/commands` 的帮助行始终中英双语：`/tto` 与各个 `/tto_*` 条目都同时含英文与中文，英文说明后面跟一个 ASCII 的 ` (` 再接中文，方便 `ShortUsage` 截短。这是纯服务端模组：只有服务端聊天回复与错误会本地化，日志和物品数据保持英文。

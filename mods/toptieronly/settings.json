@@ -78,6 +78,22 @@
           "description": "让「只出最高阶」与「满数值」的规则都不作用于地图（/tto_maps）。"
         }
       }
+    },
+    "language": {
+      "type": "choice",
+      "default": "zh-Hans",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "zh-Hans",
+          "label": "简体中文"
+        }
+      ],
+      "label": "语言",
+      "description": "/tto 与 /tto_* 的回复、用法提示和回环错误用什么语言（本服默认简体中文）。/commands 的帮助行始终中英双语，不跟这里变。只接受 \"en\" 与 \"zh-Hans\"；其它标记会被设置校验拒绝、记录日志并回退到默认值。"
     }
   }
 }

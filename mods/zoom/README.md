@@ -18,6 +18,7 @@
 |---|---|---|
 | `level` | 1.6 | 没自己设过档位的玩家用这一档（1 到 3） |
 | `step` | 0.2 | `/zoom out` 与 `/zoom in` 每次改变多少 |
+| `language` | `zh-Hans` | `/zoom` 聊天回复与帮助文字的语言：`en` 或 `zh-Hans`（本服默认简体中文） |
 
 ## 原理，以及会遇到什么
 
@@ -28,4 +29,8 @@
 - 离玩家远的怪物在客户端里是睡着的，跟正式游戏一样，所以在高档位下视野边缘可能看到它们站着不动，或者干脆不显示，直到玩家走近。
 - `/mod_disable zoom` 之后，下一个区域就恢复游戏原本的视角。
 
-兼容：1.0.5 适用 LocalExile v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta；1.0.3 与 1.0.2 只适用 v0.6.0-beta（`Player`、`GameEvents.AreaTick`）；1.0.1 适用 LocalExile v0.5.1-beta 与 v0.5.2-beta（与 1.0.0 同一份代码）。
+兼容：1.3.0 适用 LocalExile v0.6.1-beta 到 v0.10.0-beta（完整列表见 `mod.json`）。更早的版本：1.0.5 适用 v0.6.1-beta、v0.7.0-beta 与 v0.7.1-beta；1.0.3 与 1.0.2 只适用 v0.6.0-beta（`Player`、`GameEvents.AreaTick`）；1.0.1 适用 LocalExile v0.5.1-beta 与 v0.5.2-beta（与 1.0.0 同一份代码）。
+
+## 语言
+
+服务器聊天回复与 `/zoom` 帮助文字默认简体中文（本服设置 `language` 为 `zh-Hans`）；想用英文就把 `language` 设成 `en`。设置项只提供这两个可选值；其它标记（例如 `zh-CN`、`zh-SG`、`zh-Hans-CN` 或 `zh-Hant`）会被 ModSettings 记录，并在读取设置时按默认值处理。覆盖值可以在 `data/mods/zoom.json` 里改；LocalExile 会监视该文件，改动后自动重载模组，`/mod_reload zoom` 也是一样。日志和数据包描述保持英文。

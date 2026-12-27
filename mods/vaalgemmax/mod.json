@@ -3,7 +3,7 @@
   "name": "瓦尔宝石满值",
   "description": "用瓦尔宝珠腐化技能宝石时，按设置给出保证的结果（等级上限 +1、23% 品质、瓦尔版本）。",
   "author": "F.Becalli",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "compatibleClientVersions": [
     "0.7.3-beta",
     "0.8.0-beta",

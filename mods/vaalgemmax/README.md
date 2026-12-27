@@ -32,7 +32,15 @@
 | `forceLevel21` | `bool` | `true` | 把腐化后宝石设成 `MaxLevel + 1`（例如 21 级）。 |
 | `forceQuality23` | `bool` | `true` | 把腐化后宝石的品质设成 `23%`。 |
 | `forceVaalVariant` | `bool` | `true` | 把受支持的宝石转成瓦尔版本。 |
+| `language` | `choice` | `zh-Hans` | `/vgm` 与 `/vgm_*` 的回复、用法提示和回环错误用什么语言：`en` 或 `zh-Hans`（本服默认简体中文）。`/commands` 的帮助行始终中英双语，不跟这个设置变。 |
+
+LocalExile 会监视 `data/mods/vaalgemmax.json`，文件改动后自动重载模组；`/mod_reload vaalgemmax` 也会重载它。
 
 ## 兼容性
 
-- 在 LocalExile `0.7.3-beta` 上测试过。
+- 兼容 LocalExile `0.7.3-beta`、`0.8.0-beta`、`0.9.0-beta`、`0.9.1-beta` 与 `0.10.0-beta`；已在 LocalExile 上实测通过。
+
+## 语言
+
+服务器聊天回复、用法提示和回环错误默认简体中文（本服设置 `language` 为 `zh-Hans`）；想用英文就把 `language` 设成 `en`。设置项只提供这两个可选值；其它标记（例如 `zh-CN`、`zh-SG`、`zh-Hans-CN` 或 `zh-hans`）会被记录，并在读取设置时按默认值处理。每次切换开关保存时都会把 `language` 归一成 `en` 或 `zh-Hans`。
+`/commands` 的帮助行始终中英双语：`/vgm` 与各个 `/vgm_*` 条目都同时含英文与中文，英文说明后面跟一个 ASCII 的 ` (` 再接中文，方便 `ShortUsage` 截短。这是纯服务端模组：只有服务端聊天回复与错误会本地化，日志和物品数据保持英文；`mod.json` 与 `settings.json` 的元数据保持中文显示。
