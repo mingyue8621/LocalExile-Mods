@@ -3,7 +3,7 @@
   "name": "神像",
   "description": "先祖菲西亚的神像：躺在神像仓里的物品带着地图词缀，会作用于你打开的每一张地图。另带可选 LECE 32 格神像棋盘。",
   "author": "mrnamwen",
-  "version": "1.3.5",
+  "version": "1.4.10",
   "compatibleClientVersions": [
     "0.7.3-beta",
     "0.8.0-beta",

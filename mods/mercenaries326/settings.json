@@ -70,6 +70,17 @@
       "applies": "now",
       "label": "圣辉小点天赋",
       "description": "直接获得 5 个激活的圣辉小点天赋（佣兵与召唤物最大生命 +30%、佣兵与召唤物伤害 +15%、连结技能施法速度 +20%、光照范围 +25%）。"
+    },
+    "language": {
+      "type": "choice",
+      "default": "zh-Hans",
+      "applies": "now",
+      "options": [
+        { "value": "en", "label": "English" },
+        { "value": "zh-Hans", "label": "简体中文" }
+      ],
+      "label": "语言",
+      "description": "/merc326 聊天回复使用的语言（本服默认简体中文）；注册的 /merc326 用法与命令帮助始终英文。只接受 zh-Hans 与 en，其它值会被拒绝并回退默认值。EXILE 面板跟随客户端自身检测到的语言；通信文本与日志保持英文。"
     }
   }
 }

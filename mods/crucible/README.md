@@ -27,13 +27,18 @@
 
 在 `settings.json` 里配置：
 
-- `experienceMultiplier`（默认 `1`）：熔炉完成时获得的武器树经验倍率。
-- `geodeDropRate`（默认 `1`）：地图熔炉完成后掉落火成/晶化晶簇的几率倍率。
+- `experienceMultiplier`（默认 `1`，范围 `0.1–100`）：熔炉完成时获得的武器树经验倍率。
+- `geodeDropRate`（默认 `1`，范围 `0–100`）：地图（区域等级 68 以上）中每只熔炉怪物掉落火成/晶化晶簇的几率倍率，同时受物品数量影响；设为 0 则不通过该途径掉落（不影响商人奖励）。
+- `language`（默认 `zh-Hans`，可选 `en` / `zh-Hans`）：`/crucible` 聊天回复、提示、晶簇开启错误与地图开启拒绝的语言；只接受这两个值，其它值会被记录并回退默认值。
 
 ## 兼容性
 
-需要 LocalExile `0.7.1-beta` 或更高版本（含 `#1718` 带来的通用模组物品钩子：`ItemModsWire`、`ItemExtraMods`、`GrantedPassives`、`CurrencyUse`、`CurrencyCrafted`）。
+需要 LocalExile `0.7.3-beta` 或更高版本（`0.10.0-beta` 已在 `mod.json` 中标为支持）。使用 `#1718` 的通用模组物品钩子 `ItemModsWire`、`ItemExtraMods`、`GrantedPassives`、`CurrencyUse`、`CurrencyCrafted`、`MapDevice.MapArea.IsUniqueMapArea`；掉落使用 `GameEvents.Drops`（`DropRoll.Made`/`Changes`）与游戏的 `LootModifiersOf`（`0.7.2-beta` 没有）。
 
 原生熔炉弹窗需要 LECE `1.2.3` 及以上；没装或版本不够时会自动退回原版客户端的交互方式。
 
 由于这个模组会新增「熔炉」联赛，安装、启用或禁用它都需要重启 LocalExile 服务端。
+
+## 语言
+
+`/crucible` 的聊天回复、提示、晶簇开启错误与地图开启拒绝默认简体中文（本服默认 `zh-Hans`，可选 `en`），只接受这两个值；其它标记会被 `ModSettings` 记录并回退到默认值。注册的 `/crucible` 用法提示行始终英文。拒绝使用熔岩矿由客户端自己的错误提示显示并跟随客户端语言，服务端控制台日志保持英文；原始物品名称与编号、日志与「Crucible Sell Bonus」奖励标签保持英文。客户端界面不受此设置影响，跟随游戏客户端自身语言。

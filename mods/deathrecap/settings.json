@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "settings": {
+    "language": {
+      "type": "choice",
+      "default": "zh-Hans",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "zh-Hans",
+          "label": "简体中文"
+        }
+      ],
+      "label": "语言",
+      "description": "/recap 回复及其本地化用法提示使用的语言（本服默认简体中文）。死亡时的聊天摘要由 LECE 客户端半边按面板语言发布，/recap 帮助行始终英文。面板文字独立跟随客户端语言。"
+    }
+  }
+}

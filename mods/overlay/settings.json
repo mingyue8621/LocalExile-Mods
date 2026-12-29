@@ -53,6 +53,23 @@
       "label": "允许的账号（可选，逗号分隔）",
       "description": "允许使用特权浮层控件与跨玩家快照的账号名，逗号分隔（只是浮层界面的过滤，不限制服务端聊天）。留空表示单机本服允许所有账号。",
       "applies": "now"
+    },
+    "language": {
+      "type": "choice",
+      "default": "zh-Hans",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "zh-Hans",
+          "label": "简体中文"
+        }
+      ],
+      "label": "语言",
+      "description": "/overlay 聊天回复与浮层桥接命令消息使用的语言（本服默认简体中文）；注册的 /overlay 用法提示始终英文。只接受 en 与 zh-Hans，其它值会被拒绝并回退默认值。客户端浮层跟随游戏客户端检测到的语言；动作回执、封包说明与日志保持英文。",
+      "applies": "now"
     }
   }
 }

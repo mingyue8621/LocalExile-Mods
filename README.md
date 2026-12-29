@@ -124,7 +124,7 @@ versions it works with. The maintainers publish the releases of the mods in this
 | [namesmith](mods/namesmith/) | 给稀有掉落与稀有怪物起有主题的生成名字（可在 names.json 里自定），还能用 /rename 给鼠标上的任意物品起自定义名字。 |
 | [necropolis](mods/necropolis/) | 把亡者之城的尸体打造做成 2D 的 64 格太平间与棺木柜界面，带磁吸自动拾取与殡葬人阿里莫尔。 |
 | [nessadevelopmenttabs](mods/nessadevelopmenttabs/) | 在列出这个模组的联赛里，奈莎会卖觉醒宝石、卓越宝石、地图、起源地图与传奇地图。 (a league's mod) |
-| [overlay](mods/overlay/) | 由 LECE 1.5.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。 |
+| [overlay](mods/overlay/) | 由 LECE 1.6.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。 |
 | [passiveloadouts](mods/passiveloadouts/) | 每个角色可保存多套命名的天赋树，在天赋树页用标签（需 LECE）或 /tree 命令切换，和舆图保存多套天赋一个思路。 |
 | [passivemultiplier](mods/passivemultiplier/) | 为每一类天赋点来源分别设置倍率：被动技能树、升华、异界图鉴、荒野升华与创世之树。 |
 | [petloot](mods/petloot/) | 跟宠会替你捡指定的通货，可按角色分别配置，也有一个立即暂停的开关。 |
@@ -133,7 +133,7 @@ versions it works with. The maintainers publish the releases of the mods in this
 | [pob](mods/pob/) | 通过管理员配置好的外部 PoB 转换器，预览并导入一份角色配置。 |
 | [prestige](mods/prestige/) | 找娜瓦莉让角色退隐安享，换一项永久加成或一笔金币，再带着已开通的传送点和《生平之书》重开新的一生。 (a league's mod) |
 | [qol](mods/qol/) | 一堆体验优化动作，LECE 里有游戏内按钮，也能用 /qol 聊天命令：智能全部存入（专属页、亲和、命名页、图表柜）、开仓库默认最左页 / Shift 开通货页并自动收起页签、背包与仓库整理、全部鉴定（背包、仓库页，以及按 F4 过滤出的地面掉落）、交易页、3 合 1 地图升级、按过滤器拾取战利品（F5）、自动收金币、自动清除被过滤隐藏的掉落、自动存通货/碎片/圣甲虫、免卷轴的传送门快捷键、/qol recipes（解锁全部工艺台配方）、原生拾取价格弹窗（配合实时经济）、传奇副本溢出，以及可选的需求开关。 |
-| [sentinel](mods/sentinel/) | 恢复哨兵（Sentinel）赛季（3.18.0e）：怪物掉落潜伏者、狂乱与巅峰哨兵（Stalker、Pandemonium、Apex），从赛季 HUD 部署、强化敌人并给予奖励；包含哨兵控制器、哨兵宝箱、传奇哨兵、能量核心与重组器（Recombinator），3.18.0 的掉落等级与词缀权重，以及可选的「组装窗口」LECE 插件。 (a league's mod) |
+| [sentinel](mods/sentinel/) | 恢复哨兵（Sentinel）赛季（3.18.0e）：怪物掉落潜伏者、狂乱与巅峰哨兵（Stalker、Pandemonium、Apex），从赛季 HUD 部署、强化敌人并给予奖励；包含哨兵控制器、哨兵宝箱、传奇哨兵、能量核心与重组器（Recombinator），3.18.0 的掉落等级与词缀权重，以及可选的「组装窗口」与「与其他联赛界面并列的哨兵槽位」LECE 插件。 (a league's mod) |
 | [siphon-orb](mods/siphon-orb/) | 新增「虹吸宝珠」与「充能虹吸宝珠」两种自制通货：带原生重组台风格的词缀选择界面（也可用 /siphon 指令），从一件魔法或稀有物品上偷走一条固定词缀，再赋到另一件物品上。 |
 | [skip-campaign](mods/skip-campaign/) | 在创建角色界面加入可选的「跳过剧情」开关（需 LECE，原 NativeMods），并提供 /skipcampaign 备用指令，让符合条件的角色直接进入卡鲁海岸开局，同时补齐剧情任务标记、天赋点书、奇塔弗惩罚、传送点、洗点与升华试炼。 |
 | [sockets](mods/sockets/) | 手动决定掉落装备的孔数与连接：孔数、几连都能设成区间随机或固定值，还能选只保底、只封顶，以及孔的颜色。 |
