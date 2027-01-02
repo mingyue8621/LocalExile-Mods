@@ -124,7 +124,7 @@ versions it works with. The maintainers publish the releases of the mods in this
 | [namesmith](mods/namesmith/) | 给稀有掉落与稀有怪物起有主题的生成名字（可在 names.json 里自定），还能用 /rename 给鼠标上的任意物品起自定义名字。 |
 | [necropolis](mods/necropolis/) | 把亡者之城的尸体打造做成 2D 的 64 格太平间与棺木柜界面，带磁吸自动拾取与殡葬人阿里莫尔。 |
 | [nessadevelopmenttabs](mods/nessadevelopmenttabs/) | 在列出这个模组的联赛里，奈莎会卖觉醒宝石、卓越宝石、地图、起源地图与传奇地图。 (a league's mod) |
-| [overlay](mods/overlay/) | 由 LECE 1.6.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含实时状态、玩家、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。 |
+| [overlay](mods/overlay/) | 由 LECE 1.6.0+ 驱动的 Dear ImGui / ImPlot 游戏内浮层，以及共享的模组标签页中枢（DX12 与 Vulkan）。含状态面板、并排显示客户端与服务端数值的玩家页面与动作历史、实体、模组标签页、控制台、帮助命令表单、世界/传送、角色工具、可交互的服务端可行走小地图（右键传送）、同步漂移与节拍图表、封包计数、带穿透 HUD 条的抓包清单、日志与设置。Insert 开关；没有 LECE 时 /overlay 会在聊天栏打印摘要。 |
 | [passiveloadouts](mods/passiveloadouts/) | 每个角色可保存多套命名的天赋树，在天赋树页用标签（需 LECE）或 /tree 命令切换，和舆图保存多套天赋一个思路。 |
 | [passivemultiplier](mods/passivemultiplier/) | 为每一类天赋点来源分别设置倍率：被动技能树、升华、异界图鉴、荒野升华与创世之树。 |
 | [petloot](mods/petloot/) | 跟宠会替你捡指定的通货，可按角色分别配置，也有一个立即暂停的开关。 |

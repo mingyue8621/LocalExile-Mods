@@ -26,7 +26,7 @@
       "type": "bool",
       "default": true,
       "label": "允许小地图传送",
-      "description": "浮层界面上的开关，用于在可行走小地图上右键传送。这不是服务端级别的权限控制。",
+      "description": "浮层界面上的开关，用于从小地图、实体列表与「世界」标签页传送。这不是服务端级别的权限控制。",
       "applies": "now"
     },
     "allowPacketCounters": {
@@ -34,6 +34,13 @@
       "default": true,
       "label": "收集封包操作码计数",
       "description": "只要还有一个浮层客户端连着，就统计服务端发给客户端的操作码。",
+      "applies": "now"
+    },
+    "allowActionTiming": {
+      "type": "bool",
+      "default": true,
+      "label": "发送动作耗时",
+      "description": "让浮层的「动作」页可以显示服务端何时收到并开始执行你自己角色的动作。只在该玩家的浮层请求时才记录；默认在打开过该页面后会持续请求。",
       "applies": "now"
     },
     "syncIntervalMs": {
@@ -44,7 +51,7 @@
       "step": 50,
       "unit": "ms",
       "label": "同步节拍间隔",
-      "description": "服务端多久给连着的浮层客户端发一次权威坐标与角色同步。",
+      "description": "含实时数值的页面多久向服务端请求一次位置与角色状态，最快每 100 毫秒一次；其它页面每秒一次，隐藏的浮层每两秒一次，若本值更大则按本值。",
       "applies": "now"
     },
     "allowedAccounts": {
